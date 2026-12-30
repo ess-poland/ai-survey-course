@@ -15,7 +15,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTEBOOKS = sorted(p for p in (ROOT / "notebooks").rglob("*.ipynb") if "specs" not in p.parts)
+NOTEBOOKS = sorted(p for p in (ROOT / "notebooks").rglob("*.ipynb") 
+                   if not {"specs", ".ipynb_checkpoints"} & set(p.parts))   # Jupyter keeps copies in the latter
 STUDENT = [p for p in NOTEBOOKS if re.fullmatch(r"m\d", p.parent.name)]
 RUNNABLE = [p for p in NOTEBOOKS if p not in STUDENT]
 

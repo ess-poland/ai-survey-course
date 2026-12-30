@@ -3,7 +3,7 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** Still to be added: the variables of the remaining labs, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, and the catch-up notebooks.
+**In preparation.** Still to be added: the variables of the remaining labs, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, and the catch-up notebooks.
 :::
 
 ## The ESS file used in the course
@@ -36,6 +36,30 @@ All later labs start from the file saved in Lab M1L2, which contains these varia
 | Year of birth | `yrbrn` | 7777, 8888, 9999 |
 
 On `eisced`, the value 55 ("other") is not declared as missing. Lesson 1.4 treats it as missing when it recodes education.
+
+## Derived variables from Lab M1L4
+
+Lab M1L4 adds five variables and saves the file as `ess_clean.parquet`. The rules are in Reading R1.4.
+
+| Variable | From | Values |
+|---|---|---|
+| `edu3` | `eisced` | lower (1–2), medium (3–4), higher (5–7); 55 becomes missing |
+| `vote_bin` | `vote` | 1 voted, 0 did not vote; "not eligible" becomes missing |
+| `agegroup` | `agea` | 15–29, 30–49, 50–69, 70+ |
+| `trstlgl3` | `trstlgl` | low (0–3), medium (4–6), high (7–10) |
+| `imsmetn_r` | `imsmetn` | 1 allow none to 4 allow many; higher = more open |
+
+## Published reference value for Lab M1L4 {#published-reference-value}
+
+| | |
+|---|---|
+| Figure | Mean trust in the national parliament (`trstprl`, 0–10) in Norway, ESS Round 11 |
+| Published value | **6.5** |
+| Weight | "Post-stratification weights including design weights applied", that is `pspwght` |
+| Source | Fitzgerald, R. (2024). [Political trust in the European Social Survey](https://encompass-europe.com/comment/political-trust-in-the-european-social-survey). *Encompass*, December 2024 (accessed 2026-12-30) |
+| Result on edition 4.3 | 6.47 with `pspwght`; 6.60 without weights |
+
+The source was published before edition 4.3, when 24 countries were available. This value is used because it separates correct from incorrect analysis: a mean without weights, or with missing-value codes left in, rounds to a different number.
 
 ## Analysis weight `anweight` in the synthetic data
 
@@ -74,4 +98,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
 | 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |
 | 2026-12-30 | Round, edition, file name, and the variables loaded in Lab M1L2 (codes checked in the metadata of edition 4.3) | course team |
+| 2026-12-30 | Derived variables and the published reference value for Lab M1L4 | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

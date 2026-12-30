@@ -260,31 +260,40 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< notebook notebooks/m1/M1L4.ipynb >}}
 
-**Research problem.** Is trust in the legal system related to education, and does the relationship look the same in the three countries of your extract? To answer, you need a clean analysis file. To trust that file, you will first reproduce a figure that the ESS has already published.
+**Research problem.** Is trust in the legal system related to education, and does the relationship look the same in different countries? To answer, you need a clean analysis file and a correct weighted mean. To trust your own work, you will also reproduce a figure that the ESS team has published.
 
-**Data.** `ess_clean_step1.parquet` from Lab M1L2 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download). **Libraries:** `pandas`, `numpy`, `scipy.stats`. **Runtime:** CPU.
+**Data.** `ess_clean_step1.parquet`, saved at the end of Lab M1L2. If you have not completed that lab, do it first: it builds this file from your own ESS download. **Libraries:** `pandas`, `numpy`, `scipy.stats`, `statsmodels`. **Runtime:** CPU.
 
 ### Tasks
 
-1. Apply the course recodes: `edu3`, `vote_bin`, `agegroup`, `trstlgl3`, and one reversed scale. Check each with a cross-tabulation of old against new.
-2. Write `weighted_mean()` and verify it on the four-value example from the video, then against `DescrStatsW`.
-3. Build a weighted cross-tabulation of `edu3` by `trstlgl3` with row percentages for one country.
-4. Compute Cramér's V and gamma for that table and interpret both in one sentence each.
-5. Replicate the published reference figure named in the Data Annex using `pspwght * pweight`, and confirm agreement to two decimal places with the supplied assertion.
+1. Create five derived variables: `edu3`, `vote_bin`, `agegroup`, `trstlgl3`, and the reversed scale `imsmetn_r`. Check them against the original variables.
+2. Complete `weighted_mean()` and verify it on the four-value example from video 1.4.4, then against `DescrStatsW`.
+3. Build a weighted cross-tabulation of `edu3` by `trstlgl3` for Poland and choose the direction of the percentages.
+4. Compute Cramér's V and gamma for that table, repeat the analysis for Germany and Norway, and answer the research question in two or three sentences.
+5. Reproduce the published mean of trust in parliament in Norway (see the [Data Annex](../../annexes/data-annex.qmd#published-reference-value)) by choosing the right weight. The result must agree to one decimal place, the precision of the published figure.
 6. Save the clean dataset as `ess_clean.parquet`.
 
-**Limits to state in the notebook.** Within a single country `pweight` is constant, so `pspwght * pweight` and `pspwght` give the same mean; the product matters when countries are pooled. Agreement with a published figure shows that the pipeline reproduces one number. It does not validate recodes of variables that the figure does not use.
+**Limits to state in the notebook.** Within a single country `pweight` is constant, so `anweight` and `pspwght` give the same mean; the difference matters when countries are combined. Agreement with a published figure shows that the pipeline reproduces one number. It does not validate recodes of variables that the figure does not use.
 
-**Completion check.** Both assertions pass, the cross-tabulation and two association measures are displayed with interpretations, `ess_clean.parquet` exists, and the notebook passes *Restart and run all*.
+**Completion check.** All check cells pass, the two written answers are filled in, `ess_clean.parquet` exists, and the notebook reaches the end after *Restart session and run all*.
 
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 1: every cross-tabulation of old against new shows each original code in exactly one new category or under missing; `vote` value 3 appears under missing in `vote_bin`, and `eisced` code 55 under missing in `edu3`. For a categorical new variable, `pd.crosstab(..., dropna=False)` shows no missing column; convert it with `.astype(object)` first, as in the reading.
-- Task 2: `np.sum(w[ok] * x[ok]) / np.sum(w[ok])`. Both assertions pass.
-- Task 3: `counts.sum(axis=1)`. Each row of `row_pct` sums to 100. Reading: compare the share in "high (7–10)" across the three education rows.
-- Task 4: Cramér's V in ESS country files is typically small for this table (roughly 0.05 to 0.15); gamma is positive where trust rises with education. Acceptable interpretation: "The association is weak in absolute terms; higher education goes with somewhat higher trust in the legal system." The chi-square p-value on rescaled weighted counts is not design-based and is not reported as a test here.
-- Task 5: the assertion passes. If it fails, the order of checks is: missing codes still present (maximum above 10), a recode applied to the wrong variable, the wrong weight, the wrong country or round filter.
-- Task 6: `clean.to_parquet(CLEAN / 'ess_clean.parquet')`.
+- Task 1a: `5: 'higher', 6: 'higher', 7: 'higher'`. Code 55 ("other") is not in the dictionary and becomes missing.
+- Task 1b: `3: np.nan`. People who were not eligible to vote are neither voters nor non-voters.
+- Task 1d: `5 - clean['imsmetn']`, because the lowest plus the highest value is 1 + 4. On `imsmetn_r`, 1 means "allow none" and 4 "allow many".
+- Task 2: `np.sum(w[ok] * x[ok]) / np.sum(w[ok])`.
+- Task 3: `normalize='index'`. Each level of education adds up to 100 per cent, so the levels can be compared.
+- Task 4: results on the file named in the Data Annex are in the table below. In all three countries people with higher education more often report high trust. The relationship is very weak in Poland and stronger, though still moderate, in Germany and Norway. In Norway trust rises at each step; in Germany only the group with higher education stands out. The direction is not universal: in some ESS countries gamma is negative. The table shows an association, not a cause, and has no measure of uncertainty yet.
+
+| Country | High trust, lower education (%) | Medium (%) | Higher (%) | Cramér's V | Gamma |
+|---|---|---|---|---|---|
+| Poland | 16.2 | 16.3 | 17.9 | 0.06 | 0.10 |
+| Germany | 47.4 | 45.3 | 65.9 | 0.14 | 0.24 |
+| Norway | 65.4 | 72.5 | 82.9 | 0.13 | 0.32 |
+
+- Task 5: `r['pspwght']` gives 6.47, which rounds to the published 6.5. Without weights the mean is 6.60. `anweight` gives the same result within one country. If the check fails, look in this order at: the weight, missing-value codes still present (maximum above 10), the function `weighted_mean`, the round of the file.
+- Task 6: the file contains all original variables and the five new ones.
 
 </details>

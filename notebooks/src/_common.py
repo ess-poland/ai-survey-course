@@ -49,3 +49,29 @@ elif not ESS_FILE.exists():
     raise FileNotFoundError(f'Save the ESS file as {ESS_FILE}. Files there now: '
                             f'{sorted(p.name for p in RAW.iterdir())}')
 print('Data file:', ESS_FILE.name)
+
+# %% [markdown] how-to-work
+# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on; do not edit check cells (they contain `assert`). The answer key is on the lesson page.
+#
+# **New to Python?** To run a cell, click it and press Shift+Enter. Text after `#` is a comment for the reader; Python ignores it. If a cell stops with an error, read the last line of the message first: it usually says what is wrong. Correct the cell, run it again, and continue from there. Where you see **Hint**, click it for help with the gap.
+
+# %% data-step1
+import pandas as pd
+
+STEP1 = CLEAN / 'ess_clean_step1.parquet'   # written by Lab M1L2
+
+if DATA_SOURCE == 'synthetic':
+    try:
+        import course_tools
+    except ImportError:                     # Google Colab: install the course helpers
+        # %pip install -q --no-deps "git+https://github.com/{COURSE_OWNER}/{COURSE_REPO}@{COURSE_RELEASE}"
+        pass
+    from course_tools import write_synthetic_step1
+    write_synthetic_step1(STEP1, COURSE_OWNER, COURSE_REPO, COURSE_RELEASE)
+    print('You are running this notebook on synthetic data. The file has the structure of ESS data '
+          'but random content. The code runs; the results have no substantive meaning.')
+elif not STEP1.exists():
+    raise FileNotFoundError(f'{STEP1} does not exist. Run Lab M1L2 to the end first: it creates this file. '
+                            'In Binder, run Lab M1L2 in the same session, or upload the file you saved from it.')
+clean = pd.read_parquet(STEP1)
+print('Respondents and columns:', clean.shape)

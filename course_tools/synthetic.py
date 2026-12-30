@@ -33,14 +33,28 @@ def _missing_codes(var: str) -> dict[int, str]:
     return {}
 
 
+def _read(owner: str, repo: str, release: str) -> pd.DataFrame:
+    local = Path(__file__).resolve().parent.parent / "data" / "synthetic" / "ess_synthetic.csv"
+    return pd.read_csv(local if local.exists() else (
+        f"https://raw.githubusercontent.com/{owner}/{repo}/{release}/data/synthetic/ess_synthetic.csv"))
+
+
+def write_synthetic_step1(path: Path, owner: str = "", repo: str = "", release: str = "main") -> None:
+    """Write the synthetic counterpart of the file that Lab M1L2 saves."""
+    df = _read(owner, repo, release)
+    for var in list(df.columns):
+        if codes := _missing_codes(var):
+            reasons = {k: r.lower().replace("'", "").replace(" ", "_") for k, r in codes.items()}
+            df[var + "_miss"] = df[var].map(reasons)
+            df[var] = df[var].astype(float).mask(df[var].isin(list(codes)))
+    df.to_parquet(path)
+
+
 def write_synthetic_sav(path: Path, owner: str = "", repo: str = "", release: str = "main") -> None:
     """Write the synthetic file with ESS-like labels and declared missing values to `path`."""
     import pyreadstat
 
-    local = Path(__file__).resolve().parent.parent / "data" / "synthetic" / "ess_synthetic.csv"
-    source = local if local.exists() else (
-        f"https://raw.githubusercontent.com/{owner}/{repo}/{release}/data/synthetic/ess_synthetic.csv")
-    df = pd.read_csv(source)
+    df = _read(owner, repo, release)
     df.insert(0, "name", "synthetic")
     df.insert(1, "edition", "synthetic")
     codes = {v: c for v in df.columns if (c := _missing_codes(v))}
