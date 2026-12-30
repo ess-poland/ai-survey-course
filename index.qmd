@@ -39,7 +39,7 @@ After recording: replace the placeholder below with the shortcode for the new id
 :::
 
 ::: {.callout-note appearance="simple"}
-**Working version.** This website is under construction. Lesson texts are being converted; videos and notebooks are in production. Nothing here is final.
+**Working version.** This website is under construction. All lesson videos are available; the notebooks, the annexes, and most practice questions are in preparation. Nothing here is final.
 :::
 
 ## About this course
@@ -52,7 +52,7 @@ The course treats AI as a tool under the researcher's supervision, not as a subs
 
 The course follows survey research standards. ESS data come from complex probability samples, carry design and post-stratification weights, and are comparative by design. The course consistently teaches analysis that respects this structure, including the question of whether an index you have built measures the same thing in the countries you are comparing.
 
-The course is developed by the European Social Survey ERIC, a pan-European research infrastructure that has run a cross-national survey of social attitudes since 2001.
+The course is developed by the Polish ESS Team, a consortium led by the Institute of Philosophy and Sociology of the Polish Academy of Sciences, with the Institute of Sociology of Maria Curie-Skłodowska University in Lublin and the Institute of Sociology of the University of Łódź. The European Social Survey is a pan-European research infrastructure that has run a cross-national survey of social attitudes since 2001.
 
 ## What you will learn
 
@@ -82,6 +82,6 @@ Large language models as supervised research assistants, and the limits of that 
 
 ## Course format
 
-Self-paced, fully online, with no live sessions and no deadlines. About 35 hours of work in total on the open path (an estimate; the published figure will come from beta-test measurement), including short videos, mostly 4 to 6 minutes, a notebook lab in every lesson, practice questions with feedback, two module assignments and a capstone project assessed against published rubrics. All videos will have English subtitles and a transcript on the lesson page.
+Self-paced, fully online, with no live sessions and no deadlines. About 35 hours of work in total on the open path (an estimate; the published figure will come from beta-test measurement), including short videos, mostly 4 to 6 minutes, a notebook lab in every lesson, practice questions with feedback, two module assignments and a capstone project assessed against published rubrics. All videos have English captions and a transcript on the lesson page.
 
 Start with **[Start here](start-here.qmd)**.

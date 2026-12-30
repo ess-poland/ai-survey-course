@@ -4,6 +4,10 @@
 // an icon only and no href. Assistive technology then finds a link with no content.
 // Each such element becomes a button with its aria-label as visually hidden text.
 document.addEventListener("DOMContentLoaded", function () {
+  // Quarto leaves the sidebar logo without its alt text, so the link around it has no name.
+  document.querySelectorAll(".sidebar-logo-link img").forEach(function (img) {
+    if (!img.getAttribute("alt")) img.setAttribute("alt", "Europejski Sondaż Społeczny: course home page");
+  });
   document.querySelectorAll("a[data-bs-toggle='collapse']:not([href])").forEach(function (a) {
     if (a.textContent.trim() !== "") return;
     var label = a.getAttribute("aria-label") || "Toggle";

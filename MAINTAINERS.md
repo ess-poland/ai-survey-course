@@ -26,7 +26,9 @@ python scripts/check_content.py --profile ess
 | What | Where |
 |---|---|
 | Owner-dependent addresses | `_quarto-dev.yml`, `_quarto-ess.yml` (`course:` block) — and nowhere else |
-| Video identifiers, DOIs | `media/videos.yml` |
+| Video files (MP4) | assets of the releases `media-m1`, `media-m2`, `media-m3`; replace a file with `gh release upload media-m<N> <file> --clobber` |
+| Video register: files, DOIs | `media/videos.yml` |
+| Funding notice (wording required by the agreement) | `_quarto.yml` (footer), `about.qmd`, `README.md` |
 | Practice questions (public) | `assessment/practice/<module>-l<lesson>.yml` |
 | Graded quiz pools (private) | separate private repository `ai-survey-course-assessment` |
 | Production scripts of videos | `media/scripts/` (not rendered) |
@@ -42,7 +44,6 @@ python scripts/check_content.py --profile ess
 | Branch protection on `main` | pull request with one review; `test` must pass | to set |
 | Custom domain | ESS subdomain (decision P-02) | pending |
 | Zenodo integration | enable on the ESS account only, before v1.0 | pending |
-| YouTube channel | ESS channel or a Brand Account (decision P-04) | pending |
 
 ## Release procedure
 

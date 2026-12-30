@@ -1,6 +1,11 @@
 # Changelog
 
-Versions before v1.0 are working versions on the working account. v1.0, the first DOI and public videos are created only after migration to the ESS accounts.
+Versions before v1.0 are working versions. The first DOI is issued with v1.0.
+
+## Unreleased
+
+- All 61 lesson videos on the lesson pages: HTML5 player with captions, poster image and transcript; MP4 files in the releases `media-m1`, `media-m2`, `media-m3`.
+- Course authorship: Polish ESS Team. Funding notice (agreement 2023/WK/03) and the logos of the Polish ESS and of the Minister of Science and Higher Education in the footer of every page.
 
 ## 0.1.0 · 2026-11-22 (working)
 

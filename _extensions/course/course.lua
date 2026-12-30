@@ -3,7 +3,7 @@
 -- active Quarto profile (`course:` block) and from media/videos.yml.
 --
 --   {{< notebook notebooks/m1/M1L4.ipynb >}}  Colab, Binder, download, local
---   {{< lecture m1-1-4-1 >}}                   video (click to load), transcript, archive
+--   {{< lecture m1-1-4-1 >}}                   video player, captions, transcript, archive
 --   {{< practice m1-l1-4 >}}                   practice questions from assessment/practice/<key>.yml
 
 local function project_dir()
@@ -73,6 +73,42 @@ local function notebook(args, kwargs, meta)
 end
 
 -- lecture ------------------------------------------------------------------
+local function esc(s)
+  return (s:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
+end
+
+-- Address of a file of this website, relative to the page being rendered.
+local function site_path(rel)
+  local offset = quarto.project and quarto.project.offset or "."
+  return offset .. "/" .. rel
+end
+
+-- `mp4` in media/videos.yml is "<release tag>/<file>" (an asset of a release of the
+-- course repository) or a full address on another file server.
+local function mp4_url(mp4, meta)
+  if mp4:match("^https?://") then return mp4 end
+  return "https://github.com/" .. cfg(meta, "gh-owner") .. "/" .. cfg(meta, "gh-repo") ..
+    "/releases/download/" .. mp4
+end
+
+-- HTML5 player. preload="none": no request to the file server before the visitor
+-- presses play; captions and the poster image come from this website.
+local function player(key, v, mp4, meta)
+  local title = esc(str(v["title"]))
+  local url = esc(mp4_url(mp4, meta))
+  local poster, captions = "media/posters/" .. key .. ".jpg", str(v["captions"])
+  local html = '<video controls playsinline preload="none" width="1920" height="1080"' ..
+    ' aria-label="Video ' .. title .. '"'
+  if exists(poster) then html = html .. ' poster="' .. site_path(poster) .. '"' end
+  html = html .. '>\n<source src="' .. url .. '" type="video/mp4">\n'
+  if captions ~= "" and exists(captions) then
+    html = html .. '<track kind="captions" srclang="en" label="English" src="' ..
+      site_path(captions) .. '">\n'
+  end
+  return pandoc.RawBlock("html", html ..
+    'Your browser cannot play this video. <a href="' .. url .. '">Download the file (MP4)</a>.\n</video>')
+end
+
 local function lecture(args, kwargs, meta)
   local key = str(args[1])
   local reg = read_yaml("media/videos.yml")
@@ -81,10 +117,13 @@ local function lecture(args, kwargs, meta)
     error("lecture shortcode: '" .. key .. "' not found in media/videos.yml")
   end
   local title, mins, yt, doi = str(v["title"]), str(v["minutes"]), str(v["youtube"]), str(v["doi"])
+  local mp4 = str(v["mp4"])
   local blocks = {}
   local tr = str(v["transcript"])
   local has_tr = tr ~= "" and exists(tr)
-  if yt == "" then
+  if mp4 ~= "" then
+    table.insert(blocks, player(key, v, mp4, meta))
+  elseif yt == "" then
     local msg = has_tr
       and ("Video " .. title .. ", about " .. mins .. " minutes, will be published here. Its transcript is available below.")
       or ("Video " .. title .. ", about " .. mins .. " minutes. The transcript will be published on this page together with the video.")

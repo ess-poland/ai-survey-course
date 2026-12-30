@@ -7,7 +7,7 @@ title: "Start here"
 The course is self-paced and has no teacher, no cohort, and no deadlines. Each lesson is one page, in a fixed order:
 
 1. **Learning objectives** and the estimated time.
-2. **Videos** of 4 to 8 minutes, each followed by a *Check your understanding* question. The answer and the feedback on every option are hidden until you open them.
+2. **Videos** of 3 to 7 minutes, each followed by a *Check your understanding* question. The answer and the feedback on every option are hidden until you open them.
 3. **Reading**: the written reference for the lesson. Code and tables live here, not in the videos, so that they can be updated.
 4. **Practice**: ungraded questions with feedback.
 5. **Lab**: a Python notebook with a research problem, tasks, and an answer key that you open after trying.

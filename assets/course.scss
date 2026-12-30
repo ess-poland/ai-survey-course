@@ -33,4 +33,22 @@ details[open] > summary { margin-bottom: 0.5rem; }
 }
 .video-facade a { color: #ffffff; text-decoration: underline; padding: 1rem; text-align: center; }
 .video-facade iframe { width: 100%; height: 100%; border: 0; }
-a:focus-visible, summary:focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }
+.course-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0.8rem 0 1.2rem;
+  border: 1px solid #c9ced4;
+  border-radius: 4px;
+  background: #fafaf5;
+}
+// Partner logos and the funding notice, in the footer of every page. The colour version of the
+// Minister's logo that is used here is the one for a white background, hence the white band.
+.nav-footer { flex-wrap: wrap; background: #ffffff; }
+.nav-footer .nav-footer-center { flex: 1 1 100%; order: -1; text-align: center; }
+.funding { padding: 0.8rem 1rem 0.2rem; }
+.funding-logos p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 3rem; margin: 0; }
+.funding-logos img { max-width: 100%; height: auto; }
+.funding-text { display: block; max-width: 60rem; margin: 0.6rem auto 0; }
+a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }

@@ -13,6 +13,10 @@ project:
     - "!README.md"
     - "!MAINTAINERS.md"
     - "!CHANGELOG.md"
+  # Copied to the website for the video player ({{< lecture >}}).
+  resources:
+    - "media/captions/*.vtt"
+    - "media/posters/*.jpg"
 
 profile:
   default: dev
@@ -30,8 +34,19 @@ book:
     style: docked
     collapse-level: 1
     border: true
+    logo: assets/images/logos/ess-poland.png
+    logo-alt: "Europejski Sondaż Społeczny: course home page"
   page-footer:
-    left: "European Social Survey ERIC · open course · working version"
+    left: "Polish ESS Team · open course · working version"
+    # Funding notice required by agreement 2023/WK/03, § 7(8). Keep the wording.
+    center: |
+      ::: {.funding}
+      ::: {.funding-logos}
+      ![Europejski Sondaż Społeczny](/assets/images/logos/ess-poland.png){width=165}
+      ![Minister of Science and Higher Education, Republic of Poland](/assets/images/logos/minister-science-higher-education.png){width=330}
+      :::
+      [The online course was created as part of a project co-financed by the Minister of Science and Higher Education under agreement 2023/WK/03.]{.funding-text}
+      :::
     right:
       - text: "Licence and citation"
         href: about.qmd
