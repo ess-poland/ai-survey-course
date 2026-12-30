@@ -7,6 +7,8 @@
 # **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on; do not edit check cells (they begin with `assert`). The answer key is on the lesson page.
+#
+# **New to Python?** To run a cell, click it and press Shift+Enter. Text after `#` is a comment for the reader; Python ignores it. If a cell stops with an error, read the last line of the message first: it usually says what is wrong. Correct the cell, run it again, and continue from there. Where you see **Hint**, click it for help with the gap.
 
 # %% [markdown] solution
 # *This is the solution version. Use it after you have tried the tasks yourself.*
@@ -40,7 +42,19 @@
 #
 # The complete file has several hundred variables. First read only the metadata (names and labels), which takes almost no memory. Then load the variables this course uses.
 #
+# What the cell below does, step by step:
+#
+# 1. `import ...` makes three libraries available: `numpy` and `pandas` for working with data, `pyreadstat` for reading the file.
+# 2. The lists in square brackets name the variables to load. They are grouped by the number of digits in their codes, which you will need in Task 4.
+# 3. `read_sav` returns two objects: `df`, a table with one row per respondent and one column per variable, and `meta`, the labels that describe it.
+#
 # Fill in the gap so that codes such as 77, 88 and 99 stay in the data as numbers.
+#
+# <details><summary><b>Hint</b></summary>
+#
+# The option `user_missing` answers the question "keep the missing-value codes?". It takes the value `True` (keep them) or `False` (replace them with empty cells). Write the word without quotation marks.
+#
+# </details>
 
 # %% task-2
 import numpy as np
@@ -67,6 +81,12 @@ print('Edition:', df['edition'].unique())
 
 # %% [markdown] task-2
 # The metadata work as a small codebook. The first line below prints the question label of `trstprl`. Fill in the gap in the second line, so that it prints the value labels of the same variable.
+#
+# <details><summary><b>Hint</b></summary>
+#
+# Square brackets look something up by name. Write the variable name between the quotation marks, exactly as in the first line.
+#
+# </details>
 
 # %% task-2
 print(meta.column_names_to_labels['trstprl'])      # question label
@@ -108,9 +128,22 @@ print(from_csv['trstprl'].value_counts().sort_index())
 # ## Task 4. List the missing-value codes
 #
 # The codes depend on the number of digits a variable uses. The dictionaries below cover the common patterns. `vote` needs its own entry, which you will write. First look up in the codebook, or in the metadata, which of its codes stand for a missing answer.
+#
+# Run the next cell to see the labels of `vote`.
 
 # %% task-4
 print(meta.variable_value_labels['vote'])
+
+# %% [markdown] task-4
+# The next cell stores the codes in **dictionaries**. A dictionary is a list of pairs in curly brackets, `{code: 'reason'}`: on the left the number found in the data, on the right its meaning. `CODES` then gives each variable its own dictionary.
+#
+# Fill in the three gaps for `vote` with the numbers you found in the labels above.
+#
+# <details><summary><b>Hint</b></summary>
+#
+# In the labels printed above, find the numbers next to "Refusal", "Don't know" and "No answer". Write each number without quotation marks. The number 3, "Not eligible to vote", is a valid answer: it tells you something about the respondent, so it does not belong here.
+#
+# </details>
 
 # %% task-4
 MISSING_1 = {6: 'not_applicable', 7: 'refusal', 8: 'dont_know', 9: 'no_answer'}
@@ -121,7 +154,7 @@ CODES = {var: MISSING_1 for var in ONE_DIGIT}
 CODES.update({var: MISSING_2 for var in TWO_DIGIT})
 CODES.update({
     'gndr': {9: 'no_answer'},
-    'vote': {7: 'refusal', 8: 'dont_know', 9: 'no_answer'},  #? 'vote': ___,                    # FILL IN: a dictionary {code: 'reason', ...}
+    'vote': {7: 'refusal', 8: 'dont_know', 9: 'no_answer'},  #? 'vote': {___: 'refusal', ___: 'dont_know', ___: 'no_answer'},  # FILL IN: three codes
     'agea': {999: 'not_available'},
     'yrbrn': MISSING_4,                             # four-digit field
 })
@@ -131,9 +164,9 @@ CODES = {var: codes for var, codes in CODES.items() if var in df.columns}   # va
 # The data file also declares which codes count as missing. Use that declaration to check your dictionary: every declared code must be in `CODES`, and no code in `CODES` may be the label of a valid answer.
 
 # %% task-4 check
-assert isinstance(CODES['vote'], dict), (
-    'The gap for vote is not filled. Go back to the cell that defines CODES, write a dictionary such as '
-    'MISSING_1, run that cell again, and then run this one.')
+assert all(isinstance(code, (int, float)) for code in CODES['vote']), (
+    'The gaps for vote are not filled. Go back to the cell that defines CODES, write three numbers, '
+    'run that cell again, and then run this one.')
 assert 3 not in CODES['vote'], 'On vote, 3 means "not eligible to vote". It is a valid answer.'
 for var, codes in CODES.items():
     labelled = {int(value) for value in meta.variable_value_labels.get(var, {})}
@@ -146,7 +179,22 @@ print(f'Task 4: the codes of {len(CODES)} variables agree with the file.')
 # %% [markdown] task-5
 # ## Task 5. Recode, and keep the reason
 #
-# Fill in the gap in the function: which values of the variable should become `NaN`? For each variable it adds a column `<variable>_miss` with the reason why the value is missing, and then sets the missing-value codes to `NaN`. The order matters: once a code is `NaN`, its reason is lost.
+# A **function** is a named set of instructions that you can use many times. The function below goes through the variables one by one. For each variable:
+#
+# 1. The first line in the loop adds a column `<variable>_miss` with the reason why the value is missing. `map` looks up each value in the dictionary; a valid answer is not there, so its reason stays empty.
+# 2. The second line replaces the missing-value codes with `NaN` ("not a number"), the sign `pandas` uses for an empty cell. `isin` asks whether a value is on a list, `~` means "not", and `where` keeps the values for which the condition is true.
+#
+# The order matters: once a code is `NaN`, its reason is lost.
+#
+# Fill in the gap: which dictionary holds the codes of the current variable?
+#
+# <details><summary><b>Hint</b></summary>
+#
+# Look at the line that begins with `for`. It gives two names: `var`, the name of the current variable, and a second name for its dictionary of codes. Write that second name. `list(...)` turns the dictionary into a list of its codes.
+#
+# </details>
+#
+# Running this cell prints nothing. It only defines the function; you use it in the next cells.
 
 # %% task-5
 def recode_missing(data, codes):
@@ -155,18 +203,18 @@ def recode_missing(data, codes):
     out = data.copy()
     for var, mapping in codes.items():
         out[var + '_miss'] = out[var].map(mapping)          # reason, or NaN if valid
-        out[var] = out[var].where(~out[var].isin(list(mapping)), np.nan)  #? out[var] = out[var].where(~out[var].isin(___), np.nan)  # FILL IN: the codes in mapping
+        out[var] = out[var].where(~out[var].isin(list(mapping)), np.nan)  #? out[var] = out[var].where(~out[var].isin(list(___)), np.nan)  # FILL IN: name of the dictionary
     return out
 
 # %% [markdown] task-5
-# If you see `TypeError: only list-like objects are allowed`, the gap in the function is not filled: complete it and run its cell again.
-#
 # Test the function on four invented answers before you use it on real data: two valid answers, a refusal and a "don't know".
 
 # %% task-5 check
 test = recode_missing(pd.DataFrame({'trstprl': [4, 77, 88, 10]}), {'trstprl': MISSING_2})
 print(test)
-assert test['trstprl'].isna().tolist() == [False, True, True, False], 'Codes 77 and 88 should be NaN; 4 and 10 should stay.'
+assert test['trstprl'].isna().tolist() == [False, True, True, False], (
+    'Codes 77 and 88 should be NaN; 4 and 10 should stay. Go back to the cell that defines recode_missing, '
+    'check the gap, run that cell again, and then run this one.')
 assert test['trstprl_miss'].tolist()[1:3] == ['refusal', 'dont_know'], 'The reasons are not recorded.'
 print('Task 5: the function works on a case with a known answer.')
 
@@ -174,12 +222,19 @@ print('Task 5: the function works on a case with a known answer.')
 # ## Task 6. Recode the file, verify, and save
 #
 # Which maximum should `trstprl` have after recoding? Decide before you run the cell.
+#
+# The first table compares `trstprl` before and after recoding: `count` is the number of valid values, `mean` the average, `min` and `max` the lowest and highest value. The second table shows how many values are missing for each reason; its `NaN` row counts respondents with a valid answer. These figures are unweighted: they describe the respondents, not a population.
 
 # %% task-6
 clean = recode_missing(df, CODES)
 
 print(pd.DataFrame({'before': df['trstprl'].describe(), 'after': clean['trstprl'].describe()}).round(2))
 print(clean['trstprl_miss'].value_counts(dropna=False))
+
+# %% [markdown] task-6
+# In the `after` column the maximum should be 10. The mean is lower than before, because 77, 88 and 99 no longer count as answers.
+#
+# Now save the result. The Parquet format keeps the table with its column types; later labs read this file.
 
 # %% task-6
 clean.to_parquet(CLEAN / 'ess_clean_step1.parquet')   # used by Labs M1L3 and M1L4
@@ -188,7 +243,7 @@ print('Saved:', CLEAN / 'ess_clean_step1.parquet')
 # %% [markdown] completion
 # ## Completion check
 #
-# Run the next cell. Then restart the runtime, run all cells from the top, and confirm that the notebook reaches the end without an error.
+# Run the next cell. Then restart the runtime, run all cells from the top, and confirm that the notebook reaches the end without an error (in Colab: *Runtime*, then *Restart session and run all*).
 
 # %% completion
 saved = pd.read_parquet(CLEAN / 'ess_clean_step1.parquet')
