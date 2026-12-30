@@ -67,7 +67,7 @@ local function notebook(args, kwargs, meta)
   local blocks = md(
     "[Open in Google Colab](" .. colab .. "){.btn .btn-primary .course-btn} " ..
     "[Open in Binder (no account needed)](" .. binder .. "){.btn .btn-outline-primary .course-btn} " ..
-    "[Download the notebook](" .. raw .. "){.btn .btn-outline-secondary .course-btn}\n\n" ..
+    "[Download the notebook](" .. raw .. "){.btn .btn-outline-primary .course-btn}\n\n" ..
     local_link)
   return pandoc.Div(blocks, pandoc.Attr("", {"course-notebook"}))
 end
