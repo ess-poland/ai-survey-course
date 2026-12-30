@@ -1,11 +1,11 @@
-# Target profile: ESS accounts. Used for v1.0 and later:
+# Release profile: same organisation, links pinned to the release tag. Used for v1.0 and later:
 #   QUARTO_PROFILE=ess quarto render
-# Placeholders are filled after decisions P-01 and P-02.
+# If the course gets its own domain, change site-url here and in _quarto-dev.yml.
 book:
-  site-url: "https://ESS-SUBDOMAIN"
-  repo-url: "https://github.com/ESS-ORG/ai-survey-course"
+  site-url: "https://ess-poland.github.io/ai-survey-course"
+  repo-url: "https://github.com/ess-poland/ai-survey-course"
 course:
-  gh-owner: "ESS-ORG"
+  gh-owner: "ess-poland"
   gh-repo: "ai-survey-course"
   release: "v1.0"
   binder-host: "https://notebooks.gesis.org/binder"

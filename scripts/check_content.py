@@ -69,7 +69,9 @@ def main():
     if a.profile == "ess":
         dev = (ROOT / "_quarto-dev.yml").read_text(encoding="utf-8")
         owner = re.search(r'gh-owner:\s*"([^"]+)"', dev).group(1)
-        for p in list((ROOT / "_site").rglob("*.html")) + list((ROOT / "notebooks").rglob("*.ipynb")):
+        target = re.search(r'gh-owner:\s*"([^"]+)"', (ROOT / "_quarto-ess.yml").read_text(encoding="utf-8")).group(1)
+        # Relevant only when the release is published from another account than the working version.
+        for p in [] if owner == target else list((ROOT / "_site").rglob("*.html")) + list((ROOT / "notebooks").rglob("*.ipynb")):
             if owner in p.read_text(encoding="utf-8", errors="ignore"):
                 findings.append(f"{p.relative_to(ROOT)}: working-account identifier '{owner}' in an ESS build")
     # time budget

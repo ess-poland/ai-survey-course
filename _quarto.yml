@@ -1,7 +1,7 @@
 # Shared configuration (Quarto book). Everything that depends on the owner of the repository
 # (addresses, account names, release tag) lives in the profiles:
 #   _quarto-dev.yml  working organisation (default)
-#   _quarto-ess.yml  ESS accounts (QUARTO_PROFILE=ess quarto render)
+#   _quarto-ess.yml  releases from v1.0 (QUARTO_PROFILE=ess quarto render)
 project:
   type: book
   output-dir: _site

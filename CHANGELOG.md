@@ -4,6 +4,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 
 ## Unreleased
 
+- GitHub organisation renamed from `european-social-survey` to `ess-poland`; the website address changes accordingly.
 - All 61 lesson videos on the lesson pages: HTML5 player with captions, poster image and transcript; MP4 files in the releases `media-m1`, `media-m2`, `media-m3`.
 - Course authorship: Polish ESS Team. Funding notice (agreement 2023/WK/03) and the logos of the Polish ESS and of the Minister of Science and Higher Education in the footer of every page.
 

@@ -39,11 +39,12 @@ python scripts/check_content.py --profile ess
 
 | Setting | Value | Status |
 |---|---|---|
-| GitHub Pages source | GitHub Actions (`publish.yml`) | to set |
-| Repository variable `QUARTO_PROFILE` | `dev` now; `ess` after migration | to set |
+| GitHub organisation | `ess-poland`; owners: the course maintainer and the team account `esspoland` | set |
+| GitHub Pages source | GitHub Actions (`publish.yml`) | set |
+| Repository variable `QUARTO_PROFILE` | not set (`dev` is the default); `ess` from v1.0 | to set at v1.0 |
 | Branch protection on `main` | pull request with one review; `test` must pass | to set |
-| Custom domain | ESS subdomain (decision P-02) | pending |
-| Zenodo integration | enable on the ESS account only, before v1.0 | pending |
+| Custom domain | optional (decision P-02) | pending |
+| Zenodo integration | enable for the repository in `ess-poland`, before v1.0 | pending |
 
 ## Release procedure
 
@@ -52,9 +53,9 @@ python scripts/check_content.py --profile ess
 3. Before v1.0: tags `v0.x`, profile `dev`. From v1.0: profile `ess`, `python scripts/sync_config.py --profile ess`, commit, tag.
 4. Zenodo archives the tag and issues a DOI (from v1.0).
 
-## Migration to ESS accounts
+## Moving the repository to another account
 
-Procedure: `plan-przebudowy-kursu.md`, section 2.3. Short form: dry run in a test organisation; freeze; transfer ownership; recreate the settings above; switch the profile; `check_content.py --profile ess`; open one notebook per module in Colab and in Binder from an account without team rights; tag v1.0.
+Not needed for v1.0: on 2026-12-30 the organisation `european-social-survey` was renamed to `ess-poland`, the account of the Polish ESS Team. GitHub redirects the old repository and release addresses, but not the old website address. If the repository is ever moved again (`plan-przebudowy-kursu.md`, section 2.3): dry run in a test organisation; freeze; transfer ownership; recreate the settings above; change the addresses in both profiles; `check_content.py --profile ess`; open one notebook per module in Colab and in Binder from an account without team rights; tag v1.0.
 
 ## Not done yet in the skeleton (stage R1)
 
