@@ -5,7 +5,7 @@ title: "Setup"
 Choose one environment. All course notebooks run in each of them with the same code; only the first cell, which sets the storage paths, differs.
 
 - [Google Colab](colab.qmd): free Google account; the reference environment.
-- [Binder (GESIS Notebooks)](binder.qmd): no account; sessions are temporary.
+- [Binder](binder.qmd): no account; sessions are temporary.
 - [Local installation](local.qmd): no account; Python on your own computer.
 
 Then download the data: [ESS data](ess-data.qmd).

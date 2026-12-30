@@ -21,7 +21,7 @@ Every notebook runs in three environments. Choose one in [Setup](setup/index.qmd
 | Environment | Account needed | Best for |
 |---|---|---|
 | Google Colab | a free Google account | most participants; the reference environment used in the videos |
-| Binder (GESIS Notebooks) | none | participants who cannot or do not want to use Google services |
+| Binder | none | participants who cannot or do not want to use Google services |
 | Local installation | none | participants who work on their own computer, or whose institution requires it |
 
 ## Two rules of this course

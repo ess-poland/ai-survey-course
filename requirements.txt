@@ -30,7 +30,7 @@ miceforest==6.0.5
 krippendorff==0.9.0
 
 # Notebook interface and tests
-jupyterlab==4.6.6
+jupyterlab>=4.5            # not pinned: Binder brings its own compatible version
 pytest
 nbclient
 ipykernel
