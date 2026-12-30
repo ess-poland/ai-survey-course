@@ -10,6 +10,8 @@ A local installation runs the notebooks on your own computer. It needs no accoun
 - About 2 GB of free disk space for the libraries and data.
 - The course files: download the repository as a ZIP archive from the repository page (link in the page footer), or clone it with Git.
 
+In each variant below, the last installation line adds the small helper package of the course (`course_tools`).
+
 ## Installation with `uv`
 
 `uv` is a fast installer for Python and its packages. After [installing `uv`](https://docs.astral.sh/uv/getting-started/installation/), run in a terminal, in the course folder:
@@ -17,6 +19,7 @@ A local installation runs the notebooks on your own computer. It needs no accoun
 ```bash
 uv venv --python 3.13
 uv pip install -r requirements.txt
+uv pip install --no-deps -e .
 uv run jupyter lab
 ```
 
@@ -26,6 +29,7 @@ uv run jupyter lab
 python -m venv .venv
 # Windows: .venv\Scripts\activate   macOS and Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
 jupyter lab
 ```
 
@@ -35,6 +39,7 @@ jupyter lab
 conda create -n ess-course python=3.13
 conda activate ess-course
 pip install -r requirements.txt
+pip install --no-deps -e .
 jupyter lab
 ```
 

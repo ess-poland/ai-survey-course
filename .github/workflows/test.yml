@@ -18,5 +18,6 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e . --no-deps
       - run: python scripts/make_synthetic.py
       - run: git diff --exit-code data/synthetic data/demo   # generator is deterministic
+      - run: python scripts/build_notebooks.py --check
       - run: python scripts/sync_config.py --check
       - run: pytest -q

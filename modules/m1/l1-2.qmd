@@ -226,14 +226,14 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** You will compare political trust in three countries later in this module. Before any comparison, you need a file in which every number is either a valid answer or an explicitly classified absence of one.
 
-**Data.** An extract of the latest available ESS round for three countries, downloaded by you in SAV format (the path and the round are given in the Data Annex). **Libraries:** `pyreadstat`, `pandas`, `numpy`. **Runtime:** CPU.
+**Data.** The integrated file of the latest available ESS round, with all countries, downloaded by you in SPSS format (the round, the edition and the file name are given in the [Data Annex](/annexes/data-annex.qmd)). You choose countries later, in code. **Libraries:** `pyreadstat`, `pandas`, `numpy`. **Runtime:** CPU.
 
 ### Tasks
 
-1. Register at the ESS Data Portal and download the integrated file of the round named in the Data Annex, in SPSS format, with the codebook. Place the file in `data/raw`.
-2. Read the SAV file with `pyreadstat`, keeping the original numeric codes, and inspect the metadata.
-3. Read the CSV version of the same extract and state in a Markdown cell what information is absent.
-4. Build a dictionary that lists, for each analysis variable, its missing-value codes and their meaning.
+1. Register at the ESS Data Portal and download the integrated file of the round named in the Data Annex, in SPSS format, with the codebook. Place the file in `data/raw` under the name `ess_integrated.sav`.
+2. Read the metadata with `pyreadstat`, then load only the variables the course uses, keeping the original numeric codes.
+3. Write two variables to CSV format, read them back, and state in a Markdown cell what information is absent.
+4. Build a dictionary that lists, for each analysis variable, its missing-value codes and their meaning, and check it against the codes declared in the file.
 5. Write the function `recode_missing()` that sets those codes to `NaN` and adds a flag column recording the type of missingness.
 6. Verify the function on `trstprl` and save the cleaned file to `data/clean`.
 
@@ -244,7 +244,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 2: `meta.variable_value_labels['trstprl']` shows 0 "No trust at all" to 10 "Complete trust", plus 77, 88, 99. With the default `user_missing=False`, `pyreadstat` converts the declared missing values to `NaN` during import, and the distinction between refusal and "don't know" is lost before you see the data. This is the reason for `user_missing=True`.
+- Task 2: `user_missing=True`; `meta.variable_value_labels['trstprl']` shows 0 "No trust at all" to 10 "Complete trust", plus 77, 88, 99. With the default `user_missing=False`, `pyreadstat` converts the declared missing values to `NaN` during import, and the distinction between refusal and "don't know" is lost before you see the data. This is the reason for `user_missing=True`.
 - Task 3: the CSV has no variable labels and no value labels. The number 77 is indistinguishable from an answer unless you consult the codebook.
 - Task 4: `'vote': MISSING_1` restricted to the codes the codebook lists for the item (`{7: 'refusal', 8: 'dont_know', 9: 'no_answer'}`). The value 3, "not eligible to vote", is a valid answer and is handled as a recode in Lesson 1.4, not as missing. The dictionary covers every variable used in Modules 1 to 3, including the four-digit codes of `yrbrn`. Every later lab starts from the file produced here, so a code left out of `CODES` would travel silently through the course: a year of birth of 9999 would count as "born after 1989", and a reversed four-point item would turn negative. Check each entry against the codebook of your round; the Data Annex lists any variable whose codes differ.
 - Task 5: `out[var].isin(list(mapping))`.

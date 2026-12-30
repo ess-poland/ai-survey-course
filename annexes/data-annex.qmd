@@ -3,8 +3,39 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** This annex will contain: The round of the ESS used in the course, the files and variables used in each lab, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, and the catch-up notebooks.
+**In preparation.** Still to be added: the variables of the remaining labs, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, the reference value for the replication in Lab M1L4, and the catch-up notebooks.
 :::
+
+## The ESS file used in the course
+
+| | |
+|---|---|
+| Round | ESS Round 11 (2023/24), integrated file |
+| Edition | 4.3, published on 15 December 2026; doi:10.21338/ess11e04_3 |
+| Format | SPSS (`.sav`), complete file with all countries |
+| Name in your project | `data/raw/ess_integrated.sav` |
+
+Rename the downloaded `.sav` file to the name above and change nothing else. The notebooks then need no change when the course moves to a new round or edition. Lab M1L2 prints the edition stored in the file; quote it, with the DOI, whenever you cite the data.
+
+Edition 4.3 corrects the weights `pspwght` and `anweight` for Iceland. If you downloaded an earlier edition, download the file again before you compute weighted results that include Iceland.
+
+## Variables loaded in Lab M1L2
+
+All later labs start from the file saved in Lab M1L2, which contains these variables. To analyse another variable, add its name to the lists in Task 2 of the lab and its missing-value codes to `CODES`.
+
+| Group | Variables | Missing-value codes |
+|---|---|---|
+| Identifiers | `name`, `essround`, `edition`, `idno`, `cntry` | none |
+| Weights and sample design | `dweight`, `pspwght`, `pweight`, `anweight`, `stratum`, `psu` | none |
+| One-digit items | `polintr`, `imsmetn`, `imdfetn`, `impcntr`, `domicil`, `health`, `sclact` | 7, 8, 9 |
+| One-digit item with "not applicable" | `wrclmch` | 6, 7, 8, 9 |
+| Two-digit items | `trstprl`, `trstlgl`, `trstplc`, `trstplt`, `trstprt`, `stfdem`, `ppltrst`, `pplfair`, `pplhlp`, `imbgeco`, `imueclt`, `imwbcnt`, `sclmeet`, `hinctnta`, `eisced`, `eduyrs` | 77, 88, 99 |
+| Voting | `vote` | 7, 8, 9 (3, "not eligible to vote", is a valid answer) |
+| Gender | `gndr` | 9 |
+| Age | `agea` | 999 |
+| Year of birth | `yrbrn` | 7777, 8888, 9999 |
+
+On `eisced`, the value 55 ("other") is not declared as missing. Lesson 1.4 treats it as missing when it recodes education.
 
 ## Analysis weight `anweight` in the synthetic data
 
@@ -42,4 +73,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |
 | 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
 | 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |
+| 2026-12-30 | Round, edition, file name, and the variables loaded in Lab M1L2 (codes checked in the metadata of edition 4.2) | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

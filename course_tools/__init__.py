@@ -5,6 +5,7 @@ participants are asked to write themselves (for example `weighted_mean` in Lab M
 are deliberately not provided.
 """
 from .missing import ESS_MISSING_CODES, recode_missing
+from .synthetic import write_synthetic_sav
 
-__all__ = ["ESS_MISSING_CODES", "recode_missing"]
-__version__ = "0.1.0"
+__all__ = ["ESS_MISSING_CODES", "recode_missing", "write_synthetic_sav"]
+__version__ = "0.2.0"
