@@ -75,12 +75,12 @@ local function notebook(args, kwargs, meta)
   -- The file is served by this website: the `download` attribute works only on the same site.
   -- On another site the browser would show the content of the notebook as text.
   local blocks = {
-    pandoc.RawBlock("html", '<p><a class="btn btn-primary course-btn" href="' .. colab .. '">Open in Google Colab</a> ' ..
-      '<a class="btn btn-outline-primary course-btn" href="' .. binder .. '">Open in Binder (no account needed)</a> ' ..
+    pandoc.RawBlock("html", '<p><a class="btn btn-primary course-btn" href="' .. colab .. '" target="_blank" rel="noopener">Open in Google Colab<span class="visually-hidden"> (opens in a new tab)</span></a> ' ..
+      '<a class="btn btn-outline-primary course-btn" href="' .. binder .. '" target="_blank" rel="noopener">Open in Binder (no account needed)<span class="visually-hidden"> (opens in a new tab)</span></a> ' ..
       '<a class="btn btn-outline-primary course-btn" href="' .. site_path(path) .. '" download="' .. file .. '">Download the notebook</a></p>')
   }
   for _, b in ipairs(md(
-    "**Which button?** If you are new to notebooks, choose Google Colab. Binder can take several minutes to start; if it reports an error, try again later or use Colab. " ..
+    "**Which button?** If you are new to notebooks, choose Google Colab. Colab and Binder open in a new tab, so this page stays open. Binder can take several minutes to start; if it reports an error, try again later or use Colab. " ..
     "The download saves the file `" .. file .. "`, which does not open with a double click: you need Jupyter on your computer. " ..
     "Start Jupyter as described in [Setup: local installation](/setup/local.qmd), find the file in its file list, and open it there.")) do
     table.insert(blocks, b)

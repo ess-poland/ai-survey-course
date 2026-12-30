@@ -9,7 +9,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 - Lab M1L2: first course notebook (student and solution versions), built from `notebooks/src/M1L2.py`.
 - Data Annex: ESS round, edition, file name, and the variables loaded in Lab M1L2.
 - Binder buttons use mybinder.org; the GESIS Notebooks address no longer resolves.
-- The download button saves the notebook file instead of showing its content.
+- The download button saves the notebook file instead of showing its content; Colab and Binder open in a new tab.
 
 ## 0.1.0 · 2026-12-30 (working)
 
