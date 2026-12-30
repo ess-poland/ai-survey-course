@@ -4,7 +4,7 @@ name: publish
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v[1-9]*"]   # before v1.0 the website is published from main only
   workflow_dispatch:
 permissions:
   contents: read
