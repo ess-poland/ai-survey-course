@@ -74,6 +74,6 @@ Large language models as supervised research assistants, and the limits of that 
 
 ## Course format
 
-Self-paced, fully online, with no live sessions and no deadlines. About 35 hours of work in total on the open path (an estimate; the published figure will come from beta-test measurement), including short videos, mostly 4 to 6 minutes, a notebook lab in every lesson, practice questions with feedback, two module assignments and a capstone project assessed against published rubrics. All videos have English captions and a transcript on the lesson page.
+Self-paced, fully online, with no live sessions and no deadlines. About 35 hours of work in total on the open path (an estimate; the published figure will come from beta-test measurement), including short videos, mostly 4 to 6 minutes, a notebook lab in every lesson, practice questions with feedback, two module assignments and a capstone project assessed against published rubrics. All videos have English captions and a transcript on the lesson page. Lab notebooks and practice questions are being added lesson by lesson.
 
 Start with **[Start here](start-here.qmd)**.
