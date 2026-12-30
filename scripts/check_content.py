@@ -30,7 +30,7 @@ FORBIDDEN = {
     "marketing vocabulary": r"\b(?:revolutionary|groundbreaking|game-changing|cutting-edge|unique opportunity|fascinating)\b",
 }
 EXCLAMATION = re.compile(r"[A-Za-z)\]]!(?:\s|$)")
-ADDRESS = re.compile(r"(?:github\.com|github\.io|colab\.research\.google\.com/github|mybinder\.org/v2/gh)/[A-Za-z0-9_.-]+", re.I)
+ADDRESS = re.compile(r"(?:github\.com|github\.io|colab\.research\.google\.com/github|mybinder\.org/v2/(?:gh|git))/[A-Za-z0-9_.-]+", re.I)
 ALLOWED_ADDRESS = re.compile(r"colab\.research\.google\.com/assets|github\.com/(?:quarto-dev|astral-sh)", re.I)
 
 

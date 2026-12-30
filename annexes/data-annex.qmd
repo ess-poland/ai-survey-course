@@ -73,5 +73,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2026-11-22 | Note on the scaling of `anweight` in the synthetic data | course team |
 | 2026-12-09 | Handling of strata with a single PSU (`single_psu=SinglePSUEst.skip`) | course team |
 | 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |
-| 2026-12-30 | Round, edition, file name, and the variables loaded in Lab M1L2 (codes checked in the metadata of edition 4.2) | course team |
+| 2026-12-30 | Round, edition, file name, and the variables loaded in Lab M1L2 (codes checked in the metadata of edition 4.3) | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

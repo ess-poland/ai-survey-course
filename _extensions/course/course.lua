@@ -49,10 +49,15 @@ local function md(s)
   return pandoc.read(s, "markdown").blocks
 end
 
+-- Address of a file of this website, relative to the page being rendered.
+local function site_path(rel)
+  local offset = quarto.project and quarto.project.offset or "."
+  return offset .. "/" .. rel
+end
+
 -- notebook -----------------------------------------------------------------
 local function notebook(args, kwargs, meta)
   local path = str(args[1])
-  local local_link = "See [Setup: local installation](/setup/local.qmd) to run it on your own computer."
   if not exists(path) then
     return note({
       pandoc.Strong("Notebook in preparation."),
@@ -62,25 +67,30 @@ local function notebook(args, kwargs, meta)
   end
   local owner, repo, rel = cfg(meta, "gh-owner"), cfg(meta, "gh-repo"), cfg(meta, "release")
   local colab = "https://colab.research.google.com/github/" .. owner .. "/" .. repo .. "/blob/" .. rel .. "/" .. path
-  local binder = cfg(meta, "binder-host") .. "/v2/gh/" .. owner .. "/" .. repo .. "/" .. rel .. "?labpath=" .. path
-  local raw = "https://github.com/" .. owner .. "/" .. repo .. "/raw/" .. rel .. "/" .. path
-  local blocks = md(
-    "[Open in Google Colab](" .. colab .. "){.btn .btn-primary .course-btn} " ..
-    "[Open in Binder (no account needed)](" .. binder .. "){.btn .btn-outline-primary .course-btn} " ..
-    "[Download the notebook](" .. raw .. "){.btn .btn-outline-primary .course-btn}\n\n" ..
-    local_link)
+  -- Binder's "git" address, not "gh": the latter depends on the GitHub API limit that all
+  -- users of mybinder.org share, and then fails with "503: GitHub API rate limit exceeded".
+  local binder = cfg(meta, "binder-host") .. "/v2/git/https%3A%2F%2Fgithub.com%2F" .. owner .. "%2F" .. repo ..
+    "/" .. rel .. "?labpath=" .. path
+  local file = path:match("[^/]+$")
+  -- The file is served by this website: the `download` attribute works only on the same site.
+  -- On another site the browser would show the content of the notebook as text.
+  local blocks = {
+    pandoc.RawBlock("html", '<p><a class="btn btn-primary course-btn" href="' .. colab .. '">Open in Google Colab</a> ' ..
+      '<a class="btn btn-outline-primary course-btn" href="' .. binder .. '">Open in Binder (no account needed)</a> ' ..
+      '<a class="btn btn-outline-primary course-btn" href="' .. site_path(path) .. '" download="' .. file .. '">Download the notebook</a></p>')
+  }
+  for _, b in ipairs(md(
+    "**Which button?** If you are new to notebooks, choose Google Colab. Binder can take several minutes to start; if it reports an error, try again later or use Colab. " ..
+    "The download saves the file `" .. file .. "`, which does not open with a double click: you need Jupyter on your computer. " ..
+    "Start Jupyter as described in [Setup: local installation](/setup/local.qmd), find the file in its file list, and open it there.")) do
+    table.insert(blocks, b)
+  end
   return pandoc.Div(blocks, pandoc.Attr("", {"course-notebook"}))
 end
 
 -- lecture ------------------------------------------------------------------
 local function esc(s)
   return (s:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
-end
-
--- Address of a file of this website, relative to the page being rendered.
-local function site_path(rel)
-  local offset = quarto.project and quarto.project.offset or "."
-  return offset .. "/" .. rel
 end
 
 -- `mp4` in media/videos.yml is "<release tag>/<file>" (an asset of a release of the

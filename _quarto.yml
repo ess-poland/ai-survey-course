@@ -17,6 +17,10 @@ project:
   resources:
     - "media/captions/*.vtt"
     - "media/posters/*.jpg"
+    # Student notebooks, for the download button ({{< notebook >}}).
+    - "notebooks/m1/*.ipynb"
+    - "notebooks/m2/*.ipynb"
+    - "notebooks/m3/*.ipynb"
 
 profile:
   default: dev
