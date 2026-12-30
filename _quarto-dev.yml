@@ -7,5 +7,5 @@ course:
   gh-owner: "ess-poland"
   gh-repo: "ai-survey-course"
   release: "main"
-  binder-host: "https://notebooks.gesis.org/binder"
+  binder-host: "https://mybinder.org"
   status: "working version"

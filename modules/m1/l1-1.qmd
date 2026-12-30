@@ -174,7 +174,7 @@ A notebook counts as working when it passes this test: restart the runtime, run 
 | Environment | Account | Storage | What to watch |
 |---|---|---|---|
 | Google Colab | free Google account | your Google Drive | sessions end after inactivity; run the setup cell again after every restart |
-| Binder (GESIS Notebooks) | none | temporary session | everything is deleted when the session ends; upload your ESS file at the start and download your results at the end |
+| Binder | none | temporary session | everything is deleted when the session ends; upload your ESS file at the start and download your results at the end |
 | Local installation | none | your own disk | you install Python and the packages once, from `requirements.txt` |
 
 The analysis code is the same everywhere; keep the folder layout from Section 4. The course tests every notebook automatically in a Binder-compatible environment and checks it by hand in Colab. The Library Versions annex gives the versions to install locally.

@@ -1,8 +1,8 @@
 ---
-title: "Setup: Binder (GESIS Notebooks)"
+title: "Setup: Binder"
 ---
 
-Binder starts a temporary Jupyter environment in the browser from the course repository, with the course libraries already installed. It needs **no account**. The course uses the Binder service of GESIS Notebooks, run by GESIS – Leibniz Institute for the Social Sciences; the public mybinder.org service works the same way.
+Binder starts a temporary Jupyter environment in the browser from the course repository, with the course libraries already installed. It needs **no account**. The course uses the public service mybinder.org. Two videos in Lesson 1.1 mention GESIS Notebooks, a service of the same kind; use the *Open in Binder* button in the labs instead.
 
 **Opening a course notebook.** Each lab has an *Open in Binder* button. The first start can take a few minutes while the environment is prepared.
 
