@@ -17,3 +17,4 @@ ESS*.zip
 !/data/synthetic/ess_synthetic.csv
 
 /.quarto/
+*.egg-info/

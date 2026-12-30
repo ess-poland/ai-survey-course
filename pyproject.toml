@@ -1,6 +1,6 @@
 [project]
 name = "course-tools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Helper functions for the course Quantitative Analysis of Survey Data in Python: An Introduction with AI Assistance and European Social Survey Data"
 requires-python = ">=3.12"
 license = "MIT"

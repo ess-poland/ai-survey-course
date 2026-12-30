@@ -32,6 +32,7 @@ python scripts/check_content.py --profile ess
 | Practice questions (public) | `assessment/practice/<module>-l<lesson>.yml` |
 | Graded quiz pools (private) | separate private repository `ai-survey-course-assessment` |
 | Production scripts of videos | `media/scripts/` (not rendered) |
+| Notebook sources (edit these) | `notebooks/src/`; `python scripts/build_notebooks.py` writes the student and solution notebooks |
 | Notebook specifications | `notebooks/specs/` (not rendered) |
 | Shortcodes | `_extensions/course/course.lua` |
 
@@ -50,7 +51,7 @@ python scripts/check_content.py --profile ess
 
 1. All checks green on `main`.
 2. Update `CHANGELOG.md` and `version` in `CITATION.cff`.
-3. Before v1.0: tags `v0.x`, profile `dev`. From v1.0: profile `ess`, `python scripts/sync_config.py --profile ess`, commit, tag.
+3. Before v1.0: tags `v0.x`, profile `dev`. From v1.0: profile `ess`, `python scripts/build_notebooks.py --profile ess`, commit, tag.
 4. Zenodo archives the tag and issues a DOI (from v1.0).
 
 ## Moving the repository to another account
