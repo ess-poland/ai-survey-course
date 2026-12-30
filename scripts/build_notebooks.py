@@ -11,6 +11,7 @@ Source format
   # %% course-config                         filled from the Quarto profile (sync_config.py)
   code  #? student code                      a gap: the solution keeps the left side,
                                              the student version gets the right side
+                                         (mark it `# FILL IN: ...`, name it in the task text)
   # %pip install ...                         a notebook magic, written as a comment
 A cell marked `solution` or `student` appears only in that version.
 

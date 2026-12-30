@@ -6,7 +6,7 @@
 #
 # **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
-# **How to work.** Run the cells from top to bottom. Replace each `___` with your own code. After most tasks a check cell tells you whether you can go on. The answer key is on the lesson page.
+# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on. The answer key is on the lesson page.
 
 # %% [markdown] solution
 # *This is the solution version. Use it after you have tried the tasks yourself.*
@@ -61,16 +61,16 @@ wanted = ID_DESIGN + ONE_DIGIT + TWO_DIGIT + OTHER
 columns = [v for v in wanted if v in meta_all.column_names]
 print('Not in your file:', [v for v in wanted if v not in columns])
 
-df, meta = pyreadstat.read_sav(ESS_FILE, usecols=columns, user_missing=True)  #? df, meta = pyreadstat.read_sav(ESS_FILE, usecols=columns, user_missing=___)
+df, meta = pyreadstat.read_sav(ESS_FILE, usecols=columns, user_missing=True)  #? df, meta = pyreadstat.read_sav(ESS_FILE, usecols=columns, user_missing=___)  # FILL IN: True or False
 print('Respondents and variables loaded:', df.shape)
 print('Edition:', df['edition'].unique())
 
 # %% [markdown] task-2
-# The metadata work as a small codebook. Print the question label and the value labels of `trstprl`.
+# The metadata work as a small codebook. The first line below prints the question label of `trstprl`. Fill in the gap in the second line, so that it prints the value labels of the same variable.
 
 # %% task-2
 print(meta.column_names_to_labels['trstprl'])      # question label
-print(meta.variable_value_labels['trstprl'])       # value labels  #? print(meta.variable_value_labels['___'])       # value labels
+print(meta.variable_value_labels['trstprl'])       # value labels  #? print(meta.variable_value_labels['___'])       # value labels  # FILL IN: variable name
 
 # %% task-2 check
 assert df['trstprl'].isin([77, 88, 99]).any(), 'The missing-value codes are gone. Check the value of user_missing.'
@@ -100,7 +100,7 @@ print(from_csv['trstprl'].value_counts().sort_index())
 # %% [markdown] task-4
 # ## Task 4. List the missing-value codes
 #
-# The codes depend on the number of digits a variable uses. The dictionaries below cover the common patterns. `vote` needs its own entry: look up in the codebook, or in the metadata, which of its codes stand for a missing answer.
+# The codes depend on the number of digits a variable uses. The dictionaries below cover the common patterns. `vote` needs its own entry, which you will write. First look up in the codebook, or in the metadata, which of its codes stand for a missing answer.
 
 # %% task-4
 print(meta.variable_value_labels['vote'])
@@ -114,7 +114,7 @@ CODES = {var: MISSING_1 for var in ONE_DIGIT}
 CODES.update({var: MISSING_2 for var in TWO_DIGIT})
 CODES.update({
     'gndr': {9: 'no_answer'},
-    'vote': {7: 'refusal', 8: 'dont_know', 9: 'no_answer'},  #? 'vote': ___,                    # a dictionary: code -> reason
+    'vote': {7: 'refusal', 8: 'dont_know', 9: 'no_answer'},  #? 'vote': ___,                    # FILL IN: a dictionary {code: 'reason', ...}
     'agea': {999: 'not_available'},
     'yrbrn': MISSING_4,                             # four-digit field
 })
@@ -137,7 +137,7 @@ print(f'Task 4: the codes of {len(CODES)} variables agree with the file.')
 # %% [markdown] task-5
 # ## Task 5. Recode, and keep the reason
 #
-# Complete the function. For each variable it adds a column `<variable>_miss` with the reason why the value is missing, and then sets the missing-value codes to `NaN`. The order matters: once a code is `NaN`, its reason is lost.
+# Fill in the gap in the function: which values of the variable should become `NaN`? For each variable it adds a column `<variable>_miss` with the reason why the value is missing, and then sets the missing-value codes to `NaN`. The order matters: once a code is `NaN`, its reason is lost.
 
 # %% task-5
 def recode_missing(data, codes):
@@ -146,7 +146,7 @@ def recode_missing(data, codes):
     out = data.copy()
     for var, mapping in codes.items():
         out[var + '_miss'] = out[var].map(mapping)          # reason, or NaN if valid
-        out[var] = out[var].where(~out[var].isin(list(mapping)), np.nan)  #? out[var] = out[var].where(~out[var].isin(___), np.nan)
+        out[var] = out[var].where(~out[var].isin(list(mapping)), np.nan)  #? out[var] = out[var].where(~out[var].isin(___), np.nan)  # FILL IN: the codes in mapping
     return out
 
 # %% [markdown] task-5

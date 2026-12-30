@@ -60,6 +60,8 @@ def test_student_version(path):
         ast.parse(text)
         assert cell["outputs"] == []
     assert any("___" in text for text, _ in cells), "no gaps"
+    unmarked = [x for text, _ in cells for x in text.splitlines() if "___" in x and "# FILL IN" not in x]
+    assert not unmarked, unmarked
     solution = code_cells(ROOT / "notebooks" / "solutions" / path.name)
     assert not any("___" in text or "#?" in text for text, _ in solution), "gap left in the solution"
 
