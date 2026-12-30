@@ -6,7 +6,7 @@
 #
 # **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
-# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on. The answer key is on the lesson page.
+# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on; do not edit check cells (they begin with `assert`). The answer key is on the lesson page.
 
 # %% [markdown] solution
 # *This is the solution version. Use it after you have tried the tasks yourself.*
@@ -26,7 +26,7 @@
 # ## Task 1. Download the ESS file
 #
 # 1. Register at the ESS Data Portal and open the integrated file of the round and edition named in the Data Annex.
-# 2. Download the complete file, with all countries, in SPSS format (`.sav`). Download the codebook too.
+# 2. Download the complete file, with all countries, in the `.sav` format (listed as SPSS). You do not need the SPSS program or any knowledge of it: Python reads the file. The course uses this format because it stores the meaning of the codes together with the data. Download the codebook too.
 # 3. Unpack the archive. Put the `.sav` file in the `data/raw` folder of your project and name it `ess_integrated.sav`. Do not change its contents.
 #
 # The `data/raw` folder is inside the project folder printed by the setup cell. In Colab, open that folder in Google Drive and upload the file there. In Binder, upload the file in every session.
@@ -79,9 +79,9 @@ assert df['trstprl'].isin([77, 88, 99]).any(), (
 print('Task 2: the codes are still in the data.')
 
 # %% [markdown] task-3
-# ## Task 3. What does a CSV file lose?
+# ## Task 3. Numbers without labels
 #
-# The ESS also offers its data as a CSV file. The next cell writes two variables to CSV format in memory and reads them back, so you do not need a second download. Compare the result with the metadata from Task 2.
+# Many data sets come as CSV files: plain tables of values, without any description. The next cell shows what two of your variables look like in that format. Find the number 77 in the output.
 
 # %% task-3
 import io
@@ -92,12 +92,17 @@ print(from_csv.dtypes)
 print(from_csv['trstprl'].value_counts().sort_index())
 
 # %% [markdown] task-3 student
-# What information did you have in the SPSS file that is absent here? What could go wrong if you had only the CSV file? Write two or three sentences.
+# In Task 2 you printed the labels of `trstprl`. Look only at the output above, as if you had never seen those labels.
+#
+# 1. Can you tell what 77 means?
+# 2. What would happen to the mean of `trstprl` if you computed it from this table?
+#
+# Answer in one or two sentences.
 #
 # *Your answer:*
 
 # %% [markdown] task-3 solution
-# **Answer.** The CSV file has no question labels and no value labels. Nothing in it says that 77 means refusal and not an answer, so a mean computed from it would include the codes. The meaning of each number has to be looked up in the codebook.
+# **Answer.** No. The table contains only numbers, so nothing says that 77 means refusal; you would have to look it up in the codebook. A mean computed from this table would treat 77, 88 and 99 as answers on a scale from 0 to 10 and would be too high.
 
 # %% [markdown] task-4
 # ## Task 4. List the missing-value codes
@@ -123,7 +128,7 @@ CODES.update({
 CODES = {var: codes for var, codes in CODES.items() if var in df.columns}   # variables present in your file
 
 # %% [markdown] task-4
-# The SPSS file also declares which codes count as missing. Use that declaration to check your dictionary: every declared code must be in `CODES`, and no code in `CODES` may be the label of a valid answer.
+# The data file also declares which codes count as missing. Use that declaration to check your dictionary: every declared code must be in `CODES`, and no code in `CODES` may be the label of a valid answer.
 
 # %% task-4 check
 assert isinstance(CODES['vote'], dict), (
