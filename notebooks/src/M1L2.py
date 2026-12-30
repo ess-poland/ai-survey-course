@@ -73,7 +73,9 @@ print(meta.column_names_to_labels['trstprl'])      # question label
 print(meta.variable_value_labels['trstprl'])       # value labels  #? print(meta.variable_value_labels['___'])       # value labels  # FILL IN: variable name
 
 # %% task-2 check
-assert df['trstprl'].isin([77, 88, 99]).any(), 'The missing-value codes are gone. Check the value of user_missing.'
+assert df['trstprl'].isin([77, 88, 99]).any(), (
+    'The codes 77, 88 and 99 were removed when the file was read. Go back to the cell that reads the file, '
+    'set user_missing=True, run that cell again, and then run this one.')
 print('Task 2: the codes are still in the data.')
 
 # %% [markdown] task-3
@@ -124,7 +126,9 @@ CODES = {var: codes for var, codes in CODES.items() if var in df.columns}   # va
 # The SPSS file also declares which codes count as missing. Use that declaration to check your dictionary: every declared code must be in `CODES`, and no code in `CODES` may be the label of a valid answer.
 
 # %% task-4 check
-assert isinstance(CODES['vote'], dict), 'Fill in the entry for vote: a dictionary such as MISSING_1.'
+assert isinstance(CODES['vote'], dict), (
+    'The gap for vote is not filled. Go back to the cell that defines CODES, write a dictionary such as '
+    'MISSING_1, run that cell again, and then run this one.')
 assert 3 not in CODES['vote'], 'On vote, 3 means "not eligible to vote". It is a valid answer.'
 for var, codes in CODES.items():
     labelled = {int(value) for value in meta.variable_value_labels.get(var, {})}
@@ -150,6 +154,8 @@ def recode_missing(data, codes):
     return out
 
 # %% [markdown] task-5
+# If you see `TypeError: only list-like objects are allowed`, the gap in the function is not filled: complete it and run its cell again.
+#
 # Test the function on four invented answers before you use it on real data: two valid answers, a refusal and a "don't know".
 
 # %% task-5 check
