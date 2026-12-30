@@ -2,6 +2,11 @@
 
 Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 
+## Unreleased
+
+- Synthetic data file `ess_synthetic.csv` added to the repository; it had been left out by an ignore rule.
+- Library versions matched to Google Colab; Library Versions annex written; tests run with Python 3.12 and 3.13.
+
 ## 0.1.0 · 2026-12-30 (working)
 
 State of the course at the end of the project co-financed under agreement 2023/WK/03. In preparation: lab notebooks, practice questions for 14 lessons, most annexes. ESS Round 12 is not covered: the round was not completed within the project period, for reasons beyond the team's control. The course will be developed further in the next edition of the project.

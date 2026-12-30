@@ -1,4 +1,5 @@
 """The synthetic file keeps the ESS structure that the notebooks rely on."""
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -34,3 +35,15 @@ def test_anweight_is_product(df):
 
 def test_several_psus_per_stratum(df):
     assert (df.groupby(["cntry", "essround", "stratum"])["psu"].nunique() >= 2).all()
+
+
+def test_data_files_in_git():
+    """The synthetic file is in the repository, and no other data file is (CLAUDE.md O4)."""
+    r = subprocess.run(["git", "ls-files", "data", "*.sav", "*.dta", "*.por", "*.parquet"],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        pytest.skip("not a git checkout")
+    files = {f for f in r.stdout.splitlines() if not f.endswith("README.md")}
+    assert "data/synthetic/ess_synthetic.csv" in files
+    allowed = ("data/synthetic/ess_synthetic.csv", "data/demo/", "data/fit-tables/", "data/path-c/")
+    assert not [f for f in files if not f.startswith(allowed)]

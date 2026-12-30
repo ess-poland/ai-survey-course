@@ -6,7 +6,7 @@ A local installation runs the notebooks on your own computer. It needs no accoun
 
 ## What you need
 
-- Python 3.12, the version used by Google Colab (3.13 also works). Newer versions of Python are not yet supported by all course libraries: `samplics` declares support below 3.15.
+- Python 3.13, the version used by Google Colab (3.12 also works). Do not use a newer version: the library versions chosen for the course were not checked with it.
 - About 2 GB of free disk space for the libraries and data.
 - The course files: download the repository as a ZIP archive from the repository page (link in the page footer), or clone it with Git.
 
@@ -15,7 +15,7 @@ A local installation runs the notebooks on your own computer. It needs no accoun
 `uv` is a fast installer for Python and its packages. After [installing `uv`](https://docs.astral.sh/uv/getting-started/installation/), run in a terminal, in the course folder:
 
 ```bash
-uv venv
+uv venv --python 3.13
 uv pip install -r requirements.txt
 uv run jupyter lab
 ```
@@ -32,11 +32,13 @@ jupyter lab
 ## Installation with `conda`
 
 ```bash
-conda create -n ess-course python=3.12
+conda create -n ess-course python=3.13
 conda activate ess-course
 pip install -r requirements.txt
 jupyter lab
 ```
+
+On macOS, `lightgbm` (needed only in Lab M2L4) also requires the OpenMP library. If importing it fails with a message about `libomp`, install it with `brew install libomp`.
 
 ## Storage paths
 

@@ -12,5 +12,8 @@ data/raw/
 data/clean/
 ESS*.csv
 ESS*.zip
+*.parquet
+# Synthetic data (no ESS records): on macOS the rule ESS*.csv also matches this lower-case name.
+!/data/synthetic/ess_synthetic.csv
 
 /.quarto/
