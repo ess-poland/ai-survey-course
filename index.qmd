@@ -32,15 +32,7 @@ no flags, 16:9." -->
 <!-- ════════ VIDEO [V0] ════════
 TYPE: VIDEO (course trailer, 1–2 min; optional, decide whether it is needed: CLAUDE.md 7.1)
 SOURCE: identifier in media/videos.yml, embedded with the lecture shortcode like lesson videos.
-After recording: replace the placeholder below with the shortcode for the new identifier. -->
-
-::: {.course-placeholder}
-**Course trailer (placeholder).** A short introduction to the course may be added here. Its identifier will be kept in `media/videos.yml`.
-:::
-
-::: {.callout-note appearance="simple"}
-**Working version.** This website is under construction. All lesson videos are available; the notebooks, the annexes, and most practice questions are in preparation. Nothing here is final.
-:::
+After recording: insert the shortcode for the new identifier below this block. -->
 
 ## About this course
 
