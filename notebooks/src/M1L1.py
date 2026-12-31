@@ -137,6 +137,8 @@ demo.head()
 # %% [markdown] task-3
 # How to read the types: `int64` means whole numbers, `float64` numbers with a decimal part, and `object` text (newer versions of `pandas` write `str`). The numbers 0 to 4 on the left of the table are row labels added by `pandas`, which counts from 0. They are not in the file.
 #
+# In Colab, buttons such as *Generate code with demo* or *New interactive sheet* may appear below a table, in the language of your Google account. They are suggestions added by Google, not part of the lab. You can ignore them.
+#
 # Looking at the size, the types and a few rows is the first step with every new file. It shows at once whether something was read incorrectly, for example a number read as text.
 
 # %% task-3 check
@@ -152,14 +154,20 @@ print('Task 3: the file was read correctly.')
 #
 # **Question:** does average trust differ between regions?
 #
-# To answer it, you compute the mean of one variable separately for each group formed by another. Decide which column plays which role, and write the two names between the quotation marks:
+# To answer it, you compute the mean of one variable separately for each group formed by another. The file has four columns to choose from: `respondent`, `region`, `age` and `trust_score`. Decide which one plays which role:
 #
 # - `GROUP`: the column that divides respondents into groups;
 # - `OUTCOME`: the column whose mean you want to compare.
 #
+# Write the two column names between the quotation marks. Write names, not types such as `int64`.
+#
+# **Example with other data.** For the question "Does average age differ between countries?" you would write `GROUP = 'country'` and `OUTCOME = 'age'`.
+#
+# Run the cell with the gaps first, and then the check cell below it. If you change a name later, run both again in the same order: Python remembers the old name until you run the cell.
+#
 # <details><summary><b>Hint</b></summary>
 #
-# Read the question again. "Average ..." names the outcome; "between ..." names the groups. The names must be spelled exactly as in the table in Task 3, with small letters.
+# Read the question again. "Average ..." names the outcome; "between ..." names the groups. Spell the names exactly as in the list above, with small letters.
 #
 # </details>
 
@@ -168,15 +176,15 @@ GROUP = 'region'          #? GROUP = '___'      # FILL IN: the column that forms
 OUTCOME = 'trust_score'   #? OUTCOME = '___'    # FILL IN: the column to average
 
 # %% task-4 check
+what_to_do = 'Correct it in the cell above, RUN THAT CELL, and only then run this one.'
 for name, column in {'GROUP': GROUP, 'OUTCOME': OUTCOME}.items():
+    assert column not in ('int64', 'float64', 'object', 'str'), (
+        f'{name} is "{column}". That is a type of data, not the name of a column. '
+        f'Choose one of: {", ".join(demo.columns)}. {what_to_do}')
     assert column in demo.columns, (
-        f'{name} is "{column}", but the file has no such column. The columns are: {list(demo.columns)}. '
-        'Correct the name in the cell above, run it again, and then run this one.')
-assert GROUP == 'region', (
-    f'"{GROUP}" does not divide respondents into regions. Correct GROUP in the cell above, run it again, and then run this one.')
-assert OUTCOME == 'trust_score', (
-    f'The question is about average trust, not about "{OUTCOME}". Correct OUTCOME in the cell above, run it again, '
-    'and then run this one.')
+        f'{name} is "{column}", but the file has no such column. Choose one of: {", ".join(demo.columns)}. {what_to_do}')
+assert GROUP == 'region', f'GROUP is "{GROUP}", which does not divide respondents into regions. {what_to_do}'
+assert OUTCOME == 'trust_score', f'OUTCOME is "{OUTCOME}", but the question is about average trust. {what_to_do}'
 print('Task 4: the roles of the two columns are correct.')
 
 # %% [markdown] task-4
