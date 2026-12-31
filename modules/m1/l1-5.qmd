@@ -196,7 +196,7 @@ The principles in Video 1.5.1 are drawn from these works; the ranking of percept
 - Tufte, E. R. (2001). *The Visual Display of Quantitative Information* (2nd ed.). Graphics Press.
 - Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly Media.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

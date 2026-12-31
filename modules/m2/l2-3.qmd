@@ -160,7 +160,7 @@ A name is an interpretation that readers remember longer than any table. Three r
 
 Stability shows that the partition is a reproducible feature of these data under this method. It does not show that respondents experience themselves as members of these groups, or that the groups would act as groups. A typology is a description, useful to the extent that it organises the data and predicts something beyond the variables that built it.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

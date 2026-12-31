@@ -200,7 +200,7 @@ The analysis code is the same everywhere; keep the folder layout from Section 4.
 
 Use Markdown cells to record three things at each analytical step: what you did, why, and what you decided against. "Recoded 77, 88, 99 to missing" describes an action. "Recoded 77, 88, 99 to missing and kept a flag for refusals, because refusal on the income item may be related to income itself" documents a decision. The second kind of note is what makes an analysis reviewable, and the assignment rubric in this module rewards it.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

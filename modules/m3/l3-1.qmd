@@ -220,7 +220,7 @@ The Model Registry lists the models and services that the course notebooks have 
 
 Models are withdrawn and free services close. This is expected, and the course is built for it. Use Path C, and report the problem through the feedback channel listed on the About page so that the registry can be updated. An outdated registry entry never affects your grade.
 
-## Practice (8 min)
+## Check your knowledge (8 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

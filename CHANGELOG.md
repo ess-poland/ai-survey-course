@@ -4,6 +4,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 
 ## Unreleased
 
+- Lesson 1.1: five practice questions. The section "Practice" on lesson pages is now called "Check your knowledge".
 - Synthetic data file `ess_synthetic.csv` added to the repository; it had been left out by an ignore rule.
 - Library versions matched to Google Colab; Library Versions annex written; tests run with Python 3.12 and 3.13.
 - Lab M1L1: student and solution notebooks; lesson page, answer key and the setup cell in Reading R1.1 matched to them.

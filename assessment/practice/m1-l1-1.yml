@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.1 (ungraded, public). Scope: assessment/practice/specs/m1-l1-1.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.1"
+objective: "M1 LO1"
+status: "reviewed by the author, 2026-12-31"
+questions:
+  - id: m1-l1-1-q1
+    stem: "You run a cell that creates the variable `mean_age`, and then you delete that cell. A later cell prints `mean_age`. What happens?"
+    options:
+      - text: "The later cell stops with an error straight away, because the cell that created the variable is gone."
+        correct: false
+        feedback: "Deleting a cell removes its text from the notebook. It does not remove the variable from memory."
+      - text: "The later cell works now, but stops with an error after a restart."
+        correct: true
+        feedback: "The variable stays in memory until the session ends. After a restart the memory is empty, and no cell creates `mean_age` any more. The error is hidden until then."
+      - text: "The later cell works now and after a restart, because the notebook remembers its variables."
+        correct: false
+        feedback: "The notebook file stores text, code and displayed results. Variables exist only in the memory of the current session."
+  - id: m1-l1-1-q2
+    stem: "A colleague's notebook passes *Restart and run all*: it reaches the end without an error and gives the same results as before. What does this tell you?"
+    options:
+      - text: "The results are correct."
+        correct: false
+        feedback: "A notebook can repeat the same mistake every time. If a wrong variable was chosen, the test still passes."
+      - text: "The results will be the same on every computer and with every library version."
+        correct: false
+        feedback: "The test covers the environment in which it was run. This is why each notebook also records its library versions."
+      - text: "The code, run from top to bottom, is enough to rebuild the results in this environment."
+        correct: true
+        feedback: "The test shows that nothing depends on a deleted cell or on an unusual order of running. Whether the analysis is right is a separate question, which you answer by reading it."
+  - id: m1-l1-1-q3
+    stem: "You work in Google Colab and have run the setup cell. You save a table with `table.to_csv('table1.csv')`, without naming a folder. The next day you open the notebook in a new session. Where is the file?"
+    options:
+      - text: "It is gone. It was saved in the temporary storage of the session, not in the project folder."
+        correct: true
+        feedback: "A file name without a folder points to the session's own storage, which is deleted with the session. `table.to_csv(OUT / 'table1.csv')` saves the table in the `outputs` folder on your Drive."
+      - text: "It is on your Google Drive, because the setup cell connected the Drive."
+        correct: false
+        feedback: "Connecting the Drive makes it available as a folder. A file goes there only if its path leads there, for example through `OUT`."
+      - text: "It is inside the notebook file, together with the code."
+        correct: false
+        feedback: "The notebook stores code, text and displayed results. A file written by the code is separate from it."
+  - id: m1-l1-1-q4
+    stem: "You divide respondents into three age groups. Which note documents a decision, and not only an action?"
+    options:
+      - text: "\"Created the variable `age_group` from `age`, with three categories: 18 to 34, 35 to 64, 65 and over.\""
+        correct: false
+        feedback: "This is a precise description of what was done. It does not say why these limits were chosen or what the alternative was."
+      - text: "\"Grouped age at 35 and 65, because the question is about working life. Equal-sized groups were rejected: they would mix working and retired people.\""
+        correct: true
+        feedback: "The note says what was done, why, and what was decided against. A reader can now agree or disagree with the choice."
+      - text: "\"Grouped age with `pd.cut`, ran the cell twice, and checked that every respondent is in one of the groups.\""
+        correct: false
+        feedback: "The check is useful and worth recording. The note still gives no reason for the choice of groups."
+  - id: m1-l1-1-q5
+    stem: "You load a large survey file with all its columns in the free version of Google Colab. The session runs out of memory and restarts. What do you do first?"
+    options:
+      - text: "Run the same cell again until it succeeds."
+        correct: false
+        feedback: "The file needs the same amount of memory each time, so the session will most likely stop again."
+      - text: "Pay for a larger session."
+        correct: false
+        feedback: "This is not necessary. Everything in this course can be done without payment."
+      - text: "Run the setup cell again and load only the columns you need."
+        correct: true
+        feedback: "Memory in a free session is limited, and an analysis rarely needs every column of a survey file. The restart emptied the memory, so the setup cell has to be run again first. Lesson 1.2 shows how to choose columns."

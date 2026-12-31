@@ -214,7 +214,7 @@ Compute the estimate with and without weights and report the difference. A large
 
 **Source and limits.** This guide condenses the ESS weighting documentation, which remains the authority; the Data Annex links to the current version. Module 2 (Lesson 2.4) extends the guide to multi-country models and to multiple imputation.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

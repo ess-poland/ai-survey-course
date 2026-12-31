@@ -227,7 +227,7 @@ If the level established is lower than the level your intended comparison needs,
 
 **A note on what the protocol cannot do.** It tells you whether the measurement model allows a comparison. It does not tell you whether the samples are comparable, whether the difference is large enough to matter, or why it exists.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

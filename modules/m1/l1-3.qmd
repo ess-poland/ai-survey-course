@@ -164,7 +164,7 @@ The figures in this example are illustrative. Yours will come from your own coun
 
 Count missing values by type. Separate "not asked" from "not answered". Test whether missingness is related to observed variables. State the mechanism you assume and why. Report what you did with incomplete cases and what that implies.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

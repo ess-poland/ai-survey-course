@@ -148,7 +148,7 @@ These are measured deviations between two distributions, synthetic and observed.
 
 Synthetic answers can test a research instrument. They cannot replace data in a claim about a population.
 
-## Practice (8 min)
+## Check your knowledge (8 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

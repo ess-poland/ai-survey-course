@@ -245,7 +245,7 @@ A table that meets the course standard states: the outcome and its scale; the we
 
 If you ask whether a characteristic of countries is related to an individual outcome, the units that carry the information are countries. A multilevel model separates variation within countries from variation between them and estimates the country-level relationship against the right amount of information. It also needs a sufficient number of countries, and estimates of country-level variance from a small number of countries are imprecise. This course names the problem and points to the solution; the optional deep dive fits a random-intercept model with `MixedLM` as an illustration. The ESS documentation of national sample designs, linked in the Data Annex, is the reference for what clustering exists within each country.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

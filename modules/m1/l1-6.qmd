@@ -223,7 +223,7 @@ State the weight, the design variables used, the method of variance estimation, 
 
 **Source and limits.** This reading draws on the ESS sample design documentation and on standard survey sampling theory (Kish's design effect). It does not report design effects for specific countries, because they depend on the round and the variable; you will compute your own in the lab.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

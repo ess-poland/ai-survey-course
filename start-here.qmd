@@ -9,7 +9,7 @@ The course is self-paced and has no teacher, no cohort, and no deadlines. Each l
 1. **Learning objectives** and the estimated time.
 2. **Videos** of 3 to 7 minutes, each followed by a *Check your understanding* question. The answer and the feedback on every option are hidden until you open them.
 3. **Reading**: the written reference for the lesson. Code and tables live here, not in the videos, so that they can be updated.
-4. **Practice**: ungraded questions with feedback.
+4. **Check your knowledge**: ungraded questions with feedback.
 5. **Lab**: a Python notebook with a research problem, tasks, and an answer key that you open after trying.
 
 Each module ends with an assignment (the capstone project in Module 3). On this website you assess your own work against the published rubric and compare it with an exemplar. A certified version, with assessed quizzes and review by other participants, may be offered separately; see the [About](about.qmd) page.

@@ -133,7 +133,7 @@ A test of this kind takes two minutes to write and distinguishes three behaviour
 
 **Limits of the checklist.** It lists frequent errors. A model can also be wrong in ways that are not on any list, and an output that passes every item has been checked, not proven. The checklist depends on your ability to recognise each error, which is why it comes after Modules 1 and 2.
 
-## Practice (8 min)
+## Check your knowledge (8 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

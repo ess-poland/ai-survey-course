@@ -250,7 +250,7 @@ Check the codebook of the round you use before relying on any mapping; category 
 | New column | `df['new'] = ...` |
 | Standardise | `(x - x.mean()) / x.std()` |
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

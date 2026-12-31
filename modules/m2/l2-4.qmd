@@ -193,7 +193,7 @@ This checklist is used in the capstone project.
 
 **Source.** The weighting rules condense the ESS weighting documentation, linked in the Data Annex, which remains the authority.
 
-## Practice (10 min)
+## Check your knowledge (10 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

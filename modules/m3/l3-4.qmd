@@ -164,7 +164,7 @@ Record the model and version, the settings, the tools and their versions, the fu
 
 **Limits of the audit.** The audit checks the steps that were taken. It is weaker at detecting what the agent did not think to do, which is why item 8 and the comparison with your own result matter.
 
-## Practice (8 min)
+## Check your knowledge (8 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 

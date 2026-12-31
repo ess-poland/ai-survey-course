@@ -164,7 +164,7 @@ Open-ended answers are individual-level data and may contain identifying details
 
 > "Open-ended answers (n = …) were coded into [k] categories by a language model ([model and version], temperature 0) using the coding frame in Appendix C. A random subsample of [n] answers, stratified by language, was coded independently by [one/two] human coder[s]. Agreement between the model and human coding was alpha = … (95% CI …) overall; … for [language 1] and … for [language 2]. [Agreement between the two human coders was ….] The categories most often confused were …. [Consequence for the analysis.]"
 
-## Practice (8 min)
+## Check your knowledge (8 min)
 
 Ungraded questions with feedback on every option. They do not count towards anything; use them to check your understanding before the lab.
 
