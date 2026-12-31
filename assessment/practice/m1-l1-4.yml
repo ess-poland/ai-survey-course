@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "1.4"
 objective: "M1 LO4"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2026-12-31"
 questions:
   - id: m1-l1-4-q1
     stem: "`eisced` is the harmonised education level, coded 1 to 7 from lowest to highest, plus codes for other and missing. Which summary of its distribution needs no further assumptions?"

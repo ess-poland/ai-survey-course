@@ -9,6 +9,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 - Library versions matched to Google Colab; Library Versions annex written; tests run with Python 3.12 and 3.13.
 - Lab M1L1: student and solution notebooks; lesson page, answer key and the setup cell in Reading R1.1 matched to them.
 - Lab M1L2: first course notebook (student and solution versions), built from `notebooks/src/M1L2.py`.
+- Lab M1L3: student and solution notebooks; lesson page and answer key matched to them; the example in Reading R1.3 now shows the age pattern found in ESS data. Household income added to the synthetic data.
 - Lab M1L4: student and solution notebooks; lesson page and answer key matched to them.
 - Labs M1L2 and M1L4: a cell with an empty gap no longer runs; a message names the line to fill in.
 - Data Annex: ESS round, edition, file name, the variables of Labs M1L2 and M1L4, and the published reference value for Lab M1L4.

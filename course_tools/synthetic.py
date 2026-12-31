@@ -26,7 +26,7 @@ def _missing_codes(var: str) -> dict[int, str]:
         return {9: "No answer"}
     if var == "agea":
         return {999: "Not available"}
-    if var in TRUST or var in ("eduyrs", "eisced"):
+    if var in TRUST or var in ("eduyrs", "eisced", "hinctnta"):
         return {k * 11: r for k, r in REASONS.items() if k > 6}
     if var in ("domicil", "polintr", "health", "vote", "imsmetn"):
         return {k: r for k, r in REASONS.items() if k > 6}

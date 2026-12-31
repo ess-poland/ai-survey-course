@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.3 (ungraded, public). Scope: assessment/practice/specs/m1-l1-3.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.3"
+objective: "M1 LO3"
+status: "draft for review (stage D5)"
+questions:
+  - id: m1-l1-3-q1
+    stem: "A survey asks how much alcohol people drink. Suppose that people who drink a lot leave this question unanswered more often than others, even when you compare people of the same age, gender and education. Which mechanism is this?"
+    options:
+      - text: "MCAR (missing completely at random)."
+        correct: false
+        feedback: "Under MCAR, missing answers would be unrelated to anything, like a page lost in the post. Here they depend on how much a person drinks."
+      - text: "MAR (missing at random)."
+        correct: false
+        feedback: "Under MAR, people with the same observed characteristics would skip the question equally often, whatever they drink. Here a difference remains among people of the same age, gender and education."
+      - text: "MNAR (missing not at random)."
+        correct: true
+        feedback: "Whether the answer is missing depends on the missing answer itself. An average of the answers you do have would be too low, and the data alone cannot show by how much."
+  - id: m1-l1-3-q2
+    stem: "In a missingness matrix the white lines in two columns, trust in the police and trust in politicians, are mostly in the same rows. The white lines in the income column are mostly in other rows. What can you conclude?"
+    options:
+      - text: "Often the same people skipped both trust questions, while missing income probably has a different cause."
+        correct: true
+        feedback: "A row is one respondent, so gaps in the same row belong to the same person. The matrix gives a clue about the cause, not a proof."
+      - text: "People with low trust more often refuse to state their income."
+        correct: false
+        feedback: "The matrix shows only whether an answer is there, not what the answer is. It says nothing about low or high trust."
+      - text: "The missing answers on trust can be ignored, because they occur together."
+        correct: false
+        feedback: "Gaps that occur together suggest a common cause. That is a reason to look closer, not to ignore them."
+  - id: m1-l1-3-q3
+    stem: "Of 1,000 respondents, 380 have no partner and were not asked about their partner's work. The other 620 were asked, and 31 of them refused to answer. What percentage of the people who were asked did not answer?"
+    options:
+      - text: "41%, because 411 of 1,000 respondents have no answer."
+        correct: false
+        feedback: "This adds two different things: people who were not asked and people who refused. A person without a partner is not a non-respondent."
+      - text: "5%, because 31 of 620 people refused."
+        correct: true
+        feedback: "Only people who were asked can fail to answer. The 380 others are reported separately, as \"not applicable\"."
+      - text: "3%, because 31 of 1,000 respondents refused."
+        correct: false
+        feedback: "The number of refusals is right, but the 1,000 includes 380 people who could not refuse, because nobody asked them."
+  - id: m1-l1-3-q4
+    stem: "In two countries `describe()` gives the same mean, 5.0, for satisfaction with democracy (0 to 10), with missing-value codes already removed. In country A most people chose 4, 5 or 6. In country B about half chose 0 to 2 and half chose 8 to 10. What should you report?"
+    options:
+      - text: "The mean alone, because it is the same in both countries."
+        correct: false
+        feedback: "The equal means hide the most important difference: country A is moderate, country B is divided."
+      - text: "No comparison, because a mean must not be calculated on a scale from 0 to 10."
+        correct: false
+        feedback: "A mean on an eleven-point scale is a common and defensible convention. It is just not enough here."
+      - text: "The mean together with the distribution of answers in each country."
+        correct: true
+        feedback: "In country B hardly anyone is close to the mean of 5. Only a frequency table or a chart of the distribution shows this."
+  - id: m1-l1-3-q5
+    stem: "You have replaced the missing-value codes and run an automated profiling report on your file. Which question can the report not answer?"
+    options:
+      - text: "What percentage of values is missing in each column?"
+        correct: false
+        feedback: "The report counts empty cells, so it can answer this. It does not know why they are empty, unless you kept the reasons in separate columns."
+      - text: "Does a high value on an immigration item mean a more open or a more restrictive view?"
+        correct: true
+        feedback: "The direction of a scale is in the codebook, not in the numbers. The report sees only the numbers, so a reversed scale looks quite normal in it."
+      - text: "Which value occurs most often in each column?"
+        correct: false
+        feedback: "The report counts how often each value occurs. What the value means you have to check in the codebook."

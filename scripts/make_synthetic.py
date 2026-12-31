@@ -27,6 +27,7 @@ ROUNDS = [1, 2]  # synthetic rounds, not ESS round numbers
 SCALE_0_10 = ["trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco"]
 MISSING_2 = {77: 0.01, 88: 0.03, 99: 0.005}
 MISSING_1 = {7: 0.01, 8: 0.02, 9: 0.005}
+MISSING_INCOME = {77: 0.12, 88: 0.06, 99: 0.005}
 
 
 def with_missing(values: np.ndarray, codes: dict[int, float], rng) -> np.ndarray:
@@ -78,6 +79,8 @@ def make(n_per_country: int, seed: int) -> pd.DataFrame:
             idno += n
     df = pd.concat(frames, ignore_index=True)
     df["anweight"] = np.round(df["pspwght"] * df["pweight"], 6)
+    own = np.random.default_rng(seed + 2)   # separate generator: the columns above keep their values
+    df["hinctnta"] = with_missing(own.integers(1, 11, len(df)), MISSING_INCOME, own)
     return df
 
 
