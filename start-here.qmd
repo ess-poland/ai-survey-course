@@ -32,7 +32,7 @@ Every notebook runs in three environments. Choose one in [Setup](setup/index.qmd
 
 ## Data
 
-You download ESS data yourself from the ESS Data Portal; [Setup: ESS data](setup/ess-data.qmd) explains how. The course repository does not contain ESS microdata. It contains synthetic files with the structure of ESS data (variable names, missing-value codes, weights), used for automated testing and for the first steps in Lesson 1.1. Results computed on synthetic files have no substantive meaning.
+You download ESS data yourself from the ESS Data Portal; [Setup: ESS data](setup/ess-data.qmd) explains how. The course repository does not contain ESS microdata. It contains synthetic files with the structure of ESS data (variable names, missing-value codes, weights), used for automated testing and for trying out a notebook before you have ESS data, and a small invented file for the first steps in Lesson 1.1. Results computed on these files have no substantive meaning.
 
 ## Suggested pace
 

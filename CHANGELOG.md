@@ -6,6 +6,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 
 - Synthetic data file `ess_synthetic.csv` added to the repository; it had been left out by an ignore rule.
 - Library versions matched to Google Colab; Library Versions annex written; tests run with Python 3.12 and 3.13.
+- Lab M1L1: student and solution notebooks; lesson page, answer key and the setup cell in Reading R1.1 matched to them.
 - Lab M1L2: first course notebook (student and solution versions), built from `notebooks/src/M1L2.py`.
 - Lab M1L4: student and solution notebooks; lesson page and answer key matched to them.
 - Labs M1L2 and M1L4: a cell with an empty gap no longer runs; a message names the line to fill in.

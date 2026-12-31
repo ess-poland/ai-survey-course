@@ -51,4 +51,4 @@ In a local installation the first cell of each notebook points to folders on you
 
 ## Checking the installation
 
-Open `notebooks/m1/M1L1.ipynb` when it is published, and run the versions cell. Compare the output with the [Library Versions annex](../annexes/library-versions.qmd).
+Open `notebooks/m1/M1L1.ipynb` and run its cells up to the versions cell in Task 2. Compare the output with the [Library Versions annex](../annexes/library-versions.qmd).
