@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.2 (ungraded, public). Scope: assessment/practice/specs/m1-l1-2.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.2"
+objective: "M1 LO2"
+status: "reviewed by the author, 2026-12-31"
+questions:
+  - id: m1-l1-2-q1
+    stem: "You want one figure: the share of people satisfied with democracy among all residents of Estonia, Poland and Germany taken together. Which weight do you use?"
+    options:
+      - text: "No weight, because the ESS uses probability samples in every country."
+        correct: false
+        feedback: "Probability sampling makes weighting possible; it does not replace it. Selection probabilities are often unequal, and some groups take part less often than others."
+      - text: "`pspwght`, because it corrects for unequal selection and for non-response."
+        correct: false
+        feedback: "This is enough within one country. In a combined figure each country would count by its sample size, so Estonia would count far too much."
+      - text: "`anweight`, because it also takes account of the size of each country's population."
+        correct: true
+        feedback: "`anweight` is `pspwght` multiplied by `pweight`. Each country then counts in proportion to its population aged 15 and over."
+  - id: m1-l1-2-q2
+    stem: "The variable `happy` records answers on a scale from 0 to 10. In the file as downloaded, one respondent has the value 7 and another has the value 77. What do the two values mean?"
+    options:
+      - text: "7 is an answer on the scale; 77 is the code for a refusal."
+        correct: true
+        feedback: "On this scale 7 is a possible answer, so the code for a refusal needs two digits: 77. On a question with only a few answer categories, a refusal is usually coded 7."
+      - text: "Both are codes for a refusal, written in two ways."
+        correct: false
+        feedback: "The meaning of 7 depends on the variable. Here it lies within the scale from 0 to 10, so it is an ordinary answer. Removing it would delete valid data."
+      - text: "7 is an answer on the scale; 77 is a typing error for 7."
+        correct: false
+        feedback: "77 is a code used on purpose, and the codebook lists it. Changing it to 7 would turn a refusal into a fairly happy respondent."
+  - id: m1-l1-2-q3
+    stem: "A colleague sends you ESS data as a CSV file instead of the original `.sav` file, and nothing else. What can you not find out from the CSV file alone?"
+    options:
+      - text: "How many respondents and how many variables there are."
+        correct: false
+        feedback: "A CSV file keeps the whole table, so you can count its rows and columns."
+      - text: "What the variables and codes mean, and which codes stand for missing answers."
+        correct: true
+        feedback: "A CSV file holds only the column names and the values. The `.sav` file also stores the variable labels, the value labels and the declared missing-value codes. With a CSV file you need the codebook for all of this."
+      - text: "Which value each respondent has on each variable."
+        correct: false
+        feedback: "The values are there, one row per respondent. The problem is that nothing in the file says what they mean."
+  - id: m1-l1-2-q4
+    stem: "You want other people to be able to repeat your analysis of ESS data. Which way of sharing follows the rules of this course?"
+    options:
+      - text: "Publish the code together with your cleaned data file, because cleaning made the file your own work."
+        correct: false
+        feedback: "A cleaned file still contains the records of individual respondents. The ESS recommends linking to its Data Portal instead of posting data files elsewhere, and the course follows this."
+      - text: "Paste a sample of the respondents into an AI service and share the link to the conversation."
+        correct: false
+        feedback: "Records of individual respondents are not sent to external AI services in this course, however few there are."
+      - text: "Publish the code and the results, cite the data with their edition and DOI, and link to the ESS Data Portal."
+        correct: true
+        feedback: "Anyone can download the same edition free of charge for non-commercial use and run your code on it."
+  - id: m1-l1-2-q5
+    stem: "One country in your comparison looks very different from the others. Before you interpret the difference, you want to check its response rate and the dates of its interviews. Which document do you open?"
+    options:
+      - text: "The codebook."
+        correct: false
+        feedback: "The codebook describes the variables: question wording, value labels and missing-value codes. It does not report how the fieldwork went in each country."
+      - text: "The data documentation report."
+        correct: true
+        feedback: "It describes each country separately: sampling design, fieldwork dates, response rate and deviations from the plan. An unusual result may come from how the data were collected."
+      - text: "The weighting guide."
+        correct: false
+        feedback: "The weighting guide defines the weights and says when to use each of them. It does not report the course of the fieldwork."
