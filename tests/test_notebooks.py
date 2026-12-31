@@ -61,6 +61,9 @@ def test_student_version(path):
         ast.parse(text)
         assert cell["outputs"] == []
     assert any("___" in text for text, _ in cells), "no gaps"
+    tags = [c["metadata"].get("tags", []) for _, c in cells]
+    first_gap = next(i for i, (text, _) in enumerate(cells) if "___" in text)
+    assert any("gap-check" in t for t in tags[:first_gap]), "include gap-check before the first gap"
     unmarked = [x for text, _ in cells for x in text.splitlines() if "___" in x and "# FILL IN" not in x]
     assert not unmarked, unmarked
     solution = code_cells(ROOT / "notebooks" / "solutions" / path.name)

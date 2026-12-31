@@ -28,6 +28,8 @@
 
 # %% include data-step1
 
+# %% include gap-check
+
 # %% [markdown] task-1
 # ## Task 1. Derived variables
 #
@@ -58,7 +60,7 @@
 #
 # <details><summary><b>Hint</b></summary>
 #
-# Look for the rows of the table that come after "Upper secondary". There are three. Write their codes as numbers, one in each gap.
+# Look for the rows of the table that come after "Upper secondary". There are three. Write their codes as numbers, one in each gap, without quotation marks: `4`, not `'4'`.
 #
 # </details>
 
@@ -88,8 +90,8 @@ check_recode('eisced', 'edu3')
 for code, level in {1: 'lower', 2: 'lower', 3: 'medium', 4: 'medium', 5: 'higher', 6: 'higher', 7: 'higher'}.items():
     found = set(clean.loc[clean['eisced'] == code, 'edu3'].astype(object).dropna())
     assert found == {level}, (
-        f'Code {code} should be in the group "{level}". Go back to the cell that defines edu_map, '
-        'correct it, run it again, and then run this one.')
+        f'Code {code} should be in the group "{level}". Go back to the cell that defines edu_map and check the codes: '
+        'they must be numbers without quotation marks. Run that cell again, and then run this one.')
 assert clean.loc[clean['eisced'] == 55, 'edu3'].isna().all(), 'Code 55 (other) should become missing.'
 print('Task 1a: edu3 is correct.')
 
@@ -144,7 +146,16 @@ print(clean.groupby('trstlgl3', observed=True)['trstlgl'].agg(['min', 'max', 'co
 #
 # <details><summary><b>Hint</b></summary>
 #
-# The number is the lowest value of the scale plus the highest value. Check it on one case: the number minus 1 must give 4.
+# The number is the lowest value of the scale plus the highest value. Here the lowest is 1 and the highest is 4. With the right number, every row of this table works:
+#
+# | Old value | Number − old value |
+# |---|---|
+# | 1 | 4 |
+# | 2 | 3 |
+# | 3 | 2 |
+# | 4 | 1 |
+#
+# A common mistake is to subtract from the highest value alone. The new scale would then run from 0 to 3, and 0 is not an answer to this question.
 #
 # </details>
 
@@ -154,9 +165,11 @@ clean['imsmetn_r'] = 5 - clean['imsmetn']  #? clean['imsmetn_r'] = ___ - clean['
 check_recode('imsmetn', 'imsmetn_r')
 
 # %% task-1 check
-assert (clean['imsmetn'] + clean['imsmetn_r']).dropna().eq(5).all(), (
-    'The scale is not reversed correctly: 1 should become 4, and 4 should become 1. Go back to the cell above, '
-    'correct the number, run it again, and then run this one.')
+low, high = clean['imsmetn_r'].min(), clean['imsmetn_r'].max()
+assert (clean['imsmetn'] + clean['imsmetn_r']).dropna().eq(5).all() and (low, high) == (1, 4), (
+    f'The scale is not reversed correctly: it now runs from {low:g} to {high:g} and should run from 1 to 4. '
+    'The number is the lowest value plus the highest value. Go back to the cell above, correct the number, '
+    'run it again, and then run this one.')
 print('Task 1d: imsmetn_r is correct.')
 
 # %% [markdown] task-1 student
@@ -172,11 +185,11 @@ print('Task 1d: imsmetn_r is correct.')
 #
 # The ordinary mean counts every respondent equally. A weighted mean lets some respondents count more than others, so that the sample represents the population. It is calculated in two steps: multiply each value by its weight and add up the results; then divide by the sum of the weights.
 #
-# In the function below, `x` is the variable and `w` the weight. `ok` marks the respondents for whom both are present, and `[ok]` keeps only them. Fill in the two gaps with `x` or `w`.
+# In the function below, `x` is the variable and `w` the weight. `ok` marks the respondents for whom both are present, and `[ok]` keeps only them. Fill in the two gaps: one is `x`, the other is `w`.
 #
 # <details><summary><b>Hint</b></summary>
 #
-# The part before `/` is "weight times value". The part after `/` is "the sum of the weights".
+# The part before `/` is "weight times value": the weight `w` is already there, so the value is missing. The part after `/` is "the sum of the weights".
 #
 # </details>
 #
@@ -186,7 +199,7 @@ print('Task 1d: imsmetn_r is correct.')
 def weighted_mean(x, w):
     """Weighted mean of x with weights w, ignoring missing x."""
     ok = x.notna() & w.notna()
-    return np.sum(w[ok] * x[ok]) / np.sum(w[ok])  #? return np.sum(w[ok] * ___[ok]) / np.sum(___[ok])  # FILL IN: x or w in each gap
+    return np.sum(w[ok] * x[ok]) / np.sum(w[ok])  #? return np.sum(w[ok] * ___[ok]) / np.sum(___[ok])  # FILL IN: one gap is x, the other is w
 
 # %% [markdown] task-2
 # Would you notice if this function were wrong? On thousands of respondents any result looks plausible. So first test it on four values for which you can work out the answer by hand:
@@ -206,7 +219,7 @@ test_x, test_w = pd.Series([2, 4, 6, np.nan]), pd.Series([1, 1, 2, 5])
 try:
     test_result = weighted_mean(test_x, test_w)
 except Exception:
-    test_result = 'an error'              # usually a gap that is still empty
+    test_result = 'an error'
 assert test_result != 'an error' and np.isclose(test_result, 4.5), (
     f'Your function gives {test_result} instead of 4.5. Go back to the cell that defines '
     'weighted_mean, check the gaps, run it again, and then run this one.')

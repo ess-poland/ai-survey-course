@@ -32,6 +32,30 @@ print('Python', sys.version.split()[0])
 for lib in (pandas, numpy, statsmodels, pyreadstat, samplics):
     print(lib.__name__, lib.__version__)
 
+# %% gap-check student
+# Nothing to fill in or to study here. This cell switches on a reminder:
+# if you run a cell that still has an empty gap, a message tells you so.
+import ast
+from IPython import get_ipython
+from IPython.core.error import InputRejected
+
+GAP = '_' * 3
+
+class EmptyGap(InputRejected):
+    def _render_traceback_(self):                  # show the message only, without technical details
+        return [f'EmptyGap: {self}']
+
+class GapCheck(ast.NodeTransformer):
+    def visit(self, node):
+        if GAP in (getattr(node, 'id', None), getattr(node, 'value', None)):
+            raise EmptyGap(f'line {node.lineno} of this cell still has an empty gap. The cell was not run. '
+                           f'Replace every {GAP} with your answer, then run the cell again.')
+        return super().visit(node)
+
+checks = get_ipython().ast_transformers
+checks[:] = [c for c in checks if type(c).__name__ != 'GapCheck'] + [GapCheck()]
+print('Reminder about empty gaps: on')
+
 # %% data
 ESS_FILE = RAW / 'ess_integrated.sav'       # the only place the file name appears
 
@@ -51,7 +75,7 @@ elif not ESS_FILE.exists():
 print('Data file:', ESS_FILE.name)
 
 # %% [markdown] how-to-work
-# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on; do not edit check cells (they contain `assert`). The answer key is on the lesson page.
+# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an empty gap does not run, and a message tells you which line to fill in. After most tasks a check cell tells you whether you can go on; do not edit check cells (they contain `assert`). The answer key is on the lesson page.
 #
 # **New to Python?** To run a cell, click it and press Shift+Enter. Text after `#` is a comment for the reader; Python ignores it. If a cell stops with an error, read the last line of the message first: it usually says what is wrong. Correct the cell, run it again, and continue from there. Where you see **Hint**, click it for help with the gap.
 

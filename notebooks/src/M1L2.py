@@ -6,7 +6,7 @@
 #
 # **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
-# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an unfilled gap stops with an error or gives a wrong result. After most tasks a check cell tells you whether you can go on; do not edit check cells (they begin with `assert`). The answer key is on the lesson page.
+# **How to work.** Run the cells from top to bottom. Some cells contain a gap, written `___` and marked `# FILL IN`. Replace `___` with your own code before you run the cell; a cell with an empty gap does not run, and a message tells you which line to fill in. After most tasks a check cell tells you whether you can go on; do not edit check cells (they begin with `assert`). The answer key is on the lesson page.
 #
 # **New to Python?** To run a cell, click it and press Shift+Enter. Text after `#` is a comment for the reader; Python ignores it. If a cell stops with an error, read the last line of the message first: it usually says what is wrong. Correct the cell, run it again, and continue from there. Where you see **Hint**, click it for help with the gap.
 
@@ -23,6 +23,8 @@
 # %% include setup
 
 # %% include versions
+
+# %% include gap-check
 
 # %% [markdown] task-1
 # ## Task 1. Download the ESS file
