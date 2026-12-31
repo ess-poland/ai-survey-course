@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "1.3"
 objective: "M1 LO3"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2026-12-31"
 questions:
   - id: m1-l1-3-q1
     stem: "A survey asks how much alcohol people drink. Suppose that people who drink a lot leave this question unanswered more often than others, even when you compare people of the same age, gender and education. Which mechanism is this?"
