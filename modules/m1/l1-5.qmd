@@ -2,7 +2,7 @@
 title: "Lesson 1.5 — Visualising Survey Data"
 module: 1
 lesson: "1.5"
-time-minutes: 98
+time-minutes: 97
 objectives:
   - "Construct a publication-quality chart that meets accessibility requirements and displays the uncertainty of estimates correctly"
 ---
@@ -107,6 +107,7 @@ COURSE_STYLE = {
     'axes.spines.right': False,
     'axes.grid': True,
     'axes.grid.axis': 'x',
+    'axes.axisbelow': True,                # grid lines behind the data
     'grid.color': '#D9D9D9',
     'grid.linewidth': 0.6,
     'lines.linewidth': 1.8,
@@ -147,11 +148,11 @@ A figure should be understandable without the surrounding text. Use this templat
 
 > **Figure N. [The finding in one sentence.]** [What is plotted: statistic, variable with its scale, population.] [Weight used.] [What the intervals are.] Source: European Social Survey, [round and edition as cited in the Data Annex]; own calculations.
 
-Example of the first two elements: "**Figure 2. Mean trust in politicians differs little among the four countries.** Weighted means of `trstplt` (0 'no trust at all' to 10 'complete trust'), residents aged 15 and over. Analysis weight `anweight`. Bars show design-based 95% confidence intervals."
+Example of the first two elements: "**Figure 2. Trust in politicians is below the midpoint of the scale in all four countries.** Weighted means of `trstplt` (0 'no trust at all' to 10 'complete trust'), residents aged 15 and over. Analysis weight `anweight`. Bars show design-based 95% confidence intervals."
 
 **5. Alternative text**
 
-Alternative text is read aloud by screen readers in place of the image. It differs from a caption: it has to convey what a sighted reader would see. State the chart type, what is compared, and the main pattern, with two or three key values. For example: "Dot plot with confidence intervals of mean trust in politicians in four countries. Means range from 3.1 to 4.0 on a 0–10 scale. The intervals of the two middle countries overlap."
+Alternative text is read aloud by screen readers in place of the image. It differs from a caption: it has to convey what a sighted reader would see. State the chart type, what is compared, and the main pattern, with two or three key values. For example: "Dot plot with confidence intervals of mean trust in politicians in four countries. Means range from 2.9 to 4.1 on a 0–10 scale. The intervals of the two countries with the highest means overlap." The type of chart alone is not enough: "a dot plot of trust" tells the listener nothing about the result.
 
 In a notebook, put the alternative text in the Markdown cell directly below the figure, introduced by "Alt text:".
 
@@ -206,30 +207,53 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< notebook notebooks/m1/M1L5.ipynb >}}
 
-**Research problem.** How is trust in politicians distributed in the countries of your extract, how do the country means compare once uncertainty is shown, and how has the level changed across ESS rounds in two of them?
+**Research problem.** How is trust in politicians distributed in Hungary, Poland, Slovenia and Slovakia, how do the country means compare once uncertainty is shown, and how has the level changed across ESS rounds in two of them?
 
-**Data.** `ess_clean.parquet` from Lab M1L4 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download); a small cumulative extract for the trend chart (one variable, two countries, all available rounds), which you download from the ESS Data Portal following the Data Annex. **Libraries:** `matplotlib`, `seaborn`, `pandas`, `samplics` (through a supplied helper). **Runtime:** CPU.
+**Data.** Two files:
+
+- `ess_clean.parquet` from Lab M1L4. If you skipped that lab, `ess_clean_step1.parquet` from Lab M1L2 is enough; the notebook finds it by itself.
+- For the trend chart, a file with several ESS rounds, which you download from the ESS Data Portal. The [Data Annex](../../annexes/data-annex.qmd#multi-round-file) says what to select. Without this file the notebook uses a table of country means supplied with the course.
+
+**Libraries:** `matplotlib`, `pandas`, `numpy`, `pyreadstat`, `samplics` (in a supplied function). **Runtime:** CPU.
 
 ### Tasks
 
-1. Load the course style sheet.
-2. Chart 1: a diverging stacked bar of `trstplt` collapsed into five bands, one bar per country, weighted.
-3. Chart 2: country means of `trstplt` with design-based 95% confidence intervals, sorted by the mean.
-4. Chart 3: the trend of mean `trstplt` across rounds for two countries, with a second visual channel besides colour and a break where a round is missing.
-5. Run the greyscale check on each saved figure.
-6. Write a caption and alternative text for each figure, using the templates in Reading R1.5.
+1. Load the course style sheet and select the four countries.
+2. Figure 1: a diverging stacked bar of `trstplt` in five bands, one bar per country. Choose the weight and write a title that states the finding.
+3. Figure 2: country means of `trstplt` with design-based 95% confidence intervals. Choose the order of the countries, check which intervals overlap, and write a title that claims no more than they allow.
+4. Figure 3: the trend of mean `trstplt` in Hungary and Slovakia, with a break where a round is missing. Make the two lines different in more than colour, and write a title.
+5. Run the greyscale test on each saved figure.
+6. Write a caption and alternative text below each figure, using the templates in Reading R1.5, and review them with the checklist in the notebook.
 
-**Limits to state in the notebook.** The trend chart uses weighted means without intervals for simplicity; a difference between two rounds should not be interpreted as change without a test. If `psu` or `stratum` are not in your file, follow the Data Annex to add them before running the helper.
+**Limits to state in the captions.** Figure 3 shows weighted means without intervals, so a small difference between two rounds is not evidence of change. Some countries, among them Poland, changed the way of interviewing in one recent round; the Data Annex lists them.
 
-**Completion check.** Three saved figures, each with a caption and alternative text, each passing the greyscale check; the notebook passes *Restart and run all*.
+**Completion check.** Three figures, each saved as PNG and PDF, each with a caption and alternative text, each readable in greyscale; the notebook passes *Restart and run all*.
 
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 2: each row of `pct` sums to 100; the bars are centred so that the band "5" straddles zero. A suitable title states the finding, for example "In all three countries more respondents place their trust below the midpoint than above it" (wording depends on your data).
-- Task 3: `sort_values('mean')`. The helper returns one row per country; intervals are typically about ±0.1 to ±0.2 scale points. If two intervals overlap, the caption must not describe the countries as ranked.
-- Task 4: `linestyle=LINESTYLES[i]`. Because the index was reindexed to all rounds, Matplotlib leaves a gap where a value is `NaN`; no line crosses a missing round. The means use `pspwght`: with `anweight`, which is empty in some early rounds of the cumulative file, those rounds would appear as gaps although the country took part.
-- Task 5: in greyscale, the two trend lines remain distinguishable by marker and line style; the diverging bars remain readable by position relative to zero.
-- Task 6: each caption has the four elements (finding, what is plotted, weight, source); each alternative text names the chart type, the comparison, and two or three values.
+The numbers come from the round and edition named in the Data Annex. Your titles and texts can be worded differently and still be correct.
+
+- **Task 2.** The weight is `anweight`. `dweight` corrects only for unequal chances of selection, and `pweight` is the same for everyone in a country. (`pspwght` is not on the list, but would also be correct: within one country it gives the same percentages.) Example of a title: "In all four countries, low trust in politicians outweighs high trust".
+
+| Country | Below 5 | Answer 5 | Above 5 |
+|---|---|---|---|
+| Poland | 71.4% | 16.2% | 12.4% |
+| Slovenia | 68.5% | 16.6% | 15.0% |
+| Slovakia | 57.3% | 17.6% | 25.1% |
+| Hungary | 52.4% | 17.4% | 30.3% |
+
+- **Task 3.** Order by `mean`. Example of a title: "Trust is higher in Hungary and Slovakia than in Slovenia and Poland". The intervals of Hungary and Slovakia overlap slightly: the figure shows neither that Hungary is higher nor that the two are equal. Only a direct test can settle this (Lesson 1.6).
+
+| Country | Mean | 95% confidence interval |
+|---|---|---|
+| Hungary | 4.12 | 3.96 to 4.28 |
+| Slovakia | 3.78 | 3.57 to 3.99 |
+| Slovenia | 3.17 | 3.04 to 3.30 |
+| Poland | 2.89 | 2.75 to 3.03 |
+
+- **Task 4.** Write `i` in both gaps: `MARKERS[i]` and `LINESTYLES[i]` give each country its own marker and line style. In Hungary the mean falls from 3.9 in the first round to 1.9 in the fourth and then rises to 4.1. Slovakia has no value in rounds 1, 7 and 8, and nothing can be said about trust there in those rounds. The means use `pspwght`, because `anweight` is empty in some early rounds of the multi-round file and would create false gaps.
+- **Task 5.** In Figure 1 the outer bands have similar shades of grey; their position left or right of zero and the percentages inside them keep them apart. In Figure 3 the lines differ in marker and line style, and each has the country name next to it.
+- **Task 6.** Each caption gives the finding, what is plotted, the weight and the source; Figure 2 also says what the intervals are, and Figure 3 that none are shown. Each alternative text names the chart type, the comparison, and the main pattern with two or three values.
 
 </details>

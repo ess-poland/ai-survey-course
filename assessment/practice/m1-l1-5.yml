@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.5 (ungraded, public). Scope: assessment/practice/specs/m1-l1-5.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.5"
+objective: "M1 LO5"
+status: "draft for review (stage D5)"
+questions:
+  - id: m1-l1-5-q1
+    stem: "You have the mean life satisfaction of women and of men in 20 countries. Readers should see at once in which countries the gap between women and men is largest. Which chart fits best?"
+    options:
+      - text: "Two bars next to each other for every country, in alphabetical order."
+        correct: false
+        feedback: "The eye goes to the tallest bars, that is, to the countries with the highest satisfaction. The reader has to work out each gap alone, and the alphabet hides the order."
+      - text: "For every country two points joined by a line, with the countries ordered by the length of the line."
+        correct: true
+        feedback: "This is a dumbbell plot. The length of the line is the gap, and the order puts the largest gaps together at one end."
+      - text: "Two pie charts, one for women and one for men, with a slice for every country."
+        correct: false
+        feedback: "A pie chart shows the parts of a whole. Means of 20 countries do not add up to a whole, and nobody can compare 20 angles in two circles."
+  - id: m1-l1-5-q2
+    stem: "A bar chart shows the share of people who use the internet every day: 82% in country A and 86% in country B. The axis starts at 80%. What is wrong?"
+    options:
+      - text: "Nothing. Starting the axis at 80% makes the difference easier to see."
+        correct: false
+        feedback: "It makes the difference look much larger than it is. With bars, readers compare lengths, not the numbers on the axis."
+      - text: "Percentages must never be shown as bars."
+        correct: false
+        feedback: "Bars suit percentages well. The problem is where the axis starts."
+      - text: "The bar for country B is three times as long as the bar for A, although the values are almost equal."
+        correct: true
+        feedback: "Above 80% the bars have lengths of 2 and 6. A bar shows a quantity by its length, so its axis must start at zero. Points may use a shorter axis."
+  - id: m1-l1-5-q3
+    stem: "A figure shows mean trust in the police with 95% confidence intervals: country A from 5.1 to 5.5, country B from 5.7 to 6.1, country C from 5.4 to 5.8. Which sentence does the figure support?"
+    options:
+      - text: "Trust is higher in B than in A. For C, the figure alone does not settle whether it differs from A or from B."
+        correct: true
+        feedback: "The intervals of A and B do not overlap, so their difference is statistically significant. The interval of C overlaps both others; there a direct test is needed."
+      - text: "B is first, C is second and A is third."
+        correct: false
+        feedback: "This ranking treats every difference as certain. The interval of C overlaps the intervals of both A and B."
+      - text: "C has the same level of trust as A and B, because its interval overlaps both."
+        correct: false
+        feedback: "Overlap does not show equality. C also cannot equal both, because A and B differ from each other."
+  - id: m1-l1-5-q4
+    stem: "A chart has four solid lines with the same round points, each in a different colour. After conversion to greyscale two of the lines look the same. What is the best correction?"
+    options:
+      - text: "Choose stronger colours for these two lines."
+        correct: false
+        feedback: "Strong colours can still turn into the same shade of grey. The figure would also still depend on colour alone."
+      - text: "Add a note: \"Please print this figure in colour\"."
+        correct: false
+        feedback: "You cannot decide how others print. The note also does not help readers who do not distinguish the colours."
+      - text: "Give the lines different markers or line styles, or write the name of each country next to its line."
+        correct: true
+        feedback: "Then a second feature separates the lines, and the figure works in greyscale and for readers with a colour-vision deficiency."
+  - id: m1-l1-5-q5
+    stem: "A line chart shows that the share of people who feel unsafe after dark fell from 30% to 21% over ten years. Which text is the best **alternative text**, the text read aloud to people who cannot see the chart?"
+    options:
+      - text: "\"Line chart of the share of people who feel unsafe after dark. It falls from 30% to 21% over ten years.\""
+        correct: true
+        feedback: "It names the type of chart, says what is shown, and gives the main pattern with two values. The listener learns what a sighted reader sees."
+      - text: "\"Line chart about safety.\""
+        correct: false
+        feedback: "The listener learns that there is a chart, but not what it shows."
+      - text: "\"Source: national survey; weighted data; own calculations.\""
+        correct: false
+        feedback: "This information belongs in the caption, which everyone can read. It does not replace what can be seen in the chart."

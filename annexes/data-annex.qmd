@@ -3,7 +3,7 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** Still to be added: the variables of the remaining labs, the multi-round (cumulative) file used for country-by-round tables in Lesson 1.4, and the catch-up notebooks.
+**In preparation.** Still to be added: the variables of the remaining labs and the catch-up notebooks.
 :::
 
 ## The ESS file used in the course
@@ -61,6 +61,27 @@ Lab M1L4 adds five variables and saves the file as `ess_clean.parquet`. The rule
 
 The source was published before edition 4.3, when 24 countries were available. This value is used because it separates correct from incorrect analysis: a mean without weights, or with missing-value codes left in, rounds to a different number.
 
+## The file with several rounds {#multi-round-file}
+
+Lab M1L5 draws a trend across ESS rounds, and Lesson 1.4 shows a table of countries by rounds. Both need a file with several rounds (the videos call it the cumulative file).
+
+| | |
+|---|---|
+| Source | ESS Data Portal, the tool for building your own data file (Datafile Builder) |
+| Rounds and countries | all |
+| Variables to select | `trstplt` (trust in politicians), `trstprl` (trust in the national parliament) |
+| Added by the portal | country, round, all weights, `stratum` and `psu`; you do not select them |
+| Format | SPSS (`.sav`) |
+| Name in your project | `data/raw/ess_multiround.sav` |
+
+With these two variables the file has about 63 MB. Do not select all variables: that file has 1.7 GB and is slow to upload and open. If you have no multi-round file, Lab M1L5 uses a table of weighted means by country and round supplied with the course (`data/aggregates/trust_by_round.csv`). It contains no answers of individual respondents.
+
+**Weight.** In this file `anweight` is empty in rounds 2 and 3. For means within one country and round use `pspwght`, which gives the same result.
+
+**Self-completion in Round 10.** In Austria, Cyprus, Germany, Israel, Latvia, Poland, Serbia, Spain and Sweden respondents filled in the Round 10 questionnaire themselves, without an interviewer. A difference between Round 10 and the neighbouring rounds in these countries can come from the way of interviewing and not from a change of opinion. In the file, their records have a name that begins with `ESS10SC`.
+
+**Editions.** Checked on a file downloaded on 1 January 2027: Round 1 edition 6.7, Round 2 3.6, Round 3 3.7, Round 4 4.6, Round 5 3.6, Round 6 2.7, Round 7 2.3, Round 8 2.3, Round 9 3.3, Round 10 3.3, Round 10 self-completion 3.2, Round 11 4.3. The codebook that comes with the download gives the DOI of each. Cite the rounds you use.
+
 ## Analysis weight `anweight` in the synthetic data
 
 In the synthetic data supplied with the course, `anweight` is computed as `pspwght * pweight`, as in the Stata example of the ESS weighting guide. The guide's example in R multiplies the same product by a further 10,000 (`pspwght * pweight * 10e3`). The constant follows from how `pweight` is scaled: its formula divides the population size by the net sample size times 10,000. Multiplying every weight by the same constant does not change weighted means, proportions, or regression coefficients, and it does not change design-based standard errors. It does change weighted totals, such as estimated population counts, and any statistic computed directly from weighted counts as if they were numbers of respondents. This is why Lab M1L4 rescales weighted counts to the number of valid cases before computing an association measure. The course uses the version without the additional constant; for the purposes of the course the two versions are equivalent.
@@ -99,4 +120,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2026-12-10 | Group standard errors and degrees of freedom in `samplics` `Ttest` | course team |
 | 2026-12-30 | Round, edition, file name, and the variables loaded in Lab M1L2 (codes checked in the metadata of edition 4.3) | course team |
 | 2026-12-30 | Derived variables and the published reference value for Lab M1L4 | course team |
+| 2027-01-01 | The file with several rounds for Lessons 1.4 and 1.5 | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |
