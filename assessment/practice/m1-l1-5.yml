@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "1.5"
 objective: "M1 LO5"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2027-01-01"
 questions:
   - id: m1-l1-5-q1
     stem: "You have the mean life satisfaction of women and of men in 20 countries. Readers should see at once in which countries the gap between women and men is largest. Which chart fits best?"
