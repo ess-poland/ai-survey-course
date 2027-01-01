@@ -184,7 +184,9 @@ pd.DataFrame({'difference': [naive_diff, design_diff],
 #
 # The function `weighted_var` calculates a weighted variance; `pooled_sd` is the standard deviation typical for the two groups.
 #
-# Fill in one gap: the number to divide. Choose one of these names, which you created above: `naive_diff`, `design_diff`, `design_se`, `design_p`. Write it without quotation marks.
+# Fill in one gap: the number to divide. Choose one of these names, which you created above: `naive_diff`, `design_diff`, `design_se`, `design_p`. Write it without quotation marks. Replace only the gap and keep the rest of the line, `/ pooled_sd`.
+#
+# After every change run this cell first, and then the check cell below it. Otherwise Python still remembers the previous result.
 #
 # <details><summary><b>Hint</b></summary>
 #
@@ -205,9 +207,15 @@ print(f'Standard deviation: {pooled_sd:.2f}')
 print(f"Cohen's d:          {cohens_d:.2f}")
 
 # %% task-3 check
-assert np.isclose(cohens_d, design_diff / pooled_sd), (
-    "Cohen's d is not the weighted difference divided by the standard deviation. Use the name of the weighted "
-    'difference from Task 2b. Correct it in the cell above, RUN THAT CELL, and only then run this one.')
+print(f'Python now remembers: cohens_d = {cohens_d:.3f}')
+fix = 'Correct the line in the cell above, RUN THAT CELL, and only then run this one.'
+assert not np.isnan(design_diff), 'design_diff is empty. Run the cells of Task 2 again, from 2a down to here.'
+assert not np.isclose(cohens_d, design_diff), f'The division is missing. The line must end with "/ pooled_sd". {fix}'
+for name, value in (('naive_diff', naive_diff), ('design_se', design_se), ('design_p', design_p)):
+    assert not np.isclose(cohens_d, value / pooled_sd), (
+        f'This is the result for {name}. You need the weighted difference from Task 2b: design_diff. {fix}')
+assert abs(cohens_d - design_diff / pooled_sd) < 0.006, (
+    f'The expected line is: cohens_d = design_diff / pooled_sd. {fix}')
 print("Task 3a: Cohen's d is correct.")
 
 # %% [markdown] task-3
