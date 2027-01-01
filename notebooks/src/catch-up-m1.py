@@ -14,7 +14,7 @@ One version only, without gaps. tests/test_notebooks.py checks that the result e
 #
 # **Who needs it?** You skipped Lab M1L2 or M1L4, you start the course in Module 2, or you work in Binder, where files disappear when a session ends. If you have both files already, you do not need this notebook.
 #
-# **Estimated time:** 5 minutes, after you have downloaded the ESS file. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
+# **Estimated time:** 10 minutes, after you have downloaded the ESS file. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **How to work.** There is nothing to fill in. Do two things:
 #

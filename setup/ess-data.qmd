@@ -25,7 +25,7 @@ Lesson 1.2 and its lab walk through these steps in detail.
 
 Most labs of Modules 1 and 2 start from a file that you save in Lab M1L2 or M1L4. If you skipped one of these labs, or you start with Module 2, the catch-up notebook rebuilds both files from your own ESS download. It also helps in Binder, where files disappear when a session ends.
 
-Before you run it, store the ESS file as described in the steps above. There is nothing to fill in, and it takes about 5 minutes. If you already have the files, the notebook stops and asks before it replaces them.
+Before you run it, store the ESS file as described in the steps above. There is nothing to fill in, and it takes about 10 minutes. If you already have the files, the notebook stops and asks before it replaces them.
 
 {{< notebook notebooks/catch-up/catch-up-m1.ipynb >}}
 
