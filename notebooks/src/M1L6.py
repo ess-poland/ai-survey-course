@@ -180,17 +180,24 @@ pd.DataFrame({'difference': [naive_diff, design_diff],
 #
 # ### 3a. Cohen's d
 #
-# Cohen's d says how large a difference is compared with how much people differ in general. It divides the difference between two means by the standard deviation. A d of 0.5 means that the groups are half a standard deviation apart.
+# Cohen's d says how large a difference is compared with how much people differ in general:
 #
-# The function `weighted_var` calculates a weighted variance; `pooled_sd` is the standard deviation typical for the two groups.
+# **Cohen's d = difference between the two means / standard deviation**
 #
-# Fill in one gap: the number to divide. Choose one of these names, which you created above: `naive_diff`, `design_diff`, `design_se`, `design_p`. Write it without quotation marks. Replace only the gap and keep the rest of the line, `/ pooled_sd`.
+# A d of 0.5 means that the groups are half a standard deviation apart. The cell below already calculates the standard deviation, with the weight, and calls it `pooled_sd`. You only decide which difference to divide. You have calculated two:
+#
+# | Name | What it is |
+# |---|---|
+# | `naive_diff` | women minus men **without** the weight (Task 1b) |
+# | `design_diff` | women minus men **with** the weight (Task 2b) |
+#
+# The result should describe the population of Germany, not only the people who were interviewed. Which of the two differences do you need? Write its name in the gap, without quotation marks, and keep the rest of the line.
 #
 # After every change run this cell first, and then the check cell below it. Otherwise Python still remembers the previous result.
 #
 # <details><summary><b>Hint</b></summary>
 #
-# You need a difference between two means. The standard deviation below is weighted, so the difference should be weighted too.
+# Results about a population need the weight. The line will look like this, with one of the two names in place of the dots: `cohens_d = ... / pooled_sd`.
 #
 # </details>
 
@@ -201,7 +208,7 @@ def weighted_var(x, w):
 
 pooled_sd = np.sqrt((weighted_var(men['wrclmch'], men[WEIGHT])
                      + weighted_var(women['wrclmch'], women[WEIGHT])) / 2)
-cohens_d = design_diff / pooled_sd  #? cohens_d = ___ / pooled_sd  # FILL IN: one of the four names
+cohens_d = design_diff / pooled_sd  #? cohens_d = ___ / pooled_sd  # FILL IN: naive_diff or design_diff
 
 print(f'Standard deviation: {pooled_sd:.2f}')
 print(f"Cohen's d:          {cohens_d:.2f}")
@@ -211,9 +218,8 @@ print(f'Python now remembers: cohens_d = {cohens_d:.3f}')
 fix = 'Correct the line in the cell above, RUN THAT CELL, and only then run this one.'
 assert not np.isnan(design_diff), 'design_diff is empty. Run the cells of Task 2 again, from 2a down to here.'
 assert not np.isclose(cohens_d, design_diff), f'The division is missing. The line must end with "/ pooled_sd". {fix}'
-for name, value in (('naive_diff', naive_diff), ('design_se', design_se), ('design_p', design_p)):
-    assert not np.isclose(cohens_d, value / pooled_sd), (
-        f'This is the result for {name}. You need the weighted difference from Task 2b: design_diff. {fix}')
+assert not np.isclose(cohens_d, naive_diff / pooled_sd), (
+    f'This is the result without the weight. To describe the population, use design_diff. {fix}')
 assert abs(cohens_d - design_diff / pooled_sd) < 0.006, (
     f'The expected line is: cohens_d = design_diff / pooled_sd. {fix}')
 print("Task 3a: Cohen's d is correct.")
