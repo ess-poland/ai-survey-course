@@ -2,7 +2,7 @@
 title: "Lesson 1.6 — Hypothesis Testing in Survey Research"
 module: 1
 lesson: "1.6"
-time-minutes: 102
+time-minutes: 107
 objectives:
   - "Select and carry out a statistical test that accounts for the complex sample design, interpret the effect size, and evaluate the practical significance of the result"
 ---
@@ -165,7 +165,7 @@ deff = (est.stderror / se_srs) ** 2
 n_eff = ok.sum() / deff
 ```
 
-**Practical notes.** Remove cases with a missing outcome before calling `Ttest`; in the version tested for this course, the test returns empty results when the outcome contains missing values. Estimate one country at a time, or make stratum and PSU identifiers unique across countries, since codes may repeat between countries. A stratum that contains a single PSU prevents variance estimation within that stratum; `samplics` stops with an error, and the Data Annex describes the recommended handling for the course dataset. The Data Annex also explains how `Ttest` group standard errors and degrees of freedom differ from domain estimation, and what to report. The exact names of the design variables in your round are given in the Data Annex.
+**Practical notes.** Remove cases with a missing outcome before calling `Ttest`; in the version tested for this course, the test returns empty results when the outcome contains missing values. Estimate one country at a time, or make stratum and PSU identifiers unique across countries, since codes may repeat between countries. A stratum that contains a single PSU prevents variance estimation within that stratum; `samplics` stops with an error, and the Data Annex describes the recommended handling for the course dataset. The Data Annex also explains how `Ttest` group standard errors and degrees of freedom differ from domain estimation, what follows from the fact that `Ttest` treats the two groups as independent samples, and what to report. The exact names of the design variables in your round are given in the Data Annex.
 
 **4. From the naive test to its design-based counterpart**
 
@@ -233,31 +233,52 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< notebook notebooks/m1/M1L6.ipynb >}}
 
-**Research problem.** Two questions. First: do women report more worry about climate change than men, and how large is the difference? Second: do people born before 1989 and people born in or after 1989 differ in social trust in Poland? Each is answered twice, naively and correctly, so that you can see what the sample design changes.
+**Research problem.** Two questions. First: do women in Germany report more worry about climate change than men, and how large is the difference? Second: do people in Poland born in 1989 or later trust other people and public institutions more, or less, than people born before 1989? Each is answered twice, naively and correctly, so that you can see what the sample design changes.
 
-**Data.** `ess_clean.parquet` from Lab M1L4 (if you did not complete that lab, the catch-up notebook described in the Data Annex rebuilds this file from your own ESS download), including `psu` and `stratum` (see the Data Annex). Exercise 2 uses the Polish sample; if Poland is not in your extract, add it to your download or use the country named in the Data Annex. **Libraries:** `scipy`, `samplics`, `statsmodels`, `numpy`, `pandas`. **Runtime:** CPU.
+**Data.** `ess_clean.parquet` from Lab M1L4. If you skipped that lab, `ess_clean_step1.parquet` from Lab M1L2 is enough; the notebook finds it by itself. **Libraries:** `scipy`, `samplics`, `statsmodels`, `numpy`, `pandas`. **Runtime:** CPU.
 
 ### Tasks
 
-1. Exercise 1, naive: compare `wrclmch` (1 "not at all worried" to 5 "extremely worried") between men and women in one country with `scipy.stats.ttest_ind`. Record the difference, standard error, and p-value.
-2. Exercise 1, design-based: repeat with `samplics`, using weight, stratum, and PSU.
-3. Compute a weighted Cohen's d and the design effect of the overall mean. State the effective sample size.
-4. Exercise 2: create the cohort variable from `yrbrn`. Run design-based tests for `ppltrst`, `pplfair`, and `pplhlp`.
-5. Apply the Benjamini–Hochberg and Holm corrections to the three p-values.
-6. Complete the summary table "naive versus design-based" and write three sentences of conclusion.
+1. Naive test: compare `wrclmch` (1 "not at all worried" to 5 "extremely worried") between women and men in Germany with `scipy.stats.ttest_ind`.
+2. Design-based test: choose the columns with the weight, the strata, and the sampling units, and repeat the comparison with `samplics`. Say what the sample design changed.
+3. Calculate a weighted Cohen's d, the design effect, and the effective sample size. Check the result on the percentage of people who are very or extremely worried. Optional: the same comparison in Hungary.
+4. Create two birth cohorts from `yrbrn` in Poland and compare them on eight questions: three about trust in other people (`ppltrst`, `pplfair`, `pplhlp`) and five about trust in public institutions (`trstprl`, `trstlgl`, `trstplc`, `trstplt`, `trstprt`).
+5. Choose the correction for multiple tests that fits an exploratory screen, and compare it with Holm's method.
+6. Read the summary table "naive versus design-based" and write three sentences of conclusion.
 
-**Limits to state in the notebook.** `wrclmch` has five ordered categories; treating it as interval for a t-test is an assumption, and a comparison of the weighted share "very or extremely worried" is a reasonable robustness check. The variable belongs to a rotating module and is not present in every round (see the Data Annex). The DEFF computed here refers to one variable in one country.
+**Limits to state in the conclusion.** `wrclmch` has five ordered answers, and a t-test treats the steps between them as equal; the percentages in Task 3 are a check that does not need this assumption. People who said that climate change is not happening were not asked the question. The variable belongs to a rotating module and is not present in every round (see the Data Annex). The younger cohort is also younger in age, so one round cannot tell a generation effect from an age effect. A design effect refers to one variable in one country.
 
-**Completion check.** The summary table is filled in for both exercises, effect sizes are interpreted in words, the multiplicity correction is reported with the number of tests, and the notebook passes *Restart and run all*.
+**Completion check.** The summary table holds both questions, the conclusion gives effect sizes in words and the number of tests, and the notebook passes *Restart and run all*.
 
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 2: `samp_weight=d['anweight']`, `stratum=d['stratum']`, `psu=d['psu']`.
-- Task 3: `cohens_d = design_diff / pooled_sd`.
-- Task 5: `method='fdr_bh'`.
-- Expected pattern in Exercise 1: the design-based standard error exceeds the naive one, by an amount that depends on the country's sample design; the point estimate of the difference changes slightly because of weighting. In most ESS country samples women report somewhat more worry than men, with Cohen's d in the small range (roughly 0.1 to 0.3). An acceptable conclusion states the difference in scale points, the effect size, and that the difference is small on a five-point scale, whatever the p-value.
-- Expected pattern in Exercise 2: adjusted p-values are equal to or larger than the raw ones; Holm values are equal to or larger than Benjamini–Hochberg values. The conclusion names which items remain significant after correction and reports each difference in scale points.
-- Task 6, summary table columns: estimate of the difference, standard error, 95% confidence interval, p-value, for the naive and the design-based version; plus DEFF and effective n.
+The numbers come from the round and edition named in the Data Annex.
+
+- **Task 2.** `WEIGHT = 'anweight'`, `STRATUM = 'stratum'`, `PSU = 'psu'`. (`pspwght` is also accepted: within one country it gives the same result.) The design changes the precision, not the conclusion: the standard error is almost twice the naive one.
+
+| Women minus men, Germany | Difference | Standard error | 95% confidence interval | p |
+|---|---|---|---|---|
+| Naive | 0.21 | 0.037 | 0.13 to 0.28 | < 0.001 |
+| Design-based | 0.25 | 0.068 | 0.12 to 0.39 | < 0.001 |
+
+- **Task 3.** `cohens_d = design_diff / pooled_sd`, which gives 0.27. The design effect is 3.18, so 2,416 interviews carry the information of about 760 drawn at random. Very or extremely worried are 49.9% of men and 56.9% of women; the interval of this difference is wide, from 0.2 to 13.9 percentage points. In Hungary the p-value rises from 0.011 to 0.053, while the difference stays at about 0.1 points: very small in both versions.
+- **Task 4.** `FIRST_YEAR = 1989`. The difference is younger minus older.
+- **Task 5.** `METHOD = 'fdr_bh'` (Benjamini–Hochberg). Two of the eight questions stay below 0.05, with this method and with Holm's.
+
+| Poland, design-based | Difference | p | Adjusted p, Benjamini–Hochberg | Adjusted p, Holm |
+|---|---|---|---|---|
+| Politicians | −0.44 | 0.001 | 0.010 | 0.010 |
+| Legal system | 0.41 | 0.006 | 0.025 | 0.044 |
+| Political parties | −0.27 | 0.053 | 0.141 | 0.317 |
+| Parliament | −0.19 | 0.211 | 0.422 | 1.000 |
+| Most people can be trusted | 0.15 | 0.281 | 0.449 | 1.000 |
+| Most people try to be fair | 0.08 | 0.521 | 0.694 | 1.000 |
+| People mostly try to be helpful | −0.06 | 0.651 | 0.744 | 1.000 |
+| Police | −0.02 | 0.887 | 0.887 | 1.000 |
+
+- **Task 6.** A good conclusion says that the difference in Germany is real but small; that in Poland the younger cohort trusts politicians less and the legal system more, while the other six questions show no clear difference; and that eight tests were run and corrected. It does not say that the cohorts are equal on the other questions, or that the year of birth causes the differences.
+
+**Other countries.** In this file the design-based standard error of the difference in worry is larger than the naive one in most countries, but not in all. The difference between women and men ranges from about zero to almost half a standard deviation.
 
 </details>

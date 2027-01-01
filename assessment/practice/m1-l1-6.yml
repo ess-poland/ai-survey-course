@@ -1,0 +1,66 @@
+# Practice questions, Lesson 1.6 (ungraded, public). Scope: assessment/practice/specs/m1-l1-6.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "1.6"
+objective: "M1 LO6"
+status: "draft for review (stage D5)"
+questions:
+  - id: m1-l1-6-q1
+    stem: "In a survey of 45,000 people, those who live in cities sleep on average 3 minutes less per night than those who live in villages (p < 0.001). Which sentence reports this result best?"
+    options:
+      - text: "Living in a city strongly affects sleep, as the very small p-value shows."
+        correct: false
+        feedback: "A small p-value does not mean a strong effect. With 45,000 people even a tiny difference is statistically significant. The comparison also does not show that living in a city is the cause."
+      - text: "People in cities sleep slightly less: about 3 minutes per night, a difference too small to matter in everyday life."
+        correct: true
+        feedback: "The sentence gives the size of the difference in units that the reader understands and says what it means. The p-value only tells you that the difference is unlikely to be zero."
+      - text: "There is no difference, because 3 minutes is very little."
+        correct: false
+        feedback: "The data do show a difference. It is small, which is not the same as absent."
+  - id: m1-l1-6-q2
+    stem: "You want to know whether smokers rate their health worse than non-smokers. Health has five ordered answers, from \"very good\" to \"very bad\", and you do not want to treat the steps between them as equal. Which standard test fits, leaving the sample design aside?"
+    options:
+      - text: "One-way ANOVA, because there are five answers."
+        correct: false
+        feedback: "The number of groups decides, not the number of answers. There are two groups here. ANOVA also compares means, so it treats the steps as equal."
+      - text: "A paired test, because every person answered both questions."
+        correct: false
+        feedback: "A paired test compares two measurements of the same people. Here you compare different people: smokers and non-smokers."
+      - text: "The Mann–Whitney test."
+        correct: true
+        feedback: "The outcome is ordinal and there are two independent groups. The test asks whether a person from one group tends to give a higher answer than a person from the other."
+  - id: m1-l1-6-q3
+    stem: "Interviewers visited 75 villages and spoke to 20 people in each. The question was how satisfied people are with local public transport. An analyst calculates the standard error as if 1,500 people had been drawn independently from the whole country. What is the most likely result?"
+    options:
+      - text: "The standard error is too small, so the confidence interval is too narrow."
+        correct: true
+        feedback: "People in one village use the same buses, so their answers are alike. Twenty such interviews tell you less than twenty interviews in twenty villages."
+      - text: "The standard error is too large, so real differences will be missed."
+        correct: false
+        feedback: "It is the other way round. The analyst assumes more independent information than there is, and the result looks too certain."
+      - text: "Nothing changes, because 1,500 people is a large sample."
+        correct: false
+        feedback: "A large number of interviews does not remove the problem. What counts here is also the number of villages and how similar the answers are within them."
+  - id: m1-l1-6-q4
+    stem: "In one survey of 1,200 people the design effect is 1.1 for the mean number of children and 2.4 for mean satisfaction with the local health centre. How do you read this?"
+    options:
+      - text: "One of the two values must be wrong, because a survey has one design effect."
+        correct: false
+        feedback: "A design effect belongs to an estimate, not to a survey. It can differ between variables in the same sample."
+      - text: "The mean satisfaction is as precise as one from about 500 people drawn at random; the mean number of children is almost as precise as with the full 1,200."
+        correct: true
+        feedback: "1,200 / 2.4 = 500, and 1,200 / 1.1 is about 1,090. Opinions about a local health centre are alike within an area, so clustering costs more there."
+      - text: "Mean satisfaction is overestimated 2.4 times and has to be divided by 2.4."
+        correct: false
+        feedback: "The design effect describes precision, not the value of the mean. You divide the number of respondents by it, not the result."
+  - id: m1-l1-6-q5
+    stem: "Before collecting data, a team wrote down three hypotheses about a new school programme. A single false claim of success would lead to costly changes in many schools. How should they treat the three p-values?"
+    options:
+      - text: "Leave them as they are, because the hypotheses were planned in advance."
+        correct: false
+        feedback: "Planning protects against choosing results after the fact. It does not remove the problem that three tests give three chances of a false alarm."
+      - text: "Use the Benjamini–Hochberg method, because it finds more differences."
+        correct: false
+        feedback: "It accepts a certain share of false findings. That suits a broad search, not a decision in which one false claim is costly."
+      - text: "Use Holm's method."
+        correct: true
+        feedback: "It controls the chance of even one false alarm among the three tests, and it never finds fewer real differences than Bonferroni."
