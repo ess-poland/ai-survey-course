@@ -29,29 +29,7 @@
 
 # %% include versions
 
-# %% data
-import numpy as np
-import pandas as pd
-
-STEP1, STEP2 = CLEAN / 'ess_clean_step1.parquet', CLEAN / 'ess_clean.parquet'   # from Labs M1L2 and M1L4
-
-if DATA_SOURCE == 'synthetic':
-    try:
-        import course_tools
-    except ImportError:                     # Google Colab: install the course helpers
-        # %pip install -q --no-deps "git+https://github.com/{COURSE_OWNER}/{COURSE_REPO}@{COURSE_RELEASE}"
-        pass
-    from course_tools import write_synthetic_step1
-    write_synthetic_step1(STEP1, COURSE_OWNER, COURSE_REPO, COURSE_RELEASE)
-    print('You are running this notebook on synthetic data. The file has the structure of ESS data '
-          'but random content. The code runs; the results have no substantive meaning.')
-DATA_FILE = STEP2 if STEP2.exists() else STEP1
-if not DATA_FILE.exists():
-    raise FileNotFoundError(f'Neither {STEP2.name} nor {STEP1.name} is in {CLEAN}. Run Lab M1L2 to the end first. '
-                            'In Binder, run Lab M1L2 in the same session, or upload the file you saved from it.')
-clean = pd.read_parquet(DATA_FILE)
-print('Data file:', DATA_FILE.name)
-print('Respondents and columns:', clean.shape)
+# %% include data-clean
 
 # %% include gap-check
 

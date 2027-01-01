@@ -81,6 +81,11 @@ def make(n_per_country: int, seed: int) -> pd.DataFrame:
     df["anweight"] = np.round(df["pspwght"] * df["pweight"], 6)
     own = np.random.default_rng(seed + 2)   # separate generator: the columns above keep their values
     df["hinctnta"] = with_missing(own.integers(1, 11, len(df)), MISSING_INCOME, own)
+    own = np.random.default_rng(seed + 3)   # variables for Lab M1L6, again separate
+    df["wrclmch"] = with_missing(own.integers(1, 6, len(df)), {6: 0.01, **MISSING_1}, own)
+    for v in ("pplfair", "pplhlp", "trstplc", "trstprt"):
+        df[v] = with_missing(np.clip(np.round(own.normal(5, 2.4, len(df))), 0, 10), MISSING_2, own)
+    df["yrbrn"] = np.where(df["agea"] == 999, 7777, 2024 - df["agea"])   # 2024: an arbitrary year for invented people
     return df
 
 

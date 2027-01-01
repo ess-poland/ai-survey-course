@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 REASONS = {6: "Not applicable", 7: "Refusal", 8: "Don't know", 9: "No answer"}
-TRUST = ("trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco")
+TRUST = ("trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco", "pplfair", "pplhlp", "trstplc", "trstprt")
 VALUES = {
     "vote": {1: "Yes", 2: "No", 3: "Not eligible to vote"},
     "gndr": {1: "Male", 2: "Female"},
@@ -26,6 +26,10 @@ def _missing_codes(var: str) -> dict[int, str]:
         return {9: "No answer"}
     if var == "agea":
         return {999: "Not available"}
+    if var == "yrbrn":
+        return {7777: "Refusal", 8888: "Don't know", 9999: "No answer"}
+    if var == "wrclmch":
+        return dict(REASONS)
     if var in TRUST or var in ("eduyrs", "eisced", "hinctnta"):
         return {k * 11: r for k, r in REASONS.items() if k > 6}
     if var in ("domicil", "polintr", "health", "vote", "imsmetn"):
@@ -63,7 +67,7 @@ def write_synthetic_sav(path: Path, owner: str = "", repo: str = "", release: st
         column_labels=[LABELS.get(v, f"{v} (synthetic data)") for v in df.columns],
         variable_value_labels={v: {**VALUES.get(v, {}), **c} for v, c in codes.items()},
         # SPSS accepts at most three single codes; ESS items with four codes declare a range.
-        missing_ranges={v: [{"lo": min(c), "hi": max(c)}] if v == "health" else list(c) for v, c in codes.items()},
+        missing_ranges={v: [{"lo": min(c), "hi": max(c)}] if v == "health" or len(c) > 3 else list(c) for v, c in codes.items()},
     )
 
 
