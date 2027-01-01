@@ -1,31 +1,29 @@
-"""ESS missing-value codes.
+"""ESS missing-value codes, as in Lab M1L2.
 
-ESS files mark non-substantive answers with codes that depend on the field width
-of the variable: 6/7/8/9 for one-digit items, 66/77/88/99 for two-digit items,
-and 666/777/888/999 (or longer) for wider fields. The meaning is the same:
-6 not applicable, 7 refusal, 8 don't know, 9 no answer.
-
-The variable-by-variable dictionary used in the labs (`CODES`) is built in
-Lab M1L2 from the codebook of the round named in the Data Annex. This module
-only provides the pattern and a recoding helper that keeps the type of missingness.
+ESS files mark missing answers with codes that depend on the number of digits of
+the variable. The variable-by-variable dictionary `CODES` is built in Lab M1L2
+from the codebook of the round named in the Data Annex.
 """
 from __future__ import annotations
 
 import pandas as pd
 
 ESS_MISSING_CODES = {
-    1: {6: "not applicable", 7: "refusal", 8: "don't know", 9: "no answer"},
-    2: {66: "not applicable", 77: "refusal", 88: "don't know", 99: "no answer"},
-    3: {666: "not applicable", 777: "refusal", 888: "don't know", 999: "no answer"},
+    digits: {int(str(code) * digits): reason for code, reason in
+             {6: "not_applicable", 7: "refusal", 8: "dont_know", 9: "no_answer"}.items()}
+    for digits in (1, 2, 4)
 }
 
 
-def recode_missing(s: pd.Series, codes: dict[int, str]) -> tuple[pd.Series, pd.Series]:
-    """Return (values with codes set to missing, reason for missingness).
+def recode_missing(data: pd.DataFrame, codes: dict[str, dict[int, str]]) -> pd.DataFrame:
+    """Return a copy in which missing-value codes are NaN and
+    <variable>_miss records why each value is missing.
 
-    `codes` maps each missing-value code of this variable to its meaning, for example
-    ``{77: "refusal", 88: "don't know", 99: "no answer"}``.
+    `codes` maps each variable to its codes, for example
+    ``{"trstprl": {77: "refusal", 88: "dont_know", 99: "no_answer"}}``.
     """
-    reason = s.map(codes).astype("string")
-    values = s.mask(s.isin(list(codes)))
-    return values, reason
+    out = data.copy()
+    for var, mapping in codes.items():
+        out[var + "_miss"] = out[var].map(mapping)
+        out[var] = out[var].where(~out[var].isin(list(mapping)))
+    return out

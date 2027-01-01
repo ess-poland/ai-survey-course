@@ -8,4 +8,4 @@ from .missing import ESS_MISSING_CODES, recode_missing
 from .synthetic import write_synthetic_multiround, write_synthetic_sav, write_synthetic_step1
 
 __all__ = ["ESS_MISSING_CODES", "recode_missing", "write_synthetic_multiround", "write_synthetic_sav", "write_synthetic_step1"]
-__version__ = "0.3.0"
+__version__ = "0.4.0"

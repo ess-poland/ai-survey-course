@@ -3,6 +3,7 @@
 
 Source: notebooks/src/<LAB>.py, plain Python with the full solution.
 Output: notebooks/m<N>/<LAB>.ipynb (gaps, no outputs) and notebooks/solutions/<LAB>.ipynb.
+A source named catch-up-*.py has no gaps and gives one notebook in notebooks/catch-up/.
 
 Source format
   # %% [markdown] <tag> [solution|student]   Markdown cell; every line starts with "# "
@@ -88,6 +89,8 @@ def build(path: Path, version: str, config: list[str]) -> dict:
 
 
 def target(path: Path, version: str) -> Path:
+    if path.stem.startswith("catch-up"):
+        return ROOT / "notebooks" / "catch-up" / f"{path.stem}.ipynb"
     folder = "solutions" if version == "solution" else f"m{path.stem[1]}"
     return ROOT / "notebooks" / folder / f"{path.stem}.ipynb"
 
@@ -99,8 +102,8 @@ def main():
     a = ap.parse_args()
     config = cell_source(read_profile(a.profile))
     stale = []
-    for path in sorted(SRC.glob("M*.py")):
-        for version in VERSIONS:
+    for path in sorted(SRC.glob("[!_]*.py")):
+        for version in VERSIONS if path.stem.startswith("M") else VERSIONS[1:]:
             nb = target(path, version)
             text = json.dumps(build(path, version, config), indent=1, ensure_ascii=False) + "\n"
             if not nb.exists() or nb.read_text(encoding="utf-8") != text:

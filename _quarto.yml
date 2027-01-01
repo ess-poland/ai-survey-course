@@ -21,6 +21,7 @@ project:
     - "notebooks/m1/*.ipynb"
     - "notebooks/m2/*.ipynb"
     - "notebooks/m3/*.ipynb"
+    - "notebooks/catch-up/*.ipynb"
 
 profile:
   default: dev

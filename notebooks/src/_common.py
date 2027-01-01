@@ -96,7 +96,8 @@ if DATA_SOURCE == 'synthetic':
           'but random content. The code runs; the results have no substantive meaning.')
 elif not STEP1.exists():
     raise FileNotFoundError(f'{STEP1} does not exist. Run Lab M1L2 to the end first: it creates this file. '
-                            'In Binder, run Lab M1L2 in the same session, or upload the file you saved from it.')
+                            'If you skipped that lab, run the catch-up notebook (page "Setup: ESS data" of the course website). '
+                            'In Binder, do this in the same session, or upload the file you saved earlier.')
 clean = pd.read_parquet(STEP1)
 print('Respondents and columns:', clean.shape)
 
@@ -119,7 +120,8 @@ if DATA_SOURCE == 'synthetic':
 DATA_FILE = STEP2 if STEP2.exists() else STEP1
 if not DATA_FILE.exists():
     raise FileNotFoundError(f'Neither {STEP2.name} nor {STEP1.name} is in {CLEAN}. Run Lab M1L2 to the end first. '
-                            'In Binder, run Lab M1L2 in the same session, or upload the file you saved from it.')
+                            'If you skipped that lab, run the catch-up notebook (page "Setup: ESS data" of the course website). '
+                            'In Binder, do this in the same session, or upload the file you saved earlier.')
 clean = pd.read_parquet(DATA_FILE)
 print('Data file:', DATA_FILE.name)
 print('Respondents and columns:', clean.shape)

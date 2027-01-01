@@ -257,7 +257,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** Who votes, and what goes with satisfaction with democracy? You will fit one logistic and one linear model, and then find out how far your confidence in the second depends on what you assume about the independence of respondents.
 
-**Data.** `ess_clean.parquet` from Lab M1L4 for Model 1 (participants starting in this module build it with the catch-up notebook described in the Data Annex). Model 2 uses an all-country extract of the same round, which you download following the Data Annex and clean with the same `CODES` dictionary, so that clustering by country rests on an adequate number of clusters. **Libraries:** `statsmodels`, `pandas`, `numpy`. **Runtime:** CPU.
+**Data.** `ess_clean.parquet` from Lab M1L4 for Model 1 (participants starting in this module build it with the [catch-up notebook](../../setup/ess-data.qmd#skipped-lab)). Model 2 uses an all-country extract of the same round, which you download following the Data Annex and clean with the same `CODES` dictionary, so that clustering by country rests on an adequate number of clusters. **Libraries:** `statsmodels`, `pandas`, `numpy`. **Runtime:** CPU.
 
 ### Tasks
 

@@ -42,6 +42,39 @@ def test_notebook_runs(path, monkeypatch, tmp_path):
     NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": str(path.parent)}}).execute()
 
 
+def test_catch_up_equals_labs(monkeypatch, tmp_path):
+    """The catch-up notebook writes the same files as Labs M1L2 and M1L4."""
+    nbformat = pytest.importorskip("nbformat")
+    import pandas as pd
+    from nbclient import NotebookClient
+
+    monkeypatch.setenv("COURSE_DATA_SOURCE", "synthetic")
+    files = {}
+    for name in ("solutions/M1L2", "solutions/M1L4", "catch-up/catch-up-m1"):
+        home = tmp_path / Path(name).name
+        home.mkdir()
+        monkeypatch.setenv("HOME", str(home))
+        nb = nbformat.read(ROOT / "notebooks" / f"{name}.ipynb", as_version=4)
+        NotebookClient(nb, timeout=900, kernel_name="python3").execute()
+        files[name] = {p.stem: pd.read_parquet(p) for p in home.rglob("*.parquet")}
+    ours = files["catch-up/catch-up-m1"]
+    pd.testing.assert_frame_equal(ours["ess_clean_step1"], files["solutions/M1L2"]["ess_clean_step1"])
+    # On synthetic data Lab M1L4 starts from a ready-made file, so only its own variables are compared.
+    derived = [c for c in ours["ess_clean"] if c not in ours["ess_clean_step1"]]
+    lab = files["solutions/M1L4"]
+    assert derived == [c for c in lab["ess_clean"] if c not in lab["ess_clean_step1"]]
+    pd.testing.assert_frame_equal(ours["ess_clean"][derived], lab["ess_clean"][derived])
+
+
+def test_recode_missing_as_in_lab():
+    import pandas as pd
+    from course_tools import ESS_MISSING_CODES, recode_missing
+
+    out = recode_missing(pd.DataFrame({"trstprl": [4, 77, 88, 10]}), {"trstprl": ESS_MISSING_CODES[2]})
+    assert out["trstprl"].isna().tolist() == [False, True, True, False]
+    assert out["trstprl_miss"].tolist()[1:3] == ["refusal", "dont_know"]
+
+
 def test_config_cell_tag():
     for path in NOTEBOOKS:
         data = json.loads(path.read_text(encoding="utf-8"))
