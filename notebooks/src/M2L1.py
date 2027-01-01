@@ -9,7 +9,7 @@
 #
 # You fit the second model twice. The coefficients are the same both times; what changes is how certain they look. The question of the lab is how much of your confidence depends on treating respondents from the same country as unrelated to each other.
 #
-# **Estimated time:** 70 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
+# **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **Before you start.** You need the file you saved in Lab M1L4 (`ess_clean.parquet`). It already contains all countries, so there is nothing else to download. If you start the course with this module, run the catch-up notebook first (page "Setup: ESS data" of the course website); it creates the file in about ten minutes.
 

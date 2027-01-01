@@ -2,14 +2,14 @@
 title: "Lesson 2.1 — Linear and Logistic Regression for Attitudinal Data"
 module: 2
 lesson: "2.1"
-time-minutes: 119
+time-minutes: 99
 objectives:
   - "Build and diagnose linear and logistic regression models on weighted data, with standard errors that account for the nesting of observations in countries"
   - "Interpret coefficients, odds ratios, and marginal effects in substantive terms, and judge which form of reporting a given comparison requires"
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 59 min
+## Learning objectives · Estimated time: 1 h 39 min
 
 - **Build** and **diagnose** linear and logistic regression models on weighted data, with standard errors that account for the nesting of observations in countries
 - **Interpret** coefficients, odds ratios, and marginal effects in substantive terms, and **judge** which form of reporting a given comparison requires
@@ -251,7 +251,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< practice m2-l2-1 >}}
 
-## Lab M2L1 — Two Regression Models on Weighted Data (70 min)
+## Lab M2L1 — Two Regression Models on Weighted Data (50 min)
 
 {{< notebook notebooks/m2/M2L1.ipynb >}}
 
