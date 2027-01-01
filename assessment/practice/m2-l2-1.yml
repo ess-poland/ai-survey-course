@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "2.1"
 objective: "M2 LO1, LO2"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2027-01-01"
 questions:
   - id: m2-l2-1-q1
     stem: "A linear model explains how many hours a week people watch television. Household type has three categories, and \"living alone\" is the reference. The coefficient is −1.2 for \"couple without children\" and −4.0 for \"family with children\". Age and income are also in the model. What do you read from it?"
