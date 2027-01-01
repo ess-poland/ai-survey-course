@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "1.6"
 objective: "M1 LO6"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2027-01-01"
 questions:
   - id: m1-l1-6-q1
     stem: "In a survey of 45,000 people, those who live in cities sleep on average 3 minutes less per night than those who live in villages (p < 0.001). Which sentence reports this result best?"
