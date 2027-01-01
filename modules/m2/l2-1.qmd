@@ -255,33 +255,57 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< notebook notebooks/m2/M2L1.ipynb >}}
 
-**Research problem.** Who votes, and what goes with satisfaction with democracy? You will fit one logistic and one linear model, and then find out how far your confidence in the second depends on what you assume about the independence of respondents.
+**Research problem.** Two questions. First: who reports having voted in Poland? Second: what goes with satisfaction with democracy in all countries of the ESS file? You fit the second model twice, with the same coefficients and different standard errors, and find out how far your confidence in it depends on treating respondents from one country as unrelated to each other.
 
-**Data.** `ess_clean.parquet` from Lab M1L4 for Model 1 (participants starting in this module build it with the [catch-up notebook](../../setup/ess-data.qmd#skipped-lab)). Model 2 uses an all-country extract of the same round, which you download following the Data Annex and clean with the same `CODES` dictionary, so that clustering by country rests on an adequate number of clusters. **Libraries:** `statsmodels`, `pandas`, `numpy`. **Runtime:** CPU.
+**Data.** `ess_clean.parquet` from Lab M1L4. It already holds all countries, so there is nothing else to download. If you start the course with this module, build the file with the [catch-up notebook](../../setup/ess-data.qmd#skipped-lab). **Libraries:** `statsmodels`, `pandas`, `numpy`, `matplotlib`. **Runtime:** CPU.
 
 ### Tasks
 
-1. Model 1 (one country): logistic regression of `vote_bin` on age, gender, education, and place of residence, weighted, with standard errors clustered by PSU.
-2. Report odds ratios and average marginal effects for Model 1, and write one sentence for the AME of higher education.
-3. Model 2 (all countries): linear regression of `stfdem` on age, gender, education, `ppltrst`, and `polintr`, with country indicators, weighted. Fit it with heteroskedasticity-robust errors and with errors clustered by country.
-4. Put both versions of Model 2 in one table with `summary_col` and compare the widths of the confidence intervals.
-5. Run the diagnostic checklist for Model 2.
-6. Write a conclusion of four to five sentences on what neglecting the data structure would have led you to claim.
+1. Model 1 (Poland): logistic regression of `vote_bin` on age, gender, education, and place of residence, weighted. Choose the type of model and the variable that identifies the clusters.
+2. Read the average marginal effects of education, decide which number to report when you compare countries, and write one sentence about higher education.
+3. Model 2 (all countries): linear regression of `stfdem` on age, gender, education, `ppltrst`, and `polintr`, with country indicators, weighted. Check the direction of `polintr`, choose the clusters, and fit the model with robust and with clustered standard errors.
+4. Compare the two versions of Model 2 in one table and on a plot of confidence intervals.
+5. Run four diagnostic checks of Model 2 and note what you found.
+6. Save the results and write a conclusion of four to five sentences: what would you have claimed if you had ignored the countries?
 
-**Limits to state in the notebook.** Self-reported turnout exceeds official turnout in most countries, so Model 1 describes reported voting. Model 2 pools countries with `anweight`; the pooled coefficients are dominated by the most populous countries. The model assumes that `stfdem` means the same in every country, an assumption that Lesson 2.2 teaches you to test for multi-item indices.
+Age enters both models in tens of years (`age10`), so its coefficient describes a difference of ten years. The code in Reading R2.1 uses single years (`agea`), so its coefficient for age is ten times smaller for the same relationship.
 
-**Completion check.** Both models reported with weights and the type of standard error named; AMEs shown for Model 1; the two-column table and the SE ratios shown for Model 2; a written conclusion; *Restart and run all* passes.
+**Limits to state in the conclusion.** More people report having voted than official results show, so Model 1 describes reported voting. Model 2 pools countries with `anweight`, so its coefficients describe mostly the most populous countries. About 30 countries is the lower end of what clustering by country needs. The model assumes that `stfdem` means the same in every country; Lesson 2.2 teaches you to test such an assumption for sets of questions.
 
-**Optional deep dive (outside the core path and not assessed).** *A random-intercept model with `MixedLM`.* Reading plus an optional notebook section: `smf.mixedlm('stfdem ~ agea + C(gndr) + C(edu3)', data=a, groups=a['cntry'])`, reading the between-country variance and the intraclass correlation, and why the estimate of that variance is imprecise when the number of countries is small. `MixedLM` does not accept sampling weights, which is stated as a limitation of the illustration.
+**Completion check.** The average marginal effects of Model 1 and both versions of Model 2 are calculated, the table is saved as `outputs/m2l1_table.txt` (you will use it in Lesson 3.1), the conclusion is written, and the notebook passes *Restart and run all*.
+
+**Optional deep dive (outside the core path and not assessed).** *A random-intercept model with `MixedLM`.* The last section of the notebook splits the variation in satisfaction into a part between countries and a part within them, and reads the intraclass correlation. `MixedLM` does not accept sampling weights, and the variance between about 30 countries is estimated imprecisely.
 
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 1: `sm.families.Binomial()`.
-- Task 2: an acceptable sentence gives the AME in percentage points with its reference group, for example "respondents with higher education are on average about N percentage points more likely to report voting than otherwise similar respondents with lower education". Odds ratios may be listed but are not used for the comparison.
-- Task 3: `cov_type='cluster'`, `groups=a['cntry']`. The printed number of clusters is the number of countries in the round; the lab is designed for a number large enough for the method, and the notebook stops with a message if fewer than 20 countries are present.
-- Task 4: coefficients are identical in the two columns; standard errors differ. Clustered standard errors are typically larger, often by a factor well above 1 for predictors whose association varies between countries. The exact names of the coefficient rows depend on how categorical variables are coded in your file; adjust `keep` to the names printed by `m2_robust.params.index`.
-- Task 5: age commonly shows a non-linear pattern; a rejection by RESET is a reason to add `I(agea**2)` and compare.
-- Task 6: the conclusion names at least one predictor whose interval widens enough to change what can be claimed, states that point estimates did not change, and notes that `polintr` is coded so that higher values mean less interest.
+The numbers come from the round and edition named in the Data Annex.
+
+- **Task 1.** `FAMILY = 'binomial'`, because the outcome has two values. `CLUSTER = 'psu_id'`: with one country, `cntry` would give a single cluster. The model uses 1,339 respondents in 767 sampling units.
+- **Task 2.** `MEASURE = 'AME'`. The scale of an odds ratio depends on the unexplained variation, which differs between models.
+
+| Reported voting, Poland, compared with lower education | Odds ratio (95% CI) | AME in percentage points (95% CI) |
+|---|---|---|
+| Medium education | 3.00 (2.02 to 4.46) | 14.4 (9.3 to 19.8) |
+| Higher education | 5.09 (3.11 to 8.33) | 18.3 (13.1 to 23.6) |
+
+An example of the sentence: "In Poland, respondents with higher education are on average about 18 percentage points more likely to report having voted than respondents with lower education of the same age, gender and type of place of residence."
+
+- **Task 3.** `HIGHER_MEANS = 'less'`: code 4 of `polintr` is "not at all interested". `CLUSTER_2 = 'cntry'`. The model uses 47,533 respondents in 30 countries. The notebook stops if an ESS file has fewer than 20 countries.
+- **Task 4.** The coefficients are identical. Most clustered standard errors are larger, up to 2.3 times.
+
+| Satisfaction with democracy (0–10) | Coefficient | 95% CI, robust | 95% CI, clustered by country | SE ratio |
+|---|---|---|---|---|
+| Age, ten years | −0.064 | −0.085 to −0.042 | −0.113 to −0.015 | 2.28 |
+| Woman (reference: man) | −0.044 | −0.125 to 0.037 | −0.180 to 0.092 | 1.69 |
+| Medium education (reference: lower) | −0.235 | −0.347 to −0.123 | −0.473 to 0.004 | 2.13 |
+| Higher education (reference: lower) | −0.036 | −0.148 to 0.076 | −0.141 to 0.070 | 0.94 |
+| Trust in people, one step | 0.228 | 0.209 to 0.246 | 0.205 to 0.250 | 1.19 |
+| Less interest in politics, one step | −0.245 | −0.294 to −0.196 | −0.318 to −0.171 | 1.50 |
+
+Medium education is the predictor to notice: its clustered interval just reaches zero. For higher education the ratio is slightly below 1. A clustered standard error is an estimate too, based here on 30 countries; this is not a reason to choose the smaller one.
+
+- **Task 5.** The average residuals stay close to zero. The largest variance inflation factor is 2.1. The largest 1% of the weights carry 11% of the total weight; limiting them changes no coefficient by more than 0.4 standard errors. RESET rejects the straight-line form (F = 9.7, p = 0.002). The relationship with age is curved, with the lowest satisfaction at about 54 years, so the single coefficient for age should not be read as a steady decline.
+- **Task 6.** A good conclusion says that the coefficients did not change; that robust standard errors would have made the difference for medium education look certain, while the clustered interval leaves it open; that higher trust in people goes with higher satisfaction, and less interest in politics with lower satisfaction, in both versions; and that these are associations which describe mostly the largest countries. It does not say that there is "no difference" where an interval contains zero.
 
 </details>

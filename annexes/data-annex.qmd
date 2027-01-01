@@ -49,6 +49,19 @@ Lab M1L4 adds five variables and saves the file as `ess_clean.parquet`. The rule
 | `trstlgl3` | `trstlgl` | low (0–3), medium (4–6), high (7–10) |
 | `imsmetn_r` | `imsmetn` | 1 allow none to 4 allow many; higher = more open |
 
+## Variables made in Lab M2L1
+
+Lab M2L1 starts from `ess_clean.parquet` and makes four more variables. It does not save them in the file.
+
+| Variable | From | Values |
+|---|---|---|
+| `age10` | `agea` | age in tens of years |
+| `gender` | `gndr` | man, woman |
+| `place` | `domicil` | big city, suburbs, town, village, farm |
+| `psu_id` | `cntry`, `psu` | sampling unit with the country code in front, because the same number can occur in two countries |
+
+In `polintr` a higher value means **less** interest in politics: 1 is "very interested", 4 is "not at all interested".
+
 ## Catch-up notebook for Modules 1 and 2 {#catch-up}
 
 If you skipped Lab M1L2 or M1L4, the catch-up notebook creates the same files from your own ESS download. Open it from the page [Setup: ESS data](../setup/ess-data.qmd#skipped-lab).
@@ -137,4 +150,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2027-01-01 | Catch-up notebook for Modules 1 and 2 | course team |
 | 2027-01-01 | `samplics` `Ttest`: groups treated as independent, strata with a single PSU | course team |
 | 2027-01-01 | The file with several rounds for Lessons 1.4 and 1.5 | course team |
+| 2027-01-01 | Variables made in Lab M2L1 | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

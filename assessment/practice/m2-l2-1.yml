@@ -1,0 +1,66 @@
+# Practice questions, Lesson 2.1 (ungraded, public). Scope: assessment/practice/specs/m2-l2-1.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "2.1"
+objective: "M2 LO1, LO2"
+status: "draft for review (stage D5)"
+questions:
+  - id: m2-l2-1-q1
+    stem: "A linear model explains how many hours a week people watch television. Household type has three categories, and \"living alone\" is the reference. The coefficient is −1.2 for \"couple without children\" and −4.0 for \"family with children\". Age and income are also in the model. What do you read from it?"
+    options:
+      - text: "People in families with children watch 4 hours a week."
+        correct: false
+        feedback: "A coefficient of a category is a difference, not a level. How many hours these people watch depends also on the intercept and on the other predictors."
+      - text: "People in families with children watch 4 hours less than everyone else in the survey."
+        correct: false
+        feedback: "The comparison is with one group only, the reference category: people living alone. It is not a comparison with all the others together."
+      - text: "People in families with children watch 4 hours less than people living alone, and 2.8 hours less than couples without children, at the same age and income."
+        correct: true
+        feedback: "Each coefficient is a difference from people living alone. The difference between the two other groups is −4.0 − (−1.2) = −2.8. The sentence also says what is held equal."
+  - id: m2-l2-1-q2
+    stem: "The same logistic model of using online banking was fitted in two countries. For having a university degree, country A has an odds ratio of 3.0 and country B of 2.0. The average marginal effect is 12 percentage points in both. What can you say about the two countries?"
+    options:
+      - text: "On average, the predicted probability of using online banking is higher by about the same amount for people with a degree in both countries."
+        correct: true
+        feedback: "This is what the average marginal effect says, in units that can be compared more safely. The size of an odds ratio also depends on how much each model leaves unexplained."
+      - text: "A degree matters more in country A, because its odds ratio is larger."
+        correct: false
+        feedback: "Odds ratios from two models are not on the same scale. They can differ even if the differences in probability are the same, as they are here."
+      - text: "One of the results must be wrong, because the odds ratios and the marginal effects disagree."
+        correct: false
+        feedback: "Both can be right. The same difference in percentage points gives a different odds ratio when one country starts from a high level of use and the other from a low one."
+  - id: m2-l2-1-q3
+    stem: "In a model of satisfaction with health, fitted to 250 people, the confidence interval for income is very wide. The variance inflation factor (VIF) of income is 1.2. What does the VIF tell you?"
+    options:
+      - text: "Income has to be removed, because its VIF is above 1."
+        correct: false
+        feedback: "1 is the lowest possible value, so almost every predictor has a VIF above 1. Values above about 5 deserve a closer look."
+      - text: "Overlap with the other predictors is not the reason for the wide interval."
+        correct: true
+        feedback: "A VIF of 1.2 means that income hardly overlaps with the other predictors. Look for another reason, for example the small number of people or the small differences in income between them."
+      - text: "Income is not related to satisfaction with health, because its VIF is small."
+        correct: false
+        feedback: "The VIF does not use the outcome at all. It only says how well income can be predicted from the other predictors."
+  - id: m2-l2-1-q4
+    stem: "A study of job satisfaction covers 4,000 employees of 6 companies. Anna treats all employees as independent. Ben clusters the standard errors by company. Whose standard errors can you trust?"
+    options:
+      - text: "Ben's, because clustering is always the cautious choice."
+        correct: false
+        feedback: "The method needs many clusters. With only six, the standard errors are unreliable and usually too small."
+      - text: "Anna's, because 4,000 employees are a large sample."
+        correct: false
+        feedback: "People who work in the same company share its pay and its management, so their answers are alike. Ignoring this usually makes results look more certain than they are, however large the sample."
+      - text: "Neither: Anna ignores what employees of one company share, and Ben has too few clusters."
+        correct: true
+        feedback: "Both may overstate the certainty. A better start is an indicator for each company and clusters at a lower level, such as departments, if there are enough of them."
+  - id: m2-l2-1-q5
+    stem: "A public library has data on 10,000 readers. Task 1: pick out the readers who will probably not renew their card, so that they get a reminder. Task 2: estimate how strongly distance from the library is related to renewing, with a confidence interval. Which Python library suits which task?"
+    options:
+      - text: "`scikit-learn` for both, because both tasks can use logistic regression."
+        correct: false
+        feedback: "The model can be the same, but the aim is not. `scikit-learn` does not report standard errors or confidence intervals for the coefficients, and Task 2 needs them."
+      - text: "`scikit-learn` for Task 1, `statsmodels` for Task 2."
+        correct: true
+        feedback: "Task 1 is prediction: what counts is how well the model works for new readers. Task 2 is inference: what counts is a coefficient and its uncertainty."
+      - text: "`statsmodels` for both, because good predictions need significant coefficients."
+        correct: false
+        feedback: "They do not. A model can predict well with coefficients that are not significant. Predictions are judged on data the model has not seen, and `scikit-learn` has the tools for that."
