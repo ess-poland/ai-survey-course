@@ -65,3 +65,25 @@ def write_synthetic_sav(path: Path, owner: str = "", repo: str = "", release: st
         # SPSS accepts at most three single codes; ESS items with four codes declare a range.
         missing_ranges={v: [{"lo": min(c), "hi": max(c)}] if v == "health" else list(c) for v, c in codes.items()},
     )
+
+
+def write_synthetic_multiround(path: Path) -> None:
+    """Write a small synthetic file with several rounds (Lab M1L5): one country misses a round."""
+    import numpy as np
+    import pyreadstat
+
+    rng = np.random.default_rng(2027)
+    frames = []
+    for r in range(1, 7):                                # synthetic rounds, not ESS round numbers
+        for i, country in enumerate(("AT", "CZ", "HU", "PL")):
+            if (country, r) == ("CZ", 3):
+                continue
+            n = 200
+            trust = np.clip(np.round(rng.normal(3.5 + 0.4 * i + 0.1 * r, 2, n)), 0, 10)
+            trust[rng.random(n) < 0.04] = 88
+            w = np.round(rng.lognormal(0, 0.3, n), 6)
+            frames.append(pd.DataFrame({"name": "synthetic", "cntry": country, "essround": r, "trstplt": trust, "pspwght": w,
+                                        "anweight": np.nan if r == 2 else w}))   # empty in an early round, as in the ESS
+    pyreadstat.write_sav(pd.concat(frames, ignore_index=True), str(path),
+                         column_labels={"trstplt": "Trust in politicians (synthetic data)"},
+                         variable_value_labels={"trstplt": {88: "Don't know"}}, missing_ranges={"trstplt": [88]})

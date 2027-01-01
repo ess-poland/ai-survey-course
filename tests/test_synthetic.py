@@ -47,3 +47,10 @@ def test_data_files_in_git():
     assert "data/synthetic/ess_synthetic.csv" in files
     allowed = ("data/synthetic/ess_synthetic.csv", "data/demo/", "data/fit-tables/", "data/path-c/")
     assert not [f for f in files if not f.startswith(allowed)]
+
+
+def test_aggregates_hold_no_respondents():
+    import pandas as pd
+    df = pd.read_csv(Path(__file__).resolve().parent.parent / "data" / "aggregates" / "trust_by_round.csv")
+    assert list(df.columns) == ["cntry", "essround", "mean", "n"]
+    assert not df.duplicated(["cntry", "essround"]).any() and df["n"].min() >= 100
