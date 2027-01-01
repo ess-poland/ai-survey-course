@@ -188,7 +188,9 @@ print('Task 2b: the percentages are weighted correctly.')
 #
 # A good title says **what the figure shows**, not what the variable is called. Example on another topic: "Younger people use the internet more often than older people", not "Internet use by age".
 #
-# Write one sentence, based on the columns `below 5` and `above 5`. Keep it under about 75 characters, so that it fits above the figure.
+# Write one sentence, based on the columns `below 5` and `above 5`. Many different sentences are correct. Keep yours under about 75 characters, so that it fits above the figure. You can start from this pattern and complete it: "In ... countries, ... trust in politicians is more common than ... trust".
+#
+# The check cell below only comments on the form of the title. It does not stop the notebook.
 #
 # <details><summary><b>Hint</b></summary>
 #
@@ -198,6 +200,18 @@ print('Task 2b: the percentages are weighted correctly.')
 
 # %% task-2
 TITLE_1 = 'In all four countries, low trust in politicians outweighs high trust'  #? TITLE_1 = '___'  # FILL IN: the finding, in one sentence
+
+# %% task-2 check
+def check_title(title, task):
+    """Comment on the form of a title. Whether it is true, only you can judge."""
+    print(f'{task}, your title: {title}')
+    if len(title.split()) < 5 or 'trstplt' in title:
+        print('It looks like a topic, not a finding. A finding says what is larger, smaller, or different, and where. '
+              'You can go on, or write a fuller title in the cell above and run that cell and this one again.')
+    else:
+        print('Check yourself that it agrees with the numbers.')
+
+check_title(TITLE_1, 'Task 2')
 
 # %% [markdown] task-2
 # ### 2d. Draw the figure
@@ -228,16 +242,6 @@ ax.legend(ncol=5, loc='upper center', bbox_to_anchor=(0.5, -0.2),
           title='Trust in politicians: 0 = no trust at all, 10 = complete trust')
 save_figure(fig, 'm1l5_figure1')
 plt.show()
-
-# %% task-2 check
-def check_title(title, task):
-    """Check the form of a title. Whether it is true, only you can judge."""
-    assert len(title.split()) >= 5 and 'trstplt' not in title, (
-        f'The title "{title}" is a label, not a finding. Write a full sentence that says what the figure shows, '
-        'without the name of the variable. Correct the title, RUN THAT CELL and the cell with the figure, and only then run this one.')
-    print(f'{task}: the title has the form of a finding. Check yourself that it agrees with the numbers.')
-
-check_title(TITLE_1, 'Task 2')
 
 # %% [markdown] task-2
 # **How to read it.** The further a bar extends to the left, the more people chose an answer below 5. The country with the largest share of low trust is at the top.
@@ -337,6 +341,9 @@ print('Task 3b: the order is correct.')
 # %% task-3
 TITLE_2 = 'Trust is higher in Hungary and Slovakia than in Slovenia and Poland'  #? TITLE_2 = '___'  # FILL IN: the finding, in one sentence
 
+# %% task-3 check
+check_title(TITLE_2, 'Task 3')
+
 # %% [markdown] task-3
 # Nothing to fill in below. `ax.errorbar` draws each mean as a point and its interval as a horizontal line. `xerr` needs the **distances** from the mean to the two ends of the interval, which is why the cell subtracts. The country with the highest mean is at the top. The axis does not start at zero; for points this is acceptable, for bars it would not be.
 
@@ -348,9 +355,6 @@ ax.margins(y=0.15)                                     # some space above and be
 ax.set(title=TITLE_2, xlabel='Mean trust in politicians (0–10), weighted, with 95% confidence interval')
 save_figure(fig, 'm1l5_figure2')
 plt.show()
-
-# %% task-3 check
-check_title(TITLE_2, 'Task 3')
 
 # %% [markdown] task-3 student
 # In one or two sentences: for which neighbouring countries do the intervals overlap, and what can you **not** conclude about them?
