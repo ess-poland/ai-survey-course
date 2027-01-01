@@ -86,6 +86,11 @@ def make(n_per_country: int, seed: int) -> pd.DataFrame:
     for v in ("pplfair", "pplhlp", "trstplc", "trstprt"):
         df[v] = with_missing(np.clip(np.round(own.normal(5, 2.4, len(df))), 0, 10), MISSING_2, own)
     df["yrbrn"] = np.where(df["agea"] == 999, 7777, 2024 - df["agea"])   # 2024: an arbitrary year for invented people
+    own = np.random.default_rng(seed + 4)   # variables for Lab M2L3, again separate
+    for v in ("imdfetn", "impcntr"):
+        df[v] = with_missing(own.integers(1, 5, len(df)), MISSING_1, own)
+    for v in ("imueclt", "imwbcnt"):
+        df[v] = with_missing(np.clip(np.round(own.normal(5, 2.4, len(df))), 0, 10), MISSING_2, own)
     return df
 
 

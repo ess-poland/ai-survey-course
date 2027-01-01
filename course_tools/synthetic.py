@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 REASONS = {6: "Not applicable", 7: "Refusal", 8: "Don't know", 9: "No answer"}
-TRUST = ("trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco", "pplfair", "pplhlp", "trstplc", "trstprt")
+TRUST = ("trstprl", "trstlgl", "trstplt", "stfdem", "ppltrst", "imbgeco", "pplfair", "pplhlp", "trstplc", "trstprt", "imueclt", "imwbcnt")
 VALUES = {
     "vote": {1: "Yes", 2: "No", 3: "Not eligible to vote"},
     "gndr": {1: "Male", 2: "Female"},
@@ -32,7 +32,7 @@ def _missing_codes(var: str) -> dict[int, str]:
         return dict(REASONS)
     if var in TRUST or var in ("eduyrs", "eisced", "hinctnta"):
         return {k * 11: r for k, r in REASONS.items() if k > 6}
-    if var in ("domicil", "polintr", "health", "vote", "imsmetn"):
+    if var in ("domicil", "polintr", "health", "vote", "imsmetn", "imdfetn", "impcntr"):
         return {k: r for k, r in REASONS.items() if k > 6}
     return {}
 
