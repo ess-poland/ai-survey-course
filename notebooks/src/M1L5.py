@@ -190,7 +190,7 @@ print('Task 2b: the percentages are weighted correctly.')
 #
 # Write one sentence, based on the columns `below 5` and `above 5`. Many different sentences are correct. Keep yours under about 75 characters, so that it fits above the figure. You can start from this pattern and complete it: "In ... countries, ... trust in politicians is more common than ... trust".
 #
-# The check cell below only comments on the form of the title. It does not stop the notebook.
+# The next cell shows your title with two questions. Python cannot judge whether the title is good, so answer them yourself. A long title can still be only a topic: "Trust in politicians, from no trust to complete trust" names the scale but says nothing about the result.
 #
 # <details><summary><b>Hint</b></summary>
 #
@@ -203,13 +203,16 @@ TITLE_1 = 'In all four countries, low trust in politicians outweighs high trust'
 
 # %% task-2 check
 def check_title(title, task):
-    """Comment on the form of a title. Whether it is true, only you can judge."""
+    """Show the title with questions to answer. Python cannot judge whether a title is a good one."""
     print(f'{task}, your title: {title}')
     if len(title.split()) < 5 or 'trstplt' in title:
-        print('It looks like a topic, not a finding. A finding says what is larger, smaller, or different, and where. '
-              'You can go on, or write a fuller title in the cell above and run that cell and this one again.')
-    else:
-        print('Check yourself that it agrees with the numbers.')
+        print('This is very short or contains the name of the variable, so it is probably a topic, not a finding.')
+    print('Ask yourself:')
+    print('  1. Does it say what is larger, smaller or different, and in which countries?')
+    print('  2. Does it agree with the numbers?')
+    print('Topic:   "Internet use by age, from never to every day"')
+    print('Finding: "Younger people use the internet more often than older people"')
+    print('If yours is a topic, write a new title in the cell where you defined it, and run that cell again.')
 
 check_title(TITLE_1, 'Task 2')
 
