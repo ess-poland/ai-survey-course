@@ -14,7 +14,7 @@ One version only, without gaps. tests/test_notebooks.py checks that the result e
 #
 # **Who needs it?** You skipped Lab M2L3, you start the course in Module 3, or you work in Binder, where files disappear when a session ends. If you did Lab M2L3 and have both files, you do not need this notebook.
 #
-# **Estimated time:** 5 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
+# **Estimated time:** 10 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **Before you start.** You need the file `ess_clean.parquet`. It comes from Lab M1L4, or from the first catch-up notebook ("The Files from Labs M1L2 and M1L4", page "Setup: ESS data" of the course website). If you have neither, run that notebook first. In Binder, run it in the same session.
 #

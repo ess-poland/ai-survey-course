@@ -38,7 +38,7 @@ This notebook builds both files from your own ESS download. Before you run it, s
 
 ### Second notebook: the segment files from Lab M2L3 {#catch-up-2}
 
-This notebook divides respondents in Austria into four segments, with the same settings as Lab M2L3, and saves the two files that Lab M3L5 needs. It starts from `ess_clean.parquet`, so run the first notebook before it if you do not have this file. In Binder, run both in the same session. It takes about 5 minutes. If you already have segment files, for example for another country, the notebook stops and asks before it replaces them.
+This notebook divides respondents in Austria into four segments, with the same settings as Lab M2L3, and saves the two files that Lab M3L5 needs. It starts from `ess_clean.parquet`, so run the first notebook before it if you do not have this file. In Binder, run both in the same session. It takes about 10 minutes. If you already have segment files, for example for another country, the notebook stops and asks before it replaces them.
 
 {{< notebook notebooks/catch-up/catch-up-m2.ipynb >}}
 
