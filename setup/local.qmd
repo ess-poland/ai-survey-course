@@ -43,7 +43,7 @@ pip install --no-deps -e .
 jupyter lab
 ```
 
-On macOS, `lightgbm` (needed only in Lab M2L4) also requires the OpenMP library. If importing it fails with a message about `libomp`, install it with `brew install libomp`.
+On macOS, `lightgbm` (needed only in Lab M2L4) also requires the OpenMP library. If it is missing, the lab still works: the notebook uses `scikit-learn` for the imputation, and the results differ slightly from the answer key. To get the same results, install the library with `brew install libomp`.
 
 ## Storage paths
 

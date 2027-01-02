@@ -1,0 +1,66 @@
+# Practice questions, Lesson 2.4 (ungraded, public). Scope: assessment/practice/specs/m2-l2-4.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "2.4"
+objective: "M2 LO6"
+status: "draft for review (stage D5)"
+questions:
+  - id: m2-l2-4-q1
+    stem: "A hospital surveyed 2,000 patients. A model of satisfaction with care uses 1,420 of them, because many did not answer the question about waiting time. The report says: \"We made no assumptions about missing answers, because we did not fill in anything.\" What do you say?"
+    options:
+      - text: "This is right: assumptions are needed only when values are imputed."
+        correct: false
+        feedback: "The program left out 580 people. This is also a way of treating missing answers, and its results are correct only under certain conditions."
+      - text: "The report does make an assumption: that leaving out these 580 patients does not change the relationships in the model."
+        correct: true
+        feedback: "The authors should report how many patients were lost and why, and compare them with the others, for example by age and satisfaction."
+      - text: "This is right, because 1,420 patients are enough for a model."
+        correct: false
+        feedback: "The size of the sample affects precision. It does not show whether the patients who stayed are like those who were left out."
+  - id: m2-l2-4-q2
+    stem: "In a health survey 30% of people did not say how many hours a week they exercise. The analyst gives all of them the average of the others, 3 hours. What happens to the standard deviation of exercise, and to its correlation with a health score that everyone has?"
+    options:
+      - text: "Both stay the same, because the average has not changed."
+        correct: false
+        feedback: "Only the average stays the same. Almost a third of the people now have exactly the same number of hours, so the variable describes differences between people less well."
+      - text: "The standard deviation falls, and the correlation becomes stronger because there are more people."
+        correct: false
+        feedback: "The first part is right. But the added people have the same 3 hours whether their health is good or bad, so they weaken the correlation."
+      - text: "The standard deviation falls, and the correlation moves towards zero."
+        correct: true
+        feedback: "People with the filled-in value do not differ in exercise, while their health does. This block of people hides part of the relationship."
+  - id: m2-l2-4-q3
+    stem: "You fit a model to m = 4 completed copies of the data. For one coefficient the average of the squared standard errors is 0.030, and the variance of the four estimates is 0.008. What is the pooled **standard error**?"
+    options:
+      - text: "0.20"
+        correct: true
+        feedback: "The total variance is 0.030 + (1 + 1/4) × 0.008 = 0.040. The standard error is its square root, 0.20."
+      - text: "0.04"
+        correct: false
+        feedback: "This is the total variance: 0.030 + (1 + 1/4) × 0.008. One step is missing: the standard error is its square root."
+      - text: "0.17"
+        correct: false
+        feedback: "This is the square root of 0.030 alone. It leaves out the differences between the copies, that is, the uncertainty caused by the missing answers."
+  - id: m2-l2-4-q4
+    stem: "You want to know **what percentage of all people living in three countries, taken together,** do voluntary work. The countries have 80, 10 and 2 million inhabitants, and in each of them 1,500 people were interviewed. In the largest country 20% volunteer, in the others 35% and 41%. Which calculation answers the question?"
+    options:
+      - text: "The average of the three percentages: 32%."
+        correct: false
+        feedback: "This describes the average country: the country with 2 million people counts as much as the one with 80 million. It is a correct answer to a different question."
+      - text: "All respondents together, weighted with `pspwght`: about 32%."
+        correct: false
+        feedback: "`pspwght` corrects the sample inside each country, but not the size of the countries. With 1,500 interviews everywhere, each country has about the same influence."
+      - text: "All respondents together, weighted with `anweight`: about 22%."
+        correct: true
+        feedback: "`anweight` also takes the size of each population into account, so the result describes all inhabitants together. The report should add that the largest country dominates it."
+  - id: m2-l2-4-q5
+    stem: "You have replaced the missing-value codes with empty values and want to make five imputed copies of the data. Your analysis must be weighted. Which plan is right?"
+    options:
+      - text: "Make the five copies, average them into one file, and fit the weighted model once."
+        correct: false
+        feedback: "Averaging removes the differences between the copies, and these differences measure the uncertainty. The result would again be one set of guesses treated as real answers."
+      - text: "Use the weight as one of the variables in the imputation model, fit the weighted model to each copy, and then pool the five results."
+        correct: true
+        feedback: "The weight is used twice: it helps to predict the missing values, and it weights the analysis of every copy. The results are combined at the end, not the data."
+      - text: "Multiply the answers by the weight, make the five copies, and fit the model without weights."
+        correct: false
+        feedback: "Multiplied answers lose their meaning: 4 on a scale from 0 to 10 could become 7.2. The weight says how much a person counts in the analysis, it does not change what the person said."

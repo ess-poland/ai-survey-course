@@ -203,34 +203,55 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< notebook notebooks/m2/M2L4.ipynb >}}
 
-**Research problem.** How much do the conclusions of the satisfaction-with-democracy model from Lab M2L1 depend on how missing data are handled? You will estimate the model three ways, with and without weights, inside a pipeline that runs from the raw ESS file to the final table.
+**Research problem.** How much do the conclusions of a model depend on how you treat missing answers? You fit one model of satisfaction with democracy for Italy in three ways: with complete cases only, with gaps filled by the mean, and with multiple imputation. Everything runs in one pipeline, from the raw ESS file to the final table.
 
-**Data.** The raw ESS extract (the pipeline starts from the beginning by design), one country. **Libraries:** `miceforest`, `statsmodels`, `pandas`, `numpy`, `pyreadstat`. **Runtime:** CPU; imputation takes a few minutes. If it exceeds about ten minutes, reduce the number of variables imputed, not the number of datasets.
+**Data.** `ess_integrated.sav`, the file you stored in Lab M1L2. The lab starts from this raw file by design and needs no files from other labs. It uses Italy, like Videos 2.4.2 to 2.4.4, so you can compare your results with theirs. **Model:** `stfdem` explained by age, gender, education (`edu_num`, from `eisced`), trust in people (`ppltrst`), interest in politics (`polintr`, higher = less interested) and household income in deciles (`hinctnta`). This is not the model from Lab M2L1: it describes one country and includes income, the question people skip most often. **Libraries:** `miceforest`, `statsmodels`, `pandas`, `numpy`, `matplotlib`, `pyreadstat`. **Runtime:** CPU; each imputation cell usually takes less than a minute.
 
 ### Tasks
 
-1. Write the configuration cell and the functions `load()`, `recode()`, and `fit()`, reusing your code from Modules 1 and 2.
-2. Report missingness for the model variables and the number of complete cases.
-3. Variant A: complete-case analysis.
-4. Variant B: mean imputation.
-5. Variant C: multiple imputation with five datasets; fit the model on each; pool with Rubin's rules.
-6. Repeat the three variants without weights. Build the comparison table.
-7. Run *Restart and run all* and write a conclusion of five sentences.
+1. Read the configuration cell and the functions `load`, `recode` and `fit`, and run the first steps of the pipeline. The functions are ready; you do not have to write them.
+2. Count the missing answers, find the variable that removes the most people, and compare the people who stay in a complete-case analysis with those who disappear.
+3. Variant A: fit the model to complete cases.
+4. Variant B: fill the gaps with the mean and see what happens to the spread of income.
+5. Variant C: decide whether the outcome belongs in the imputation model, make five completed copies of the data, work out Rubin's rules once by hand, pool the results, and name the assumption behind them.
+6. Compare the three variants in a table and a chart, with and without weights, and check that the same seed repeats the result.
+7. Choose the variant you would report, save the results, and write a conclusion of about five sentences.
 
-**Notes on tools.** The `miceforest` calls follow the interface of the version listed in the Library Versions annex (`ImputationKernel` with `num_datasets`, `mice(iterations)`, `complete_data(dataset=i)`); argument names have changed between major versions of the library. An equivalent pipeline with `IterativeImputer(sample_posterior=True, random_state=i)` from `scikit-learn`, run once per dataset, is provided in the solved notebook as a fallback.
+**If `miceforest` does not work on your computer.** This can happen on a Mac without the library `libomp` (see [Local installation](../../setup/local.qmd)). The notebook then uses `IterativeImputer` from `scikit-learn` and says so. You can do the whole lab; the results for Variant C differ slightly from the answer key.
 
-**Limits to state in the notebook.** Five imputations keep the lab short; with a quarter of cases incomplete, more would be used in published work. The imputation treats ordinal variables as numeric. The analysis is valid under MAR given the variables in the imputation model.
+**Limits to state in the report.** The analysis is valid under MAR, given the variables in the imputation model. Most missing incomes in Italy are refusals, so MNAR cannot be ruled out. Five copies keep the lab short; with 37% of respondents incomplete, published work would use about 40. Education, interest and income are ordered categories treated as numbers.
 
-**Completion check.** Missingness report, three variants weighted and unweighted in one table, pooled results from Rubin's rules, a written conclusion; the notebook runs from the raw file to the table with *Restart and run all*.
+**Completion check.** The missing answers are counted, all three variants are in one table, weighted and unweighted, the assumption is named, the conclusion is written, and the notebook runs from the raw file to the table with *Restart and run all*.
+
+**Optional extension (not assessed).** The last section repeats Variant C with 40 copies. To see another pattern, change the country to Poland (`PL`), the example in Video 2.4.1.
 
 <details class="answer-key">
 <summary>Answer key (open after you have tried the tasks)</summary>
 
-- Task 1: `recode()` applies the full `CODES` dictionary from Lab M1L2, which includes `hinctnta` and `eisced`, and the derived variables from Lab M1L4; `edu_num` is `eisced` after that recoding, with the categories 0 and 55 also set to missing. A quick check: the maximum of `hinctnta` is 10 and its share of missing values is well above zero. If the share is zero, the missing codes are still in the data and the imputation has nothing to impute. No derived variable is computed before missing codes are recoded.
-- Task 2: `hinctnta` normally has by far the highest missing share; the number of complete cases is correspondingly lower than the sample size.
-- Task 4: `.mean()`. The standard deviation of `hinctnta` in `d_mean` is visibly smaller than in `d`.
-- Task 5: `total = u_bar + (1 + 1 / m) * b`.
-- Expected pattern: Variant A uses the fewest cases and has the largest standard errors. Variant B uses all cases and reports the smallest standard errors, which is the false precision described in the video; the coefficient of the heavily imputed variable is typically pulled towards zero. Variant C uses all cases, with standard errors between the two for most coefficients and a coefficient for income closer to Variant A than to Variant B. Differences between weighted and unweighted versions show how far the achieved sample departs from the population on the variables in the model.
-- Task 7: the conclusion names the variable responsible for most missingness, states the assumed mechanism, compares the three variants on one or two coefficients, and says which variant is reported and why.
+The numbers hold for Italy and come from the round and edition named in the Data Annex. Variant C was calculated with `miceforest`.
+
+- **Task 2.** `MAIN_GAP = 'hinctnta'`. Income is missing for 34.4% of respondents, every other variable for less than 4%. Of 2,865 respondents, 1,803 answered every question and 1,062 (37%) did not; 899 of them skipped only the question about income. Of the 985 missing incomes, 732 are refusals and 253 "don't know". The people who disappear from Variant A are less satisfied with democracy (4.66 against 5.05) and similar in education, trust and interest in politics.
+- **Task 4.** The mean of income stays at 5.17, and the standard deviation falls from 2.39 to 1.94. With multiple imputation it is 2.36.
+- **Task 5.** `USE_OUTCOME = 'yes'`. Without the outcome in the imputation model the coefficient of income falls from 0.124 to 0.084: the filled-in incomes are then unrelated to satisfaction. `TOTAL_VARIANCE = 4`: 1 from within the copies plus 3 from the differences between them, so the standard error is 2. `ASSUMPTION = 'MAR'`.
+- **Task 6.** Weighted estimates, with standard errors in brackets:
+
+| Predictor | A. Complete cases (1,803) | B. Mean imputation (2,865) | C. Multiple imputation (2,865) | C: share due to missing answers |
+|---|---|---|---|---|
+| Woman (versus man) | −0.134 (0.106) | 0.041 (0.087) | 0.057 (0.091) | 5% |
+| Age, per 10 years | 0.063 (0.031) | −0.011 (0.026) | −0.003 (0.028) | 11% |
+| Education, per level | 0.015 (0.046) | −0.026 (0.037) | −0.062 (0.040) | 3% |
+| Trust in people, per point | 0.165 (0.040) | 0.178 (0.031) | 0.187 (0.031) | 1% |
+| Less interest in politics, per step | −0.204 (0.087) | −0.349 (0.075) | −0.349 (0.077) | 3% |
+| Income, per decile | 0.113 (0.039) | 0.098 (0.037) | 0.124 (0.031) | 9% |
+
+Four things to notice:
+
+1. **Variant A has the largest standard errors**, because it uses the fewest people.
+2. **Variant B pulls the coefficient of income towards zero.** For most other predictors its standard errors are slightly smaller than in Variant C, because it treats filled-in values as real answers. For income its standard error is larger than in C: filling in the mean made incomes less varied, and a predictor that varies less is measured less precisely.
+3. **The largest changes concern questions that almost everyone answered.** The coefficient of interest in politics is −0.20 in Variant A and −0.35 in the others, because this link is stronger among the people whom Variant A leaves out. With Variant A alone you would also report that older people are more satisfied; the difference disappears when everyone is kept.
+4. **The weight changes little here.** Without it, the coefficient of income is 0.100, 0.086 and 0.113 in Variants A, B and C.
+
+- **Task 7.** Report Variant C and mention A as a check. The notebook also accepts A, if you explain why it does not matter that the people who disappear are less satisfied. It does not accept B. A good conclusion gives the number of respondents with and without imputation, names the assumption (MAR), gives one result that holds in all variants (income, trust) and one that depends on the variant (interest in politics, age), and says what can still be wrong: if people refuse because of the income itself, no variant repairs it.
+- **Optional.** With 40 copies the coefficient of income is 0.126 (0.031) and the share due to missing answers 7%. In Poland the coefficient of income is close to zero in all three variants.
 
 </details>

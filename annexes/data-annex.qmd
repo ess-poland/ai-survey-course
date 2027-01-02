@@ -79,6 +79,17 @@ It saves two files in `data/clean/` for Lesson 3.5:
 | `segments_checkpoint.json` | one row per segment: `country`, `segment`, `n`, `weighted_share`, weighted medians of the six questions, and the most common gender, age group and education (`typical_…`) with their percentages | may be used in a prompt: no answers of individual respondents |
 | `segments_members.parquet` | `cntry`, `idno`, `segment` | stays on your computer or Drive; do not share it and do not send it to an AI service |
 
+## Variables and files made in Lab M2L4
+
+Lab M2L4 starts from the raw file `data/raw/ess_integrated.sav` and uses one country. It needs no files from earlier labs. The missing-value codes are the same as in Lab M1L2, with one addition: on `eisced` the values 0 and 55 also become missing, because they are not levels of education.
+
+| Variable | From | Values |
+|---|---|---|
+| `edu_num` | `eisced` | 1 lowest to 7 highest level of education, treated as a number |
+| `higher_edu` | `edu_num` | 100 for levels 5–7, 0 for lower levels; its mean is a percentage |
+
+The lab saves one file, `outputs/m2l4_comparison.csv`: estimates, standard errors and 95% intervals of the three variants, with and without weights. It holds no answers of individual respondents. The completed copies of the data exist only while the notebook runs. They are not saved, and filled-in values must not be treated as answers of real people.
+
 ## Catch-up notebooks {#catch-up}
 
 If you skipped Lab M1L2, M1L4 or M2L3, a catch-up notebook creates the same files from your own ESS data. Open the notebooks from the page [Setup: ESS data](../setup/ess-data.qmd#skipped-lab).
@@ -172,4 +183,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2027-01-01 | Variables made in Lab M2L1 | course team |
 | 2027-01-02 | Variables and files made in Lab M2L3 | course team |
 | 2027-01-02 | Second catch-up notebook (segment files for Lesson 3.5) | course team |
+| 2027-01-02 | Variables and files made in Lab M2L4 | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

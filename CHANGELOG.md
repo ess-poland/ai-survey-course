@@ -19,6 +19,7 @@ Versions before v1.0 are working versions. The first DOI is issued with v1.0.
 - Labs M1L2 and M1L4: a cell with an empty gap no longer runs; a message names the line to fill in.
 - Lab M2L1: student and solution notebooks; lesson page, answer key and Data Annex matched to them; the lab needs no separate download for all countries. Five practice questions for Lesson 2.1.
 - Lab M2L3: student and solution notebooks; lesson page, answer key and Data Annex matched to them; the file of segment profiles for Lesson 3.5 no longer contains trust, and segment membership is a separate file. Synthetic data extended with four variables. Five practice questions for Lesson 2.3.
+- Lab M2L4: student and solution notebooks; lesson page, answer key and Data Annex matched to them; the lab uses Italy, gives the functions of the pipeline ready-made, and uses `scikit-learn` where `miceforest` does not work. Five practice questions for Lesson 2.4.
 - Second catch-up notebook: rebuilds the segment files of Lab M2L3 for Lesson 3.5. The page "ESS data" says which notebook you need.
 - Data Annex: how to get the file with several rounds, and the countries with self-completion in Round 10.
 - Data Annex: ESS round, edition, file name, the variables of Labs M1L2 and M1L4, and the published reference value for Lab M1L4.

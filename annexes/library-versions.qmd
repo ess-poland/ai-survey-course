@@ -48,7 +48,7 @@ Automated tests run with Python 3.12 and 3.13 on synthetic data. Colab changes i
 | `factor_analyzer` 0.5.1 | Stops with an error about `force_all_finite` when `scikit-learn` is 1.8 or later | Keep `scikit-learn` 1.6.1 |
 | `miceforest` 6.0.5 | Fails with `lightgbm` 4.7 | Keep `lightgbm` 4.6.0 |
 | `pingouin` 0.7.0 | Requires `pandas` 2.3 or later | Use 0.6.1 |
-| `lightgbm` on macOS | Needs the OpenMP library `libomp` | `brew install libomp` |
+| `lightgbm` on macOS | Needs the OpenMP library `libomp` | `brew install libomp`. Without it, Lab M2L4 uses `scikit-learn` for the imputation |
 
 The frameworks used on Paths A and B of Module 3 will be added here together with the Module 3 notebooks.
 
