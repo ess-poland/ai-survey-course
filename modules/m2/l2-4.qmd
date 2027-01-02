@@ -205,7 +205,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** How much do the conclusions of a model depend on how you treat missing answers? You fit one model of satisfaction with democracy for Italy in three ways: with complete cases only, with gaps filled by the mean, and with multiple imputation. Everything runs in one pipeline, from the raw ESS file to the final table.
 
-**Data.** `ess_integrated.sav`, the file you stored in Lab M1L2. The lab starts from this raw file by design and needs no files from other labs. It uses Italy, like Videos 2.4.2 to 2.4.4, so you can compare your results with theirs. **Model:** `stfdem` explained by age, gender, education (`edu_num`, from `eisced`), trust in people (`ppltrst`), interest in politics (`polintr`, higher = less interested) and household income in deciles (`hinctnta`). This is not the model from Lab M2L1: it describes one country and includes income, the question people skip most often. **Libraries:** `miceforest`, `statsmodels`, `pandas`, `numpy`, `matplotlib`, `pyreadstat`. **Runtime:** CPU; each imputation cell usually takes less than a minute.
+**Data.** `ess_integrated.sav`, the file you stored in Lab M1L2. The lab starts from this raw file by design and needs no files from other labs. It uses Italy, like Videos 2.4.2 to 2.4.4, so you can compare your results with theirs. **Model:** `stfdem` explained by age, gender, education (`edu_num`, from `eisced`), trust in people (`ppltrst`), interest in politics (`polintr`, higher = less interested) and household income in deciles (`hinctnta`). This is not the model from Lab M2L1: it describes one country and includes income, the question people skip most often. **Libraries:** `miceforest`, `statsmodels`, `pandas`, `numpy`, `matplotlib`, `pyreadstat`. **Runtime:** CPU; two cells with imputation take about half a minute each in Google Colab and up to two minutes each in Binder.
 
 ### Tasks
 
@@ -252,6 +252,6 @@ Four things to notice:
 4. **The weight changes little here.** Without it, the coefficient of income is 0.100, 0.086 and 0.113 in Variants A, B and C.
 
 - **Task 7.** Report Variant C and mention A as a check. The notebook also accepts A, if you explain why it does not matter that the people who disappear are less satisfied. It does not accept B. A good conclusion gives the number of respondents with and without imputation, names the assumption (MAR), gives one result that holds in all variants (income, trust) and one that depends on the variant (interest in politics, age), and says what can still be wrong: if people refuse because of the income itself, no variant repairs it.
-- **Optional.** With 40 copies the coefficient of income is 0.126 (0.031) and the share due to missing answers 7%. In Poland the coefficient of income is close to zero in all three variants.
+- **Optional.** With 40 copies the coefficient of income is 0.122 (0.031) and the share due to missing answers 12%, not 9%: with five copies this share is only a rough estimate. In Poland the coefficient of income is close to zero in all three variants.
 
 </details>

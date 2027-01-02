@@ -306,7 +306,7 @@ print('Task 5a: correct. The imputation model uses:', ', '.join(IMPUTE_VARS))
 # %% [markdown] task-5
 # Nothing to fill in. The next cell defines the function `impute` and uses it twice: with the outcome, as you decided, and without it, to show what would have happened. For each version it fits your model to all completed copies and prints the average coefficient of income.
 #
-# The cell usually takes less than a minute. In the code, `mice(5)` means that the method goes through all variables five times, and `num_threads=2` keeps the calculation fast on computers with many processors.
+# **This takes a while:** about half a minute in Google Colab, up to two minutes in Binder. While a cell is working, you see a turning circle or a star `[*]` next to it. The cell prints a line after each step, so wait for the line "Time". In the code, `mice(5)` means that the method goes through all variables five times, and `num_threads=2` keeps the calculation fast on computers with many processors.
 
 # %% task-5
 import time
@@ -328,9 +328,11 @@ def impute(data, m, seed, variables):
     return [data.reset_index(drop=True).assign(**{v: one[v].to_numpy() for v in variables}) for one in filled]
 
 start = time.time()
+print('Working: imputation with the outcome ...', flush=True)
 copies = impute(d, M_IMPUTE, SEED, IMPUTE_VARS)
+print('Working: imputation without the outcome ...', flush=True)
 copies_without = impute(d, M_IMPUTE, SEED, [v for v in IMPUTE_VARS if v != 'stfdem'])
-print(f'Time: {time.time() - start:.0f} seconds')
+print(f'Time: {time.time() - start:.0f} seconds\n')
 
 fits = [fit(copy) for copy in copies]
 print(f"Income coefficient, outcome used:     {np.mean([r.params['hinctnta'] for r in fits]):.3f}")
@@ -513,17 +515,21 @@ side_by_side(unweighted)
 #
 # ### 6b. Does a second run give the same result?
 #
-# Imputation uses random numbers. A reader who runs your notebook should get the same table. The cell imputes the data again: once with the same seed and once with another one. Nothing to fill in. It takes about as long as the cell in Task 5a.
+# Imputation uses random numbers. A reader who runs your notebook should get the same table. The cell imputes the data again: once with the same seed and once with another one. Nothing to fill in. It takes about as long as the cell in Task 5a, and prints each result as soon as it is ready.
 
 # %% task-6
 def income_result(seed):
     result = pool_rubin([fit(copy) for copy in impute(d, M_IMPUTE, seed, IMPUTE_VARS)]).loc['hinctnta']
     return result['estimate'], result['se']
 
+def show(name, result):
+    print(f'{name:22s} income {result[0]:.4f} (SE {result[1]:.4f})', flush=True)
+
 first = tuple(pooled.loc['hinctnta', ['estimate', 'se']])
-again, other = income_result(SEED), income_result(SEED + 1)
-for name, (estimate, se) in ((f'seed {SEED}, first run', first), (f'seed {SEED}, second run', again), (f'seed {SEED + 1}', other)):
-    print(f'{name:22s} income {estimate:.4f} (SE {se:.4f})')
+show(f'seed {SEED}, first run', first)
+again = income_result(SEED)
+show(f'seed {SEED}, second run', again)
+show(f'seed {SEED + 1}', income_result(SEED + 1))
 assert np.allclose(first, again), 'The two runs with the same seed differ. Restart the notebook and run all cells from the top.'
 print('The same seed gives the same result.')
 
@@ -608,16 +614,23 @@ print('Saved:', OUT / 'm2l4_comparison.csv', '| rows:', len(results))
 #
 # This part is not assessed. Five copies keep the lab short. A common rule of thumb says: make at least as many copies as the percentage of incomplete respondents (Task 2a). For Italy this means about 40.
 #
-# To run it, change `False` to `True` in the first line. The cell takes from one to several minutes.
+# To run it, change `False` to `True` in the first line. The cell keeps the five copies you already have and makes 35 more, five at a time, each time with another seed. This takes two to three minutes in Google Colab and longer in Binder. A line appears after every five copies, so you can see that it is working.
+#
+# **Afterwards change `True` back to `False`.** Otherwise *Restart session and run all* will also take a few minutes longer.
 
 # %% optional
 RUN_40 = False                                     # change to True to make 40 copies
 
 if RUN_40:
     start = time.time()
-    many = pool_rubin([fit(copy) for copy in impute(d, 40, SEED, IMPUTE_VARS)]).loc[list(LABELS)]
-    print(f'Time: {time.time() - start:.0f} seconds')
-    print(pooled.join(many, lsuffix=' (5 copies)', rsuffix=' (40 copies)').rename(index=LABELS).round(3).T.to_string())
+    many_fits = list(fits)                         # the five results from Task 5
+    for step in range(1, 8):
+        more = impute(d, 5, SEED + 100 * step, IMPUTE_VARS)
+        many_fits += [fit(copy) for copy in more]
+        print(f'{len(many_fits)} copies ready, {time.time() - start:.0f} seconds', flush=True)
+    many = pool_rubin(many_fits).loc[list(LABELS)]
+    print()
+    print(pooled.join(many, lsuffix=f' ({len(fits)} copies)', rsuffix=f' ({len(many_fits)} copies)').rename(index=LABELS).round(3).T.to_string())
 else:
     print('Not run. Change RUN_40 to True in the first line if you want to see the results with 40 copies.')
 
@@ -627,7 +640,7 @@ else:
 # %% [markdown] completion
 # ## Completion check
 #
-# Run the next cell. Then restart the runtime, run all cells from the top, and confirm that the notebook reaches the end without an error (in Colab: *Runtime*, then *Restart session and run all*). In this lab the second step is part of the task: a pipeline is finished only when it runs from the original file to the table in one go.
+# Run the next cell. Then restart the runtime, run all cells from the top, and confirm that the notebook reaches the end without an error (in Colab: *Runtime*, then *Restart session and run all*). If you ran the optional part, set `RUN_40` back to `False` first. In this lab the second step is part of the task: a pipeline is finished only when it runs from the original file to the table in one go.
 
 # %% completion
 assert len(copies) == M_IMPUTE and not any(copy[MODEL_VARS].isna().any().any() for copy in copies), 'The completed copies are missing or have gaps. Run the cells of Task 5.'
