@@ -160,7 +160,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 **Research problem.** If a language model is asked to answer social trust questions as a typical member of one of the attitude segments you found in Lesson 2.3, how do its answers compare with those of the real members of that segment?
 
-**Data.** `segments_checkpoint.json` from Lab M2L3 (aggregated segment profiles) and the working ESS dataset with segment membership, used locally for the benchmark. If you did not complete Lab M2L3, the catch-up notebook described in the Data Annex produces both from your own ESS download. Only the aggregated profile is given to the model, on every path. **Libraries:** as in Lab M3L1, plus `scipy`, `matplotlib`, `numpy`, `pandas`. **Runtime:** GPU for Path A only.
+**Data.** Two files from Lab M2L3 and one from Lab M1L4. `segments_checkpoint.json` holds the profiles of the segments. Only this file is used for the model, on every path. `segments_members.parquet` says which respondent belongs to which segment, and `ess_clean.parquet` holds the answers about trust. You use these two only in your notebook, to compare the synthetic answers with the real ones. If you did not complete Lab M2L3, the second [catch-up notebook](../../setup/ess-data.qmd#catch-up-2) creates the segment files. **Libraries:** as in Lab M3L1, plus `scipy`, `matplotlib`, `numpy`, `pandas`. **Runtime:** GPU for Path A only.
 
 ### Tasks
 

@@ -3,7 +3,7 @@ title: "Data Annex"
 ---
 
 ::: {.course-placeholder}
-**In preparation.** Still to be added: the variables of the remaining labs and the catch-up notebook for Lesson 3.5.
+**In preparation.** Still to be added: the variables of the remaining labs.
 :::
 
 ## The ESS file used in the course
@@ -79,16 +79,18 @@ It saves two files in `data/clean/` for Lesson 3.5:
 | `segments_checkpoint.json` | one row per segment: `country`, `segment`, `n`, `weighted_share`, weighted medians of the six questions, and the most common gender, age group and education (`typical_…`) with their percentages | may be used in a prompt: no answers of individual respondents |
 | `segments_members.parquet` | `cntry`, `idno`, `segment` | stays on your computer or Drive; do not share it and do not send it to an AI service |
 
-## Catch-up notebook for Modules 1 and 2 {#catch-up}
+## Catch-up notebooks {#catch-up}
 
-If you skipped Lab M1L2 or M1L4, the catch-up notebook creates the same files from your own ESS download. Open it from the page [Setup: ESS data](../setup/ess-data.qmd#skipped-lab).
+If you skipped Lab M1L2, M1L4 or M2L3, a catch-up notebook creates the same files from your own ESS data. Open the notebooks from the page [Setup: ESS data](../setup/ess-data.qmd#skipped-lab).
 
-| It needs | It creates | Same as the file from |
-|---|---|---|
-| `data/raw/ess_integrated.sav` | `data/clean/ess_clean_step1.parquet` | Lab M1L2 |
-| | `data/clean/ess_clean.parquet` | Lab M1L4 |
+| Notebook | It needs | It creates | Same as the file from |
+|---|---|---|---|
+| First | `data/raw/ess_integrated.sav` | `data/clean/ess_clean_step1.parquet` | Lab M1L2 |
+| First | `data/raw/ess_integrated.sav` | `data/clean/ess_clean.parquet` | Lab M1L4 |
+| Second | `data/clean/ess_clean.parquet` | `data/clean/segments_checkpoint.json` | Lab M2L3, Austria, four segments |
+| Second | `data/clean/ess_clean.parquet` | `data/clean/segments_members.parquet` | Lab M2L3, Austria, four segments |
 
-An automated test compares the results of the notebook with those of the two labs.
+Automated tests compare the results of the notebooks with those of the labs.
 
 ## Published reference value for Lab M1L4 {#published-reference-value}
 
@@ -169,4 +171,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2027-01-01 | The file with several rounds for Lessons 1.4 and 1.5 | course team |
 | 2027-01-01 | Variables made in Lab M2L1 | course team |
 | 2027-01-02 | Variables and files made in Lab M2L3 | course team |
+| 2027-01-02 | Second catch-up notebook (segment files for Lesson 3.5) | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

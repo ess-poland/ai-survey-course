@@ -23,10 +23,23 @@ Lesson 1.2 and its lab walk through these steps in detail.
 
 ## If you skipped a lab {#skipped-lab}
 
-Most labs of Modules 1 and 2 start from a file that you save in Lab M1L2 or M1L4. If you skipped one of these labs, or you start with Module 2, the catch-up notebook rebuilds both files from your own ESS download. It also helps in Binder, where files disappear when a session ends.
+Some labs start from a file that you save in an earlier lab. If you skipped that lab, a catch-up notebook makes the file for you. It also helps in Binder, where files disappear when a session ends. There is nothing to fill in.
 
-Before you run it, store the ESS file as described in the steps above. There is nothing to fill in, and it takes about 10 minutes. If you already have the files, the notebook stops and asks before it replaces them.
+| You want to do | You need the files from | Run |
+|---|---|---|
+| Labs of Modules 1 and 2 | Labs M1L2 and M1L4 | the first notebook |
+| Lab M3L5 | Lab M2L3 | the first notebook, if you do not have `ess_clean.parquet`, and then the second |
+
+### First notebook: the files from Labs M1L2 and M1L4 {#catch-up-1}
+
+This notebook builds both files from your own ESS download. Before you run it, store the ESS file as described in the steps above. It takes about 10 minutes. If you already have the files, the notebook stops and asks before it replaces them.
 
 {{< notebook notebooks/catch-up/catch-up-m1.ipynb >}}
 
-The [Data Annex](../annexes/data-annex.qmd#catch-up) lists the files it creates.
+### Second notebook: the segment files from Lab M2L3 {#catch-up-2}
+
+This notebook divides respondents in Austria into four segments, with the same settings as Lab M2L3, and saves the two files that Lab M3L5 needs. It starts from `ess_clean.parquet`, so run the first notebook before it if you do not have this file. In Binder, run both in the same session. It takes about 5 minutes. If you already have segment files, for example for another country, the notebook stops and asks before it replaces them.
+
+{{< notebook notebooks/catch-up/catch-up-m2.ipynb >}}
+
+The [Data Annex](../annexes/data-annex.qmd#catch-up) lists the files that both notebooks create.
