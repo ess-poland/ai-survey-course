@@ -66,6 +66,24 @@ def test_catch_up_equals_labs(monkeypatch, tmp_path):
     pd.testing.assert_frame_equal(ours["ess_clean"][derived], lab["ess_clean"][derived])
 
 
+def test_segments_catch_up_equals_lab(monkeypatch, tmp_path):
+    """The second catch-up notebook writes the same segment files as Lab M2L3."""
+    nbformat = pytest.importorskip("nbformat")
+    from nbclient import NotebookClient
+
+    monkeypatch.setenv("COURSE_DATA_SOURCE", "synthetic")
+    files = []
+    for name in ("solutions/M2L3", "catch-up/catch-up-m2"):
+        home = tmp_path / Path(name).name
+        home.mkdir()
+        monkeypatch.setenv("HOME", str(home))
+        nb = nbformat.read(ROOT / "notebooks" / f"{name}.ipynb", as_version=4)
+        NotebookClient(nb, timeout=900, kernel_name="python3").execute()
+        files.append({p.name: p.read_bytes() for p in home.rglob("segments_*")})
+    assert set(files[0]) == {"segments_checkpoint.json", "segments_members.parquet"}
+    assert files[0] == files[1]
+
+
 def test_recode_missing_as_in_lab():
     import pandas as pd
     from course_tools import ESS_MISSING_CODES, recode_missing
