@@ -78,26 +78,41 @@ s[QUESTIONS].agg(['min', 'max'])
 #
 # On the last three questions a high number is a favourable view. On the first three it is the opposite: 4 means "allow none". Before you compare people, all six questions should run in the same direction: **higher = more open to immigration**.
 #
-# The cell makes three new columns with `_r` ("reversed") at the end. 1 has to become 4, 2 has to become 3, 3 has to become 2, and 4 has to become 1. From which number do you subtract the old value? Write it in the gap.
+# To turn a scale round, you subtract every answer from **the same number**. The result should be:
 #
-# The line `for item in ADMIT:` repeats the indented line below it for each of the three questions.
+# | Old answer | Calculation | New answer |
+# |---|---|---|
+# | 1 (allow many) | ? − 1 | 4 |
+# | 2 (allow some) | ? − 2 | 3 |
+# | 3 (allow a few) | ? − 3 | 2 |
+# | 4 (allow none) | ? − 4 | 1 |
+#
+# Which number stands in place of the question mark? It is the same in all four rows. Write this one number in the gap, without quotation marks.
 #
 # <details><summary><b>Hint</b></summary>
 #
-# Example with another scale: to turn a scale from 1 to 5 round, you subtract from 6, because 6 − 1 = 5 and 6 − 5 = 1. Your scale goes from 1 to 4.
+# Take the first row: which number minus 1 gives 4? Then check it in the last row: the same number minus 4 should give 1.
+#
+# Example with another scale: to turn a scale from 1 to 7 round, you subtract from 8, because 8 − 1 = 7 and 8 − 7 = 1. The number is always one more than the highest answer.
 #
 # </details>
 
 # %% task-1
 REVERSE_FROM = 5  #? REVERSE_FROM = ___  # FILL IN: one number
 
-for item in ADMIT:
-    s[item + '_r'] = REVERSE_FROM - s[item]
+# %% [markdown] task-1
+# The next cell checks your number. If it is correct, the cell makes three new columns with `_r` ("reversed") at the end of the name. The line `for item in ADMIT:` repeats the indented line below it for each of the three questions.
 
 # %% task-1 check
-fix = 'Correct it in the cell above, RUN THAT CELL, and only then run this one.'
-print(f'Python now remembers: REVERSE_FROM = {REVERSE_FROM}. Answer 1 becomes {REVERSE_FROM - 1}, answer 4 becomes {REVERSE_FROM - 4}.')
-assert REVERSE_FROM == 5, f'Answer 1 has to become 4, and answer 4 has to become 1. {fix}'
+fix = 'Correct the number in the cell above, RUN THAT CELL, and only then run this one.'
+assert type(REVERSE_FROM) in (int, float), f'You wrote {REVERSE_FROM!r}. Write one number, without quotation marks or brackets. {fix}'
+print(f'Python now remembers: REVERSE_FROM = {REVERSE_FROM}')
+for old, wanted in ((1, 4), (2, 3), (3, 2), (4, 1)):
+    print(f'  {REVERSE_FROM} - {old} = {REVERSE_FROM - old}   (should be {wanted})')
+assert REVERSE_FROM == 5, f'The results above are not the ones you need. Which number minus 1 gives 4? {fix}'
+
+for item in ADMIT:
+    s[item + '_r'] = REVERSE_FROM - s[item]
 print('Task 1b: correct. All six questions now run in the same direction.')
 
 # %% [markdown] task-1
@@ -384,7 +399,7 @@ profile
 #
 # <details><summary><b>Hint</b></summary>
 #
-# Go back to the table in Task 1a. Two of the variables above were used to build the segments.
+# The segments were built from these six questions: `imsmetn`, `imdfetn`, `impcntr`, `imbgeco`, `imueclt`, `imwbcnt`. Two of them are in the table above. Choose from the other three variables.
 #
 # </details>
 
