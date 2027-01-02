@@ -62,6 +62,23 @@ Lab M2L1 starts from `ess_clean.parquet` and makes four more variables. It does 
 
 In `polintr` a higher value means **less** interest in politics: 1 is "very interested", 4 is "not at all interested".
 
+## Variables and files made in Lab M2L3
+
+Lab M2L3 starts from `ess_clean.parquet` and uses one country. It makes these variables for the analysis and does not save them in `ess_clean.parquet`.
+
+| Variable | From | Values |
+|---|---|---|
+| `imsmetn_r`, `imdfetn_r`, `impcntr_r` | `imsmetn`, `imdfetn`, `impcntr` | 1 allow none to 4 allow many; higher = more open |
+| `gender` | `gndr` | man, woman |
+| `segment` | the six immigration questions | 1 = the least open segment; the highest number = the most open |
+
+It saves two files in `data/clean/` for Lesson 3.5:
+
+| File | Content | Use |
+|---|---|---|
+| `segments_checkpoint.json` | one row per segment: `country`, `segment`, `n`, `weighted_share`, weighted medians of the six questions, and the most common gender, age group and education (`typical_…`) with their percentages | may be used in a prompt: no answers of individual respondents |
+| `segments_members.parquet` | `cntry`, `idno`, `segment` | stays on your computer or Drive; do not share it and do not send it to an AI service |
+
 ## Catch-up notebook for Modules 1 and 2 {#catch-up}
 
 If you skipped Lab M1L2 or M1L4, the catch-up notebook creates the same files from your own ESS download. Open it from the page [Setup: ESS data](../setup/ess-data.qmd#skipped-lab).
@@ -151,4 +168,5 @@ These pages establish that equivalence is designed into ESS questions and has be
 | 2027-01-01 | `samplics` `Ttest`: groups treated as independent, strata with a single PSU | course team |
 | 2027-01-01 | The file with several rounds for Lessons 1.4 and 1.5 | course team |
 | 2027-01-01 | Variables made in Lab M2L1 | course team |
+| 2027-01-02 | Variables and files made in Lab M2L3 | course team |
 | 2026-12-13 | Entry points to ESS work on measurement equivalence (Lesson 2.2) | course team |

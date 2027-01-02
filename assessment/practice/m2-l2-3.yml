@@ -1,0 +1,66 @@
+# Practice questions, Lesson 2.3 (ungraded, public). Scope: assessment/practice/specs/m2-l2-3.md
+# Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
+lesson: "2.3"
+objective: "M2 LO5"
+status: "draft for review (stage D5)"
+questions:
+  - id: m2-l2-3-q1
+    stem: "A city wants to group residents by three questions: main means of transport (1 car, 2 bus, 3 bicycle, 4 on foot), type of housing (1 house, 2 flat, 3 shared room) and main reason for living in the city (1 work, 2 study, 3 family). Which method suits these data?"
+    options:
+      - text: "K-Means on the codes, because the answers are already numbers."
+        correct: false
+        feedback: "The numbers are only labels. K-Means would treat \"on foot\" (4) as further from \"car\" (1) than \"bus\" (2) is, which means nothing."
+      - text: "K-Means on standardised codes, because standardising removes the problem."
+        correct: false
+        feedback: "Standardising changes the spread of the numbers, not their meaning. The order and the distances between the categories are still invented."
+      - text: "K-Modes or latent class analysis, because the answers are categories without an order."
+        correct: true
+        feedback: "K-Modes counts on how many questions two people gave different answers. Latent class analysis works with the probabilities of the answers. Neither needs an order of the categories."
+  - id: m2-l2-3-q2
+    stem: "A library groups its readers with K-Means by age in years (18 to 90) and number of visits a month (0 to 10), without standardising. The three groups have mean ages of 24, 46 and 71 and almost the same number of visits: 3.1, 3.0 and 3.2. Marta concludes that the number of visits does not distinguish types of readers. What do you say?"
+    options:
+      - text: "The conclusion does not follow: age has a much wider spread, so it decided almost alone who belongs together."
+        correct: true
+        feedback: "Visits had little chance to influence the groups. Marta should standardise both variables, run the method again and only then compare the groups."
+      - text: "She is right: if visits mattered, the method would have found it."
+        correct: false
+        feedback: "K-Means uses distances between the raw numbers. A difference of 20 years counts far more than a difference of 5 visits, whatever they mean for the library."
+      - text: "She is right, but she should check it with a larger number of groups."
+        correct: false
+        feedback: "More groups would mostly cut age into narrower bands. The cause is the difference in spread, not the number of groups."
+  - id: m2-l2-3-q3
+    stem: "You group people by their eating habits. The silhouette score is highest for 2 groups (0.31), slightly lower for 3 (0.29) and clearly lower for 5 (0.18). Inertia falls more slowly after 3 groups. What do you do?"
+    options:
+      - text: "Take 2 groups, because the silhouette score decides."
+        correct: false
+        feedback: "No single criterion decides. The highest silhouette often belongs to two groups, which may say little more than \"more\" and \"less\"."
+      - text: "Compare the solutions with 2 and 3 groups: check which one returns with other seeds and in random halves, and which one you can describe. Report what each criterion suggested."
+        correct: true
+        feedback: "When criteria disagree, they narrow the choice. Stability and a clear description help you decide, and the reader learns that the criteria disagreed."
+      - text: "Stop the analysis, because criteria that disagree mean that the data cannot be grouped."
+        correct: false
+        feedback: "Disagreement is common, especially when people differ gradually. It is a reason to check the solutions further and to describe the result with care."
+  - id: m2-l2-3-q4
+    stem: "A study divides 900 tourists into five groups. With ten different seeds the groups hardly change: the lowest adjusted Rand index is 0.95. In ten pairs of random halves of the sample the mean index is 0.42. What should the report say?"
+    options:
+      - text: "The five groups are stable, because they return with every seed."
+        correct: false
+        feedback: "Seeds test only the starting point of the method, always with the same people. The second test shows that the groups depend on who is in the sample."
+      - text: "The result will be stable after the method is run with more starting positions."
+        correct: false
+        feedback: "The starting position is not the problem here: the results already agree across seeds. More starts do not change which people are in each half."
+      - text: "The five groups do not return when the people change, so they should not be presented as types of tourists. A smaller number of groups is worth testing."
+        correct: true
+        feedback: "An index of 0.42 means that the two halves largely disagree. If no smaller number of groups is stable either, that is the result to report."
+  - id: m2-l2-3-q5
+    stem: "Employees were divided into three groups by six questions about working from home. The groups differ strongly on these six questions. They also differ in the time it takes to get to work, which was not used to build them: 18, 31 and 54 minutes on average. What does the difference in travel time show?"
+    options:
+      - text: "The groups are related to something beyond the questions that built them, which supports the division."
+        correct: true
+        feedback: "This is external validation. It makes the division more useful, but people may still differ gradually and not form three separate groups."
+      - text: "Three separate types of employees exist."
+        correct: false
+        feedback: "The difference does not prove that. If attitudes change gradually with travel time, any cut into three parts gives a similar result."
+      - text: "Nothing new: the groups already differ on the six questions, and that is the stronger evidence."
+        correct: false
+        feedback: "The method builds groups that differ on these six questions, so that difference was to be expected. Travel time was not used, so it gives new information."
