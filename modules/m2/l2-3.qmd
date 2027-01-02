@@ -2,13 +2,13 @@
 title: "Lesson 2.3 — Respondent Segmentation and Cluster Analysis"
 module: 2
 lesson: "2.3"
-time-minutes: 103
+time-minutes: 93
 objectives:
   - "Carry out a segmentation of respondents, assess the stability of the typology under changes of random seed and subsample, and validate it externally"
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 43 min
+## Learning objectives · Estimated time: 1 h 33 min
 
 - **Carry out** a segmentation of respondents, **assess** the stability of the typology under changes of random seed and subsample, and **validate** it externally
 :::
@@ -166,7 +166,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< practice m2-l2-3 >}}
 
-## Lab M2L3 — Segmenting Attitudes towards Immigration (60 min)
+## Lab M2L3 — Segmenting Attitudes towards Immigration (50 min)
 
 {{< notebook notebooks/m2/M2L3.ipynb >}}
 

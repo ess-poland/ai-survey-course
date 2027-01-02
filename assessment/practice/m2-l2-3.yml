@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "2.3"
 objective: "M2 LO5"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2027-01-02"
 questions:
   - id: m2-l2-3-q1
     stem: "A city wants to group residents by three questions: main means of transport (1 car, 2 bus, 3 bicycle, 4 on foot), type of housing (1 house, 2 flat, 3 shared room) and main reason for living in the city (1 work, 2 study, 3 family). Which method suits these data?"

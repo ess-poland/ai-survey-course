@@ -6,7 +6,7 @@
 #
 # You divide respondents in Austria into groups, called **segments**, with the K-Means method. Videos 2.3.3 and 2.3.4 use the same country, so you can compare your results with theirs. The method always returns groups, even when the data contain none. Most of this lab is therefore about checking the result.
 #
-# **Estimated time:** 60 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
+# **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **Before you start.** You need the file you saved in Lab M1L4 (`ess_clean.parquet`). If you start the course with this module, run the catch-up notebook first (page "Setup: ESS data" of the course website); it creates the file in about ten minutes.
 

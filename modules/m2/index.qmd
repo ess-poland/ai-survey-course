@@ -1,7 +1,7 @@
 ---
 title: "Module 2 — Advanced Methods for Comparative Survey Data"
 module: 2
-time-minutes: 512
+time-minutes: 502
 ---
 
 This module takes you from the analysis of single variables to models that can withstand a comparison between countries. The four lessons raise the requirements on a comparative claim step by step. You first build linear and logistic regressions on weighted data, with standard errors that respect the nesting of respondents in countries. You then construct a latent index from a battery of questions and ask whether it measures the same thing in the countries you want to compare. Next you segment respondents and test whether the typology you found is stable. Finally you treat missing data with multiple imputation and assemble the whole analysis into a pipeline that runs from the raw file to the regression table.
@@ -29,11 +29,11 @@ By the end of this module, you will be able to:
 
 - [Lesson 2.1 — Linear and Logistic Regression for Attitudinal Data](l2-1.qmd) · 1 h 39 min
 - [Lesson 2.2 — Latent Indices and Measurement Invariance](l2-2.qmd) · 2 h 15 min
-- [Lesson 2.3 — Respondent Segmentation and Cluster Analysis](l2-3.qmd) · 1 h 43 min
+- [Lesson 2.3 — Respondent Segmentation and Cluster Analysis](l2-3.qmd) · 1 h 33 min
 - [Lesson 2.4 — Missing Data, Weights, and Reproducible Pipelines](l2-4.qmd) · 1 h 55 min
 
 Then: [Module assignment](assignment.qmd).
 
 ## Estimated workload
 
-About 8 h 32 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.
+About 8 h 22 min on the open path (lessons plus assignment). This is an estimate; the published figure will come from beta-test measurement.
