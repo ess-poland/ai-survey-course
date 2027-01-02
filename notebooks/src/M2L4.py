@@ -14,7 +14,7 @@
 #
 # The lab is also an exercise in order: everything runs from the original ESS file to the final table, in one notebook, without files prepared earlier. This is called a **pipeline**. Videos 2.4.2 to 2.4.4 use the same country and the same model, so you can compare your results with theirs.
 #
-# **Estimated time:** 70 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
+# **Estimated time:** 50 minutes. **Runtime:** CPU. **Environments:** Google Colab, Binder, local installation.
 #
 # **Before you start.** You need only the ESS file `ess_integrated.sav` in the folder `data/raw` of your project, the same file as in Lab M1L2. Files saved in other labs are not used.
 

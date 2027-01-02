@@ -2,13 +2,13 @@
 title: "Lesson 2.4 — Missing Data, Weights, and Reproducible Pipelines"
 module: 2
 lesson: "2.4"
-time-minutes: 115
+time-minutes: 95
 objectives:
   - "Perform multiple imputation, pool results with Rubin's rules, and compare them with complete-case analysis and mean imputation"
 ---
 
 ::: {.callout-note appearance="simple"}
-## Learning objectives · Estimated time: 1 h 55 min
+## Learning objectives · Estimated time: 1 h 35 min
 
 - **Perform** multiple imputation, **pool** results with Rubin's rules, and **compare** them with complete-case analysis and mean imputation
 :::
@@ -199,7 +199,7 @@ Ungraded questions with feedback on every option. They do not count towards anyt
 
 {{< practice m2-l2-4 >}}
 
-## Lab M2L4 — Multiple Imputation in a Reproducible Pipeline (70 min)
+## Lab M2L4 — Multiple Imputation in a Reproducible Pipeline (50 min)
 
 {{< notebook notebooks/m2/M2L4.ipynb >}}
 

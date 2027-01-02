@@ -2,7 +2,7 @@
 # Format: stem, options (text, correct, feedback), objective. Strings are Markdown.
 lesson: "2.4"
 objective: "M2 LO6"
-status: "draft for review (stage D5)"
+status: "reviewed by the author, 2027-01-02"
 questions:
   - id: m2-l2-4-q1
     stem: "A hospital surveyed 2,000 patients. A model of satisfaction with care uses 1,420 of them, because many did not answer the question about waiting time. The report says: \"We made no assumptions about missing answers, because we did not fill in anything.\" What do you say?"
